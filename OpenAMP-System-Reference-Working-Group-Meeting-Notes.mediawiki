@@ -1,3 +1,51 @@
+= 2021-08-27 =
+
+==  Attended ==
+* Paul
+* Arnaud
+* Tomas
+* Tanmay
+* Dan
+* Nathalie
+
+==  Agenda ==
+* Infrastructure update
+* Individual updates
+* What to discuss next call
+
+==  Action items ==
+* (DONE) Tanmay: Email Nathalie for help on open sourcing flow at Xilinx 
+
+==  Notes ==
+* Infrastructure
+** New mailing list created but impacted by AWS issue. Nathalie added everyone & no one has received the test email.  Can ask Bill & Kumar if one of them wants to be a list admin
+** Arnaud created the repo. Empty b/c need to define what we want to put in it.
+*** ST: Have 3 repos to represent layers. 1 represent manifest. Not sure how to package in 1 repo. 
+*** We should discuss w/ Kumar how we want to organize in repo & what is best for setting up Docker
+** Nathalie moved over wiki pages from open-amp to openamp-system-reference wiki and updated links
+* Individual updates:
+** Arnaud: Sent email yesterday RPC services for OpenAMP. Do we want to start with this service for OpenAMP-OpenAMP demo, or do we need something else?
+*** Tomas: Great that you put it there. Will leave it to the implementers to make the strawman proposal.
+*** Arnaud: Can register ID on callback & same on client. Can have file system manager on 1 side & have remote access to file system. Or, can have serial communication behind this RPC service.
+*** Tomas: Could we get a couple slides to show how RPC works & the interfaces?
+*** Arnaud: There isn't really a spec for RPC. More, you want to call a function & have it go to remote processor or server - have client layer, transport layer & on other side, you have server layer.  Check that you can provide the service. 
+*** Tomas: Uses standard Linux RPC?
+*** Arnaud: Yes, add as generic service in library, not application on top.  Just have app on top to demo.
+*** Tomas: Think 1st thing would be RPMsg.
+** Tanmay: Able to bring up ZynqMP platform on QEMU with some pre-built binaries of Microblaze & pre-built DT blob.  Have documented. Prebuilt binary for Microblaze for PMU FW & DT blob.  Will integrate in Yocto.
+*** Tomas: Think binary is preferable
+*** Tanmay: Email Nathalie for help on open sourcing flow at Xilinx
+*** Think we can modify DT so won't need binary next week
+** Dan: Using same QEMU approach to create baseline hypervisorless virtio platform, so will make integration easier sooner than later. In progress.
+** Paul: Just starting to get acquainted with the project. In Kumar's team. Previously only touched OpenAMP tangentially.  Looking at OE builds in CI.  Trying to download & build what Arnaud created.  
+* Discuss next week:
+** Board needs
+** System Ready & U-Boot
+** How we want to organize in repo & what is best for setting up Docker
+** Does Bill and/or Kumar want to be a list admin (once the mailing list is working…)
+** What to try to accomplish before next Friday's call
+
+
 = 2021-08-20 =
 
 ==  Attended ==
@@ -39,11 +87,11 @@
 * OK to diverge initially so everyone gets to initial echo demo. Then can look at how to try to converge quickly.
 		
 ==  Action items ==
-* Nathalie: File request to get openamp-system-reference mailing list created
-* Arnaud: Create GitHub repo openamp-system-reference
-* Arnaud: Send Nathalie email account for accessing Google for work
-* (Done) Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
-* Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* (DONE) Nathalie: File request to get openamp-system-reference mailing list created
+* (DONE) Arnaud: Create GitHub repo openamp-system-reference
+* (DONE) Arnaud: Send Nathalie email account for accessing Google for work
+* (DONE) Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
+* Etsam, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * Kumar: Creating Ubuntu 20.04 Docker image
 * Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
 * Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy
@@ -168,11 +216,11 @@
 		
 == Action items ==
 * (In progress) Tanmay & Tomas to come back to say when can have this initial milestone
-* (Done) Arnaud to come back to say when can have this initial milestone
+* (DONE) Arnaud to come back to say when can have this initial milestone
 * (Carried fwd) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
-* (Done) Nathalie: Send invitation for weekly in this timeslot
-* (Done) Nathalie: Create area in OpenAMP Wiki to put documents, notes
-* (In progress) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
+* (DONE) Nathalie: Send invitation for weekly in this timeslot
+* (DONE) Nathalie: Create area in OpenAMP Wiki to put documents, notes
+* (DONE) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
 * For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?  
 
 
