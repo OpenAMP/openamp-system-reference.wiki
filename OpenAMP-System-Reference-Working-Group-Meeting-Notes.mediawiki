@@ -1,3 +1,87 @@
+= 2021-09-03 =
+
+==  Attended ==
+* Arnaud
+* Bill
+* Dan
+* Tanmay
+* Tomas
+* Nathalie
+* Paul
+* Arun
+
+==  Agenda ==
+* Individual updates
+** Tanmay’s google doc
+* Board needs
+* Mailing list
+** Does Bill and/or Kumar want to be a list admin (once the mailing list is working…)
+** Do we want both approve and confirm or just confirm for subscription?
+** Have folks been getting the TSC, TSC-voting, system-reference emails?
+* System Ready & U-Boot
+
+==  Action items ==
+* Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
+* Nathalie: Check into supporting special efforts with KV260.
+
+==  Decisions ==
+* Tanmay can focus on verifying with Ubuntu 20.04 distribution, to start
+
+==  Notes ==
+* Tanmay's update: QEMU only
+** Have posted document for echo test instructions to the working group's Google drive
+** Uses Xilinx yocto-manifests repo, which is public
+** Think it will work on any debian-based Linux distro
+** Sysctl config in case of build errors
+** Remoteproc driver is not upstream yet: What to add manually is given
+** Need proprietary file: User will need Xilinx account to download the ZCU102 BSP and extract the binary. 
+*** Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
+*** If we don't use this file, we won't use PMU FW at all, so will lose all power management functionality.  Not required for HW, just for QEMU.
+** Have 1 more verification cycle after last set of modifications on non-Xilinx machine. Verifying on different distros on VM.
+*** Bill: Can focus on Ubuntu 20.04 for start
+** Happy to take suggestions
+** Tomas: Have to change DT & addresses in example?
+*** Tanmay: Yes
+** Tomas: How to get QEMU binary?
+*** Tanmay: Building in the Yocto build.  Using XSCT right now, but working to remove that dependency.
+** Bill: How to get XSCT without proprietary download?
+*** Tanmay: It is available in binary that gets sync'd during Yocto build
+** Tomas: ZCU102 will be expensive. Should get this going on Kria board.
+** Tanmay: QEMU on Kria is not ready yet, so just wanted to get simulation up & running.
+** Arun: Plan: QEMU, then TFTP boot, then kernel space (currently only have kernel space), SOM board, System-DT flow (a.k.a. decoupling flow) (Yocto patches are in process of getting merged), plug & play more advanced applications.
+* Bill update
+** Got ST DK2 board, but haven't had chance to try it yet
+** Ordered the new Xilinx board b/c lead time, but having trouble getting through export control.  Probably would get it mid/end Oct, which should be fine.
+** Nathalie: Check into supporting special efforts with KV260.
+** What Bill plans on doing: Guinea pig to reproduce everyone's work. Work on documentation, if possible.  Time allocation: 1 day/week.
+* Arnaud update
+** Helped Kevin from Linaro to reproduce ST setup & he could boot with the board
+* How we want to organize in repo & what is best for setting up Docker
+* Nathalie: Add Bill as list admin
+* Bill seeing subscribers joining just to spam, so want approve
+* Loic did not receive the cancel, but Arnaud did.
+* Nathalie: Check w/ Linaro IT on inconsistent arrival of mails since 8/28. Not sure if could be triggering
+** Bill: Only aware of issues sending. Sending directly from server, instead of AWS. Philip said there were some internal Amazon things triggering.
+** Dan: Didn't even show up in Spam folder
+* What to accomplish before next Friday's call
+** Bill can try to duplicate the procedure outside Xilinx
+** Xilinx: Discuss priorities (e.g. Kria, removing login dependency) and Arun & Tanmay write up a strawman proposal & send to list + Dan + Arnaud for feedback
+** Tanmay: Start on getting TFTP boot up & running so don't have to rebuild after a change.  Get a network interface up to transfer files in & out easily to try new firmware & changes easily.  
+* Testing the list: Dan & Arnaud didn't receive. Bill & Tomas got.
+** YP uses groups.io.  If this continues being an issue, we can consider moving a list over to try that out.
+* System ready & U-Boot
+** Tomas: Different SW configurations, or hypervisor done at different levels by different vendors. The later we push things, like into U-Boot, the more similar we will be & more we can standardize so config can be less vendor-specific.  Can we take more out of vendor-specific config & put more into common open source config?  Creating standards, or adhering to existing standards like System Ready.
+** Bill: System Ready is about decoupling firmware from the OS, so you could have multiple different OS on top of the firmware.  We're not describing the board to the firmware, rather describing how we want to use the board.
+** Tomas: Yes, different SW configs, like having an OP-TEE or hypervisor, or modifying SW config.  Trying to make DT data-driven.  Trying to look at other things that come earlier, like in boot image, to avoid getting into vendor specific.
+** Bill: 
+*** Hypervisor (type 1) fits into this story b/c takes place of 1st OS you're booting instead of base OS
+*** Configuring firmware in a portable fashion hasn't come up, but think Tomas is right. If do at U-Boot level, will be more visible & potentially more common.
+** Tomas: 
+*** To test theory, if have scripts for vendors, want the scripts to look as similar as possible.  Next, I want to change something, how common is that between ST, Xilinx?  Can we avoid having to do it in the firmware?
+*** Xilinx: Can do at different levels, in many ways. Want to push to do it "the open source way" (may have to define standard) to make it as similar as possible, so we don't have stuff like Bootgen coming into the flow.
+*** With Kria, have been pushing decisions later in the flow, things dynamically
+
+
 = 2021-08-27 =
 
 ==  Attended ==
