@@ -1,3 +1,123 @@
+= 2021-09-10 =
+
+==  Attended ==
+* Dan
+* Arnaud
+* Bill
+* Tomas
+* Jeff
+* Nathalie
+* Tanmay
+* Etsam
+* Kumar
+
+==  Agenda ==
+* Cover in 1st 10 minutes: Any topics we need to discuss w/ Tomas (meeting overlaps w/ Tomas’ LVC21F DT YAML presentation)
+* KV260 boards
+* Individual updates
+* How we want to organize in repo & what is best for setting up Docker
+* Did everyone receive the email to the list from this morning?
+* What to shoot to accomplish before next Friday’s call
+
+==  Decisions ==
+
+==  Action items ==
+* Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
+* Tanmay to make updates Friday and let Bill know
+* Bill to forward OpenAMP-rp meeting series to Tanmay
+* Tanmay to CC Bill on anything related to Xilinx R5 driver 
+* Nathalie: Let Linaro IT know we still have issues with list
+* Nathalie: Send Tanmay the correct email ID for the list
+* Nathalie: Send out another poll for moving the meeting time
+
+==  Notes ==
+* Bill: Doing an analysis of upstream QEMU & Xilinx QEMU. Would like to get Xilinx & Linaro together to discuss once that is ready.  
+** Tomas: Edgar willing to meet when ready
+* KV260 boards
+** Bill's order expedited because of benefit to Xilinx
+** Would like to target LAVA: 3-5 boards (5 is overkill, 2 could get by)
+*** Ordering now with standard back order time would put us in mid-February
+** Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
+** Illias from Maxim not here (should we invite him?)
+* Tanmay update
+** Able to verify steps with fresh Ubuntu. Some prerequisites missing.  Will add them later
+*** Have to sort out memory allocation error
+*** Have to sort out system control settings & update document
+** Bill would like to reproduce today or this weekend
+** Tanmay to make updates Friday and let Bill know
+** Next: Bring up TFTP boot 
+** Tomas: How are we doing on writing down plan of prioritized order of tasks?
+*** Have discussed with Arun
+*** Tanmay: Send out plan to openamp-system-reference@lists.openampproject.org (not bounces)
+** Bill: 
+*** Would be good if Tanmay could start attending OpenAMP-rp on Thursdays
+**** Bill to forward OpenAMP-rp meeting series to Tanmay
+*** Xilinx R5 driver. Ben was working on it. V26 and still needs more work.
+*** Mathieu asked Tanmay to start over from V1 b/c it's been a long time since March.
+*** Want to track it closely. Tanmay to CC Bill on anything related to Xilinx R5 driver 
+* Bill update
+** Been looking at Xilinx & upstream QEMU. Topic came up at Linaro to get heterogeneous model upstream.  
+** Plan to try Tanmay's document.
+* Dan update
+** Have a functional hypervisorless virtio POC with Xilinx QEMU simulating ZCU102 with PetaLinux on A53 cores and VxWorks on one of the R5 cores. Vxworks boots with remoteproc. Shared memory in between. Mailbox notification mechanism.  Full embodiment of hypervisorless virtio notion b/c only uses shared memory interrupts.  KVM tool virtio back-end on Linux.
+** Should include or mention in next iteration of end-to-end demo
+** Disclaimer: Work ongoing to replace VxWorks with Zephyr in this example, but no target completion date yet.  
+** Next: Will prepare a write-up for next app-services call (will discuss at TSC call on 9/20)
+** Need to discuss w/ Maarten & go through IP review, etc. for publishing binaries
+** Documenting should be easy, providing access to binaries may be trickier
+** Bill: Even knowing what options to build KVM tool
+** Will go into openamp project GitHub repo. Will push the latest batch of updates there.  That's only half.  The other half is the front-end in VxWorks.  Will try to push updates by end of next week.
+* Arnaud update
+** Waiting to see how we can find synergy & organize the repo to integrate the different platforms. Prefer not to extend too much until we have that figured out.
+** Bill: You were able to have Kevin reproduce - do you have a pointer so Bill can try?
+*** https://github.com/arnopo/oe-manifest/blob/OpenAMP/README.md
+** Kevin's write-up: https://gist.github.com/microbuilder/2f117939cdb06a142f473db8cb75fb9e
+** Kevin also enabled the wifi on the board & thinking to have sensor reading on co-processor that provides info to main processor, which could send to cloud or webpage.  Christoph showed similar at Linaro Connect 1-2 years ago.
+* Mailing list test message this morning
+** Tomas, Nathalie, Tanmay, Bill got it
+** Nathalie: Let Linaro IT know we still have issues with list
+*** Arnaud, Dan didn't get it
+*** Arnaud didn't receive any email to confirm subscription, not even in spam or quarantine
+** Nathalie: Send Tanmay the correct email ID for the list
+* How we want to organize in repo & what is best for setting up Docker
+** Kumar: There's a Yocto Project-related Docker (not directly under YP). https://github.com/crops/poky-container
+*** Bill: Background on crops: was to address ppl who needed to support really old machines, or Windows/Mac machines.  Think it's lower priority, but have seen 3 containers have updates this year.  Are we trying to address Windows/Mac machines as build environments?
+**** Kumar: Not really, more a side benefit.  Seemed like a good starting point for baseline container for building OE/Yocto systems.  Had Ubuntu.
+**** Bill: Might be good to enable ppl to reproduce on those machines
+** Kumar: Looking to use that as a baseline for images.  Would like to look at Tanmay's & Arnaud/Kevin's work to see what additional packages are required.  Need to get back to it, no specific timeframe.  Want Bill to be able to reproduce the Xilinx side & then can set timeline.  Can then make sure the container can build both.
+** Bill: What are we trying to achieve with the Docker container?
+** Kumar: 
+*** Make it easier to reproduce builds
+*** To get CI environment up & running in future
+*** Wasn't thinking about pre-caching
+** Bill: Docker becomes more important once we want more ppl to try this, or have complex dependencies to manage
+** Kumar: Not a critical path activity & don't expect it should block anyone
+** Arnaud: Even if we use Docker, will have to fork some repos
+*** Forked one ST repo. Forked Yocto solution manifest and meta-zephyr
+*** Can we put in 1 repo in openamp?  How to maintain?  Have to update to latest releases.  Could be complex to handle.
+** Bill: Project already has a meta-openamp.  Could make sense to unify there.
+** Arnaud: 
+*** Will probably have to create >1 repo. Maybe 1-2 per company.  
+*** Where to store new development before upstreaming?
+*** If base on ST distribution, have at least 2 images: with & without OP-TEE
+*** Have non-official distribution to be able to run with latest Linux kernel 
+*** Today, Zephyr is in manifest.  
+*** Not sure how to manage to move forward on example.  Don't think it's reliable to keep in personal GitHub.  Perhaps solution will come with the Docker.
+** Bill: Would like to continue exploring & find all the problems we'll have before we try to organize the solution. e.g. Yocto version? Who's using vendor kernels? What can we do with upstream kernel?
+** Arnaud: Each company could provide one or more images that we could load on a board & have SDK environment for Zephyr, updating Kernel, OP-TEE -> SD card.  Could be alternative to avoid Yocto engine & repos.  Could create a new Yocto distribution using this.
+* For next call
+** Tanmay to enable Bill with changes for last few issues
+** Bill to try to reproduce what Tanmay has
+** Bill will try to have 1st version of QEMU differences between Xilinx & upstream notes published
+** Dan will kick off discussions on how to share instructions & binaries.  Will also try to push updates to kvmtool repo in OpenAMP Project. https://github.com/OpenAMP/kvmtool
+* Agenda for next week
+** Individual updates
+** Discuss Tanmay's plan proposal
+* Agenda for TSC
+** Getting access to MISRA C checker
+* Nathalie: Send out another poll for moving the meeting time
+
+
 = 2021-09-03 =
 
 ==  Attended ==
