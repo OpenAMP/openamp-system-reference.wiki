@@ -22,12 +22,12 @@
 ==  Decisions ==
 
 ==  Action items ==
-* Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
+* (IN PROGRESS) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
 * Tanmay to make updates Friday and let Bill know
 * Bill to forward OpenAMP-rp meeting series to Tanmay
 * Tanmay to CC Bill on anything related to Xilinx R5 driver 
-* Nathalie: Let Linaro IT know we still have issues with list
-* Nathalie: Send Tanmay the correct email ID for the list
+* (DONE) Nathalie: Let Linaro IT know we still have issues with list
+* (DONE) Nathalie: Send Tanmay the correct email ID for the list
 * Nathalie: Send out another poll for moving the meeting time
 
 ==  Notes ==
@@ -141,8 +141,8 @@
 * System Ready & U-Boot
 
 ==  Action items ==
-* Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
-* Nathalie: Check into supporting special efforts with KV260.
+* (IN PROGRESS) Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
+* (DONE) Nathalie: Check into supporting special efforts with KV260.
 
 ==  Decisions ==
 * Tanmay can focus on verifying with Ubuntu 20.04 distribution, to start
