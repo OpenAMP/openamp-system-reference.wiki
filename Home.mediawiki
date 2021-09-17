@@ -18,7 +18,10 @@ Placeholder
 = Milestones =
 == Echo test ==
 === ST Echo Test Example ===
-Placeholder
+Intruction to install the yocto environement, build and load an image, run the echo exemple is available here:
+[https://github.com/arnopo/oe-manifest/blob/OpenAMP/README.md]
+
+For more information and help on the stm32mp15 platform and environment, please refer to [https://wiki.st.com/stm32mpu/wiki/Main_Page stm32mpu wiki].
 
 === Xilinx Echo Test Example ===
 Placeholder
