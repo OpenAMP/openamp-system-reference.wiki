@@ -20,10 +20,10 @@
 * Rescheduling to better slot
 
 ==  Action items ==
-* Dan, Arnaud: Sign up for mailing list with gmail account
-* Nathalie: Check for bounces
+* (DONE) Dan, Arnaud: Sign up for mailing list with gmail account
+* (DONE) Nathalie: Check for bounces (no bounces)
 * Tanmay: Call it System DT flow in plan, instead of decoupling flow.  Post plan to https://github.com/OpenAMP/openamp-system-reference/wiki 
-* Nathalie: Check with Etsam about 8am PT slot
+* (DONE) Nathalie: Check with Etsam about 8am PT slot
 
 ==  Decisions: ==
 * Pulling openamp & libmetal from Xilinx fork -> let's build from OpenAMP repo, even if it means you need Xilinx BSP
@@ -132,12 +132,12 @@
 
 ==  Action items ==
 * (IN PROGRESS) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
-* Tanmay to make updates Friday and let Bill know
-* Bill to forward OpenAMP-rp meeting series to Tanmay
+* (DONE) Tanmay to make updates Friday and let Bill know
+* (DONE) Nathalie to forward OpenAMP-rp meeting series to Tanmay
 * Tanmay to CC Bill on anything related to Xilinx R5 driver 
 * (DONE) Nathalie: Let Linaro IT know we still have issues with list
 * (DONE) Nathalie: Send Tanmay the correct email ID for the list
-* Nathalie: Send out another poll for moving the meeting time
+* (DONE) Nathalie: Send out another poll for moving the meeting time
 
 ==  Notes ==
 * Bill: Doing an analysis of upstream QEMU & Xilinx QEMU. Would like to get Xilinx & Linaro together to discuss once that is ready.  
