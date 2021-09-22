@@ -29,3 +29,12 @@ Placeholder
 
 = Future work = 
 Placeholder
+
+=== high level plan for Xilinx Software Stack ===
+
+* QEMU & initial doc – Mid Sept.
+* Userspace & kernel space demos – Sept end
+* Hardware demo – End - Oct.
+* System-dt flow (Without using Xilinx tools) – End-Nov
+* Advanced app – End-Jan
+* Completely upstream flow – (Based on When Xilinx driver is merged in upstream kernel)
