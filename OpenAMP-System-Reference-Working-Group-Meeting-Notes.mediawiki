@@ -1,3 +1,112 @@
+= 2021-09-17 =
+
+==  Attended:  ==
+* Tomas
+* Tanmay
+* Nathalie
+* Paul
+* Kumar
+* Dan
+* Bill
+* Arnaud
+
+==  Agenda ==
+* Testing mailing list again
+* Individual updates
+* Discuss Tanmay's plan proposal
+* How do other companies distribute binaries?
+* For licensing recipes/instructions: What is preferred license for OpenAMP?
+* What to shoot to accomplish before next Friday’s call
+* Rescheduling to better slot
+
+==  Action items ==
+* Dan, Arnaud: Sign up for mailing list with gmail account
+* Nathalie: Check for bounces
+* Tanmay: Call it System DT flow in plan, instead of decoupling flow.  Post plan to https://github.com/OpenAMP/openamp-system-reference/wiki 
+* Nathalie: Check with Etsam about 8am PT slot
+
+==  Decisions: ==
+* Pulling openamp & libmetal from Xilinx fork -> let's build from OpenAMP repo, even if it means you need Xilinx BSP
+
+==  Notes ==
+* Did anyone not receive the email from Tanmay this morning? ST, WR
+* Tanmay update: 
+** QEMU up for Xilinx SW stack
+** TFTP boot works, but haven't updated document yet. Waiting for Bill's feedback.  Will make a v2.
+* Bill update:
+** Able to reproduce Tanmay's instructions with a large AWS instance
+** Critical items of feedback have already been addressed:
+*** AWS image is server, not desktop
+*** 2 dependencies missing that Tanmay has now fixed, which would be fixed automatically for desktop. Was missing on server. Error messages were 6 levels deep, so that wasn't obvious.
+** Would like to see the TFTP & SSH instructions and try them out.
+** Will publish steps Bill goes through (covers stuff that Xilinx ppl understand, but others may not) & bug in meta-xilinx 
+** Xilinx fork of QEMU and Xilinx vendor kernel. Pulling openamp & libmetal from Xilinx fork -> let's build from OpenAMP repo, even if it means you need Xilinx BSP
+* Arnaud update
+** Didn't have time to update wiki to point to the docs to set up ST
+* Dan update
+** Pushed half of the hypervisorless virtio big picture to OpenAMP kvmtool GitHub repo. Back-end is contained in kvmtool. 
+** Still need to do other half: Virtio front end is still work in progress
+** There is support kernel module that provides notification support.  Linux mailbox driver was written by a Wind River colleague.
+** Need to clear with IP review team to be able to push POC for use case
+** Notification mechanism is supposed to be plug & play. Changes to virtio processing are all contained in kvmtool in user space code.  Easy to identify b/c ifdefs in the code
+** No custom Linux code except for the mailbox driver for notifications
+** Would benefit from a higher level design document/write-up.  Right now it works, but isn't thoroughly documented.
+* Paul
+** Able to reproduce Tanmay's build process. Have not tried to run yet.
+** Will be OOO next 2 weeks.
+** Upon return, would like to look more closely & deeper to get ideas on what should work on
+* Tanmay's plan proposal: https://lists.openampproject.org/pipermail/openamp-system-reference/2021-September/000005.html
+** Tanmay: Call it System DT flow, instead of decoupling flow
+** Bill: After step 4 is done, user doesn't have to download XSCT?  
+*** Tanmay: It will become transparent to user.  Will be like compiling Yocto. Not sure what other SW stack might require XSCT.
+*** Bill: It's big and currently downloaded automatically, even if need or not.  Embedded build files all assume it's there.  Bill: Better if you can have simple files flow in, instead of big tools.  Want to get to a point that we can have quick testing if someone pushes a change, without having to merge into Xilinx ESW repo.  Will require a simple makefile.  Could include a pre-built library for Xilinx R5, that could have been pre-built earlier in a complicated way.
+** Bill: Is R5 the only thing holding us back from using upstream kernel on QEMU?  If long process, should we create a staging kernel at open-amp so we can pre-test before things make it complete upstream. NOTE: we should *not* ask Mathieu to be maintainer of that.
+*** Tanmay: Like idea of staging kernel.  Trying to post patches, but not sure when will be merged.  Started work on driver upstreaming process, but new to this.
+*** Bill: When we need staging kernel, we'll create it. Won't create until needed.
+*** Arnaud: Could be interesting to have staging kernel.  
+**** Ability to load __ firmware w/ OP-TEE can be shared.  
+**** OpenAMP CI test & could choose branch for different platforms
+*** Bill: Would like to have a kernel.next flow where we have branch that gets rebuilt with the patch series & make sure they co-exist.  Need to send message that this is not for products.
+*** Kumar: Kernel versions for Xilinx vs ST?  How many changes from vendor kernel perspective, to be able to boot board on tip.
+*** Bill: Criteria for staging is that the patches apply to tip. Don't want to pull in everything, but everything that's ready.  e.g. can start w/ Ben's patches & then replace with the new one later.
+** Arnaud: Generic image that could be compatible w/ last kernel & use to update kernel image & be able to use to test. ST has similar for internal testing.  
+*** Bill: Handling OE layers is a different Q & can tackle when we have more experience
+*** Arnaud: Can start w/ common Linux & push all the upstream proposed patches we want for test. TBD if can use for CI test.
+** Arnaud: Today in OpenAMP, we use Zephyr for CI test w/ OpenAMP module to ensure no regression w/ Zephyr. Would like to have on complete system.
+** Tanmay: Can maintain patches as part of Yocto recipe & patch kernel while building Yocto?
+*** Bill: Don't want to do that.  Solves build problem but not community problem. OK for advanced OE ppl.  Regular kernel devs can't engage at that level.
+** Bill: Would be interested to understand if we could integrate Dan's functionality into this timeframe.
+*** Dan: We are aligned on platform right now.  That will help.
+** Tomas: Does this look like right order of doing things?  Can be agile.
+*** Bill: This looks like a reasonable outline.
+** Bill: Is Kria support coming in meta-xilinx in 2021.1?
+*** Tanmay: Think it is there. Will update to latest release for HW demo.  (line item 3)
+* How do other companies distribute binaries?
+** Arnaud: For starter kit, we have binary download, as part of ST distribution. Today, we have nothing with basic image - contains demo application, BSP, etc.  Can check size.
+** Bill: The important thing is to not require the login.  It's nicer if it's a smaller archive or single file to download. Xilinx is BSP is ~700 MB download.
+** Bill: PMU ROM download is only for QEMU, not a problem when we do HW.
+* For licensing recipes/instructions: What is preferred license for OpenAMP? Usually MIT
+* Kumar: Is XSCT for cortex R?
+** Tanmay: PMU firmware is Microblaze firmware
+** Bill: Required to build the Device Tree, which feeds into U-Boot & possibly kernel.  Decoupling step will help cut some of the dependencies.
+** Kumar: Wouldn't be too difficult to replace Cortex-R FreeRTOS with Zephyr
+*** Bill: Xilinx R5 support in Zephyr today?
+*** Kumar: Have QEMU R5 target that targets ZCU102 environment. Shouldn't be too difficult to get a port done. Can look at orthogonally to what Tanmay will work on.
+*** Tanmay: Have done demo with Free RTOS
+*** Bill: Xilinx ESW repo is permissive, but has lots of TCL scripts instead of simple makefiles. Good starting point for missing functionality.
+*** Tomas: Want to move away from TCL -> Lopper & System DT
+* Bill: What Kevin T duplicated, was using upstream Zephyr?
+** Arnaud: Used ST distribution + upstream Zephyr.  Could still add support for ST example to meta-zephyr.
+*** prepuild image: https://wiki.st.com/stm32mpu/wiki/STM32MP1_Starter_Package_-_images
+*** sdk: https://wiki.st.com/stm32mpu/wiki/SDK_for_OpenSTLinux_distribution
+*** Cortex-M is provided as alternative, but can focus on Zephyr & Linux
+* Tomas: Invite Edgar for QEMU?
+** Bill: Would like to get Alex B also in same call
+** Tomas: Let's wait for a few weeks out
+* Next week:
+** Bill: Look at ST. Publish notes on Tanmay's build steps (no changes required).
+** Tanmay: Update document with TFTP & SSH support for QEMU.
+
 = 2021-09-10 =
 
 ==  Attended ==
