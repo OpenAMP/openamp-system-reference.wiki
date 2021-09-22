@@ -30,7 +30,7 @@ Placeholder
 = Future work = 
 Placeholder
 
-=== high level plan for Xilinx Software Stack ===
+=== High level plan for Xilinx Software Stack ===
 
 * QEMU & initial doc – Mid Sept.
 * Userspace & kernel space demos – Sept end
