@@ -1,3 +1,70 @@
+= 2021-09-24 =
+
+==  Attended ==
+* Bill
+* Kumar
+* Tomas
+* Jeff
+* Tanmay
+* Nathalie
+
+==  Agenda ==
+* Individual updates
+* Make checklist of features per platform
+* What to shoot to accomplish before next Wednesday’s call?
+
+==  Action items ==
+* Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
+* All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
+
+==  Decisions ==
+* Push the Wednesday call later by 1hr to avoid conflict with Zephyr TSC weekly call
+
+==  Notes ==
+* Tanmay update
+** Working on user space demo: exploring SW stack
+*** Linux user space can directly communicate with RPU
+*** Trying to understand: What does it actually mean when we say "user space demo"?
+** Working on open sourcing remote proc device driver, as part of Xilinx effort separate from this effort, so don't need to discuss it here.
+* Tomas: do you have trap to OS up & running?
+** Tanmay: That's what is already documented.  Now going over to the virtio and user space.
+* Tomas: Used to be that when you trapped through kernel you did reads & writes & with user space you did RPMsg calls.  Would like to have shim layer so those interfaces can be identical & you don't have to change the code.
+** Tanmay: Don't know yet, still exploring the code.
+** Bill: Identical is a high bar.  Most important is that bulk of app is the same.  If init sequence is a little different, that's OK.
+** Tomas: Right, that difference is all in 1 place.
+* Kumar: We need to make a checklist of the different features
+** Configuration: Testing the R/M core, communication to Linux on A core
+** Can you show Linux kernel to remote side, user space to remote side
+** What are the features we're trying to show?
+** Where are we with the build system?
+** We can figure out which are checked off for each vendor, so we know the state from week to week
+** Tomas: Like a dashboard of what works in the various configurations
+** Kumar: Let's take a stab in this meeting to make the list
+* Checklist
+** Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
+** Once we have the list, can flesh out the next level of detail of what this means
+** Can number them and make it easy to refer back to the verbiage (need to make sure that doesn't get out of sync when we add bullets…)
+* Kumar: Would we have kernel git tree hosted by OpenAMP? Vendor branches?
+** Bill: Staging kernel like Linux-next.  Gets rebuilt when someone publishes candidate patches that meet criterial.  Will hold off on creating that until we know it's necessary. Hopefully Tanmay can get his patches upstream soon. Also, Arnaud's patches.
+* Kumar: Where are the components we need & how many are upstream
+** Tanmay: Platform management unit turns off/on the remote processor.  APU doesn't directly turn on/off remote processor.  It makes the request to platform management unit.  The firmware of this is open source.
+** Kumar: Can have directions for how to reproduce those vendor things.  Then, have OE binary references to those pre-built images b/c we don't need to change those things.
+** Bill: Yes, cut build process in 2.
+** Tanmay: Extra maintenance effort for the binaries. Who will maintain the binaries, version control?
+** Bill: We can help set it up, but the vendor maintains it if it breaks. Can run automation weekly/bi-weekly that builds and can be imported into CI.
+** Kumar: Can have those files revision controlled in some repo
+** Tanmay: We need table where we define the SW components needed for end-to-end example.  Which are built from upstream / vendor source tree / which are binaries, and where to find.  Can have a Google Sheet and each vendor can fill it out.
+*** Xilinx: All from source except 1 ELF file.  Still going through Legal.  Rest via Yocto build.
+** Kumar: There's building from source & then from OpenAMP view, do you need to re-build or change it?  Could just use binary for that.
+** Bill: It's not so much the build, but it brings in a lot of dependencies to build it from source.
+** Kumar: Want to get to a state where build repository is kernel, OpenAMP, simple Linux user space, OE to construct the image format.  Rest is just pulling some binaries & have instructions for how to reproduce.
+** Bill: Being able to build PMU from source is nice & maybe touch it when we get into System DT, but OK to keep it in Xilinx-specific flow.  Can demo certain things in vendor-neutral flow & demo other things in vendor specific flow.
+* What to shoot to accomplish before next Wednesday’s call?
+** Tanmay: Continuing to explore user space. May not have much of update on Wednesday.
+* Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
+
+
+
 = 2021-09-17 =
 
 ==  Attended:  ==
