@@ -14,7 +14,7 @@
 * What to shoot to accomplish before next Wednesday’s call?
 
 ==  Action items ==
-* Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
+* (DONE) Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
 * All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
 
 ==  Decisions ==
@@ -89,7 +89,7 @@
 ==  Action items ==
 * (DONE) Dan, Arnaud: Sign up for mailing list with gmail account
 * (DONE) Nathalie: Check for bounces (no bounces)
-* Tanmay: Call it System DT flow in plan, instead of decoupling flow.  Post plan to https://github.com/OpenAMP/openamp-system-reference/wiki 
+* (DONE) Tanmay: Call it System DT flow in plan, instead of decoupling flow.  Post plan to https://github.com/OpenAMP/openamp-system-reference/wiki 
 * (DONE) Nathalie: Check with Etsam about 8am PT slot
 
 ==  Decisions: ==
@@ -595,13 +595,13 @@
 * Frequency to reconvene?
 		
 == Action items ==
-* (In progress) Tanmay & Tomas to come back to say when can have this initial milestone
+* (DONE) Tanmay & Tomas to come back to say when can have this initial milestone
 * (DONE) Arnaud to come back to say when can have this initial milestone
 * (Carried fwd) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * (DONE) Nathalie: Send invitation for weekly in this timeslot
 * (DONE) Nathalie: Create area in OpenAMP Wiki to put documents, notes
 * (DONE) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
-* For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?  
+* (DONE) For boards: Nail down a bit more for future goal platform(s). How many Kria KV260 kits do we need?  
 
 
 == Notes ==
