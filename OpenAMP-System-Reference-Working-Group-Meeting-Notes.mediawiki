@@ -1,3 +1,99 @@
+= 2021-09-29 =
+==  Attended ==
+* Bill
+* Dan
+* Arnaud
+* Tanmay
+* Tomas
+* Nathalie
+* Jeff -> Etsam
+
+==  Agenda ==
+* Bill's notes on Xilinx instructions
+* Etsam: What Mentor will work on
+* Tanmay: Spreadsheet of SW components for Xilinx example
+* Xilinx topics: PMU ROM, meta-som
+* Wind River timeline
+* Per platform checklist
+* What to target for next week?
+
+==  Action items ==
+* Tanmay to share the link to the spreadsheet of SW components needed for example
+* Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
+* Nathalie: Ping Maarten for confirmation on date for app-services call
+* Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
+* Bill will add some more structure to per-platform checklist Google Doc
+
+==  Decisions ==
+* Would be great if Etsam can look into RTOS-RTOS
+
+==  Notes ==
+* Bill published raw notes & started summary section
+** https://docs.google.com/document/d/1PJz1Dv1fEZE12tljVj8GUNdmgSeVdHiFtGk64Ht59Sc/edit?usp=sharing
+** Tanmay has updated doc to work with server image to cover the missing dependencies
+** Would like to test with a Docker image b/c has even less stuff in it
+** Trying to automate the procedure so that it could go into CI
+** Bug?: If you build successfully, then clean the DT or kernel, change & build again, you get a new WIC image but doesn't build a new QEMU boot conf, so 'run qemu' picks up the old conf
+*** Bill: 
+**** Was wiping /tmp and building from sstate & that works
+**** But if you're just hacking the DT, you want that to work
+*** Tanmay: "clean all" wipes everything on the particular package & openamp image minimal
+*** Bill: That is a workaround, but OE isn't supposed to work that way.  If it rebuilds the image, it should rebuild the QEMU boot conf.
+** Pain point: Creates WIC image & have to round up to a power of 2, which is an awkward manual step
+*** Tanmay: This is handled by PetaLinux overlays.  Documented the step b/c allows us to see.
+*** Bill: Would think WIC should let us do it in WIC configuration, but haven't investigated
+*** Tanmay: We can probably put that command in bitbake recipe of QEMU
+*** Bill: Can be automatable, but would be good if built-in instead of fix-up
+*** Bill: Is this general QEMU requirement, or Xilinx QEMU requirement?  Xilinx QEMU is using SD card peripheral.  If it's upstream QEMU, then there should be a fix we can pull in.
+* Next: Bill will finish automation script, then we can iterate on enhancing it
+* Etsam: Need to solidify on ideas on what would like to work on. Would like to focus on RTOS on remote & host config.  If there are things that are higher priority, could try to contribute on those.  
+** Tomas: Bill has been interested in having Linux -> RTOS as host for another remote, so it is on the radar
+** Etsam: Chain configuration is important.  Should have 2 RTOS working together first.
+** Bill: Would be great if you could look at RTOS-RTOS.
+** Etsam: Can maybe have something to share in a few weeks.
+** Arnaud: 
+*** Zephyr w/ RPMsg using multicore instance for core 1 to talk to core 2 & core 3 using OpenAMP.  Not yet mature.  
+*** Using 1 core in master mode discussing w/ 2 cores in slave mode.  Trying to make it more flexible to have 2 instances of RPMsg with 1 in master and 1 in slave.
+*** Using virtio back-end without remoteproc.  Based on Kumar's work ___.  Should be able to adapt to have resource table to define resources.
+*** https://github.com/zephyrproject-rtos/zephyr/pull/38734
+*** https://github.com/zephyrproject-rtos/zephyr/pull/38328
+* Tanmay: Have created spreadsheet of OpenAMP SW components needed for end-to-end example to boot to rootfs & run the application
+** Tanmay to share the link to the spreadsheet of SW components needed for example
+** Raw components to flash on the HW
+** Bill: Would like to build the kernel & OpenAMP repo every CI step
+** Bill: Will want to tweak DT as part of step.  OK if start with a DT & add overlays, or generate w/ Lopper.  Don't want to start with TCL & XSCT.
+** Arnaud: Should we have an SD card image?  Then provide info on how to update the SD card image, to ensure compatibility between binaries.  Each company could provide an image/loader and document how to update everything w/ Yocto bitbake or other environment.
+** Bill: Prefer individual files
+** Arnaud: For ST would provide FIP with several binaries (Trusted Firmware standard, not U-Boot standard)
+** Tanmay: PMUFW, FSBL, TF & U-Boot could be in BOOT.bin, which would boot to U-Boot & let U-Boot boot the kernel & rootfs eventually.
+** Bill: Let's discuss when we have the candidate code to build the images b/c will know the pain points
+* Bill: Is there any more clarity on PMU ROM.  What's progress to distribute?  Currently, we need it for QEMU.  Do we actually need it?
+** Nathalie: Legal is backlogged with end of quarter.  Trying to figure out what license it would have to be distributed under if not in BSP.
+** Tanmay: Need to sync w/ PMU FW & QEMU team to ask if we need to call into ROM
+** Etsam: PMUFW provides system-wide services.  If you pull that out, some updates will likely be needed in other parts of code, likely TF.
+** Bill: PMUFW is solved - can be built from source easily.  The question is the PMU ROM for QEMU.  Real HW has ROM already.  But, it doesn't seem to run through it, throws into memory.
+** Tomas: Don't think there are callbacks into ROM, but should verify that.
+** Etsam: Think the PMU ROM could be eliminated, but best to check w/ Xilinx QEMU team.
+** Post-call update: Tomas: Edgar indicated we can run without PMU ROM, but then can't use PMU FW. Other option is to emulate the FW calls in QEMU. Edgar will discuss w/ Tanmay.
+* Bill: Have received KV260 board.  Want to look at ST board next.
+** Meta-xilinx & meta-som doesn't seem to have what I need to build for KV260.  No machine called KV260.  Think there's a release upcoming that will solve that.  Is that statement true?
+** Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
+** Bill: meta-petalinux is being pulled into the build. When used Tanmay's instructions, did see meta-som.  Wondering if internal version has more stuff in it.
+* Etsam: Does Xilinx QEMU contain CSU ROM?  Will we have same issue with CSU ROM?
+** Bill: Don’t think so.  QEMU command line is short-circuiting some of the 1st stages of the boot procedure.  Today, we're not loading CSU ROM.
+** Etsam: So, authenticated boot not supported with QEMU…
+* Bill: What does WR timeline look like?
+** Dan: Publishing binaries is still under debate. Virtio Zephyr work is under way.  Aiming to be public by end of October in prototype form.  Would open the door for hypervisorless virtio with full open source stack.  Platform: Xilinx QEMU ZCU102.
+** Nathalie: Ping Maarten for confirmation on date for app-services call
+* Per-platform checklist: Did anyone get a chance to tweak it?
+** Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
+** Bill will add some more structure to per-platform checklist Google Doc
+* For next week:
+** Bill: ST platform hands-on & similar notes to Xilinx one
+** Etsam: Will start on RTOS-RTOS configuration & loop in Jeff to discuss Zephyr vs Nucleus.
+** Arnaud: Priority for next month is OpenAMP release 2021.10 & supporting Bill
+
+
 = 2021-09-24 =
 
 ==  Attended ==
