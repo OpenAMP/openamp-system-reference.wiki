@@ -21,7 +21,8 @@
 * Tanmay to share the link to the spreadsheet of SW components needed for example
 * Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
 * Nathalie: Ping Maarten for confirmation on date for app-services call
-* Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
+* (DONE) Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
+** [https://docs.google.com/document/d/1_1jb59iN9paYqRKAKOnDXHBCM-UgLQa2F2l5lyiRz1Y/edit?usp=sharing V0 Copy in Archive Folder]
 * Bill will add some more structure to per-platform checklist Google Doc
 
 ==  Decisions ==
@@ -567,7 +568,7 @@
 * (DONE) Arnaud: Create GitHub repo openamp-system-reference
 * (DONE) Arnaud: Send Nathalie email account for accessing Google for work
 * (DONE) Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
-* Etsam, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* (DONE) Etsam, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * Kumar: Creating Ubuntu 20.04 Docker image
 * Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
 * Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy
@@ -693,7 +694,7 @@
 == Action items ==
 * (DONE) Tanmay & Tomas to come back to say when can have this initial milestone
 * (DONE) Arnaud to come back to say when can have this initial milestone
-* (Carried fwd) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* (Carried fwd - DONE) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * (DONE) Nathalie: Send invitation for weekly in this timeslot
 * (DONE) Nathalie: Create area in OpenAMP Wiki to put documents, notes
 * (DONE) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
