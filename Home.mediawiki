@@ -12,8 +12,7 @@ This working group aims to put together end-to-end system reference material sho
 [https://github.com/OpenAMP/openamp-system-reference GitHub repository openamp-system-reference]
 
 = Documentation =
-Placeholder
-
+WIP documentation folder on Google Drive: https://drive.google.com/drive/u/0/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt
 
 = Milestones =
 == Echo test ==
