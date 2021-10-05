@@ -23,7 +23,7 @@ Intruction to install the yocto environement, build and load an image, run the e
 For more information and help on the stm32mp15 platform and environment, please refer to [https://wiki.st.com/stm32mpu/wiki/Main_Page stm32mpu wiki].
 
 === Xilinx Echo Test Example ===
-Placeholder
+WIP: https://drive.google.com/drive/u/0/folders/1CqerKYLfwtQu0cnDFa00wqwznCpBK5WO
 
 
 = Future work = 
