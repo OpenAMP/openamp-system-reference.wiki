@@ -4,7 +4,7 @@ This working group aims to put together end-to-end system reference material sho
 
 = Communications = 
 * To sign up for the mailing list and to see the archives, visit [https://lists.openampproject.org/mailman/listinfo/openamp-system-reference this page]
-* Meetings: Small group who is working on the project is meeting meeting weekly on Friday during Aug-Sept 2021 & then will decide on frequency. 
+* Meetings: Small group who is working on the project is meeting meeting weekly on Wednesday during Aug-Oct 2021 & then will decide on frequency. 
 ** Reach out on the [https://lists.openampproject.org/mailman/listinfo/openamp-system-reference Mailing list] if you need info about this.
 ** [[OpenAMP-System-Reference-Working-Group-Meeting-Notes|Project meeting notes]]
 
@@ -12,7 +12,9 @@ This working group aims to put together end-to-end system reference material sho
 [https://github.com/OpenAMP/openamp-system-reference GitHub repository openamp-system-reference]
 
 = Documentation =
-WIP documentation folder on Google Drive: https://drive.google.com/drive/u/0/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt
+WIP documentation folder on [https://drive.google.com/drive/u/0/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt Google Drive]
+(Note: Google doc access is currently restricted to working group members. Will publish documents once they are sufficiently ready)
+
 
 = Milestones =
 == Echo test ==
@@ -23,14 +25,17 @@ Intruction to install the yocto environement, build and load an image, run the e
 For more information and help on the stm32mp15 platform and environment, please refer to [https://wiki.st.com/stm32mpu/wiki/Main_Page stm32mpu wiki].
 
 === Xilinx Echo Test Example ===
-WIP: https://drive.google.com/drive/u/0/folders/1CqerKYLfwtQu0cnDFa00wqwznCpBK5WO
+[https://drive.google.com/drive/u/0/folders/1CqerKYLfwtQu0cnDFa00wqwznCpBK5WO WIP document]
+(Note: Google doc access is currently restricted to working group members. To publish once it is sufficiently ready)
 
 
 = Future work = 
-Placeholder
 
-=== High level plan for Xilinx Software Stack ===
+== Efforts ==
+* Baremetal-baremetal
+* RTOS-RTOS
 
+== High level plan for Xilinx Software Stack ==
 * QEMU & initial doc – Mid Sept.
 * Userspace & kernel space demos – Sept end
 * Hardware demo – End - Oct.
