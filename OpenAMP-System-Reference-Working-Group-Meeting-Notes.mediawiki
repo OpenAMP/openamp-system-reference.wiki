@@ -24,7 +24,7 @@
 * Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.
 * Tanmay: Once both kernel & user space configurations up, measure & compare performance
 * Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
-* Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
+* (DONE) Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
 * All: Please review the [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1 updated checklist] & come prepared to discuss it next Wednesday
 
 ==  Decisions ==
@@ -154,10 +154,10 @@
 ==  Action items ==
 * Tanmay to share the link to the spreadsheet of SW components needed for example
 * Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
-* Nathalie: Ping Maarten for confirmation on date for app-services call
+* (In Progress) Nathalie: Ping Maarten for confirmation on date for app-services call
 * (DONE) Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
 ** [https://docs.google.com/document/d/1_1jb59iN9paYqRKAKOnDXHBCM-UgLQa2F2l5lyiRz1Y/edit?usp=sharing V0 Copy in Archive Folder]
-* Bill will add some more structure to per-platform checklist Google Doc
+* (In Progress) Bill will add some more structure to per-platform checklist Google Doc
 
 ==  Decisions ==
 * Would be great if Etsam can look into RTOS-RTOS
@@ -246,7 +246,7 @@
 
 ==  Action items ==
 * (DONE) Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
-* All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
+* (In Progress) All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
 
 ==  Decisions ==
 * Push the Wednesday call later by 1hr to avoid conflict with Zephyr TSC weekly call
