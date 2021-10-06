@@ -1,3 +1,137 @@
+= 2021-10-06 =
+==  Attended ==
+* Jeff 
+* Etsam
+* Tanmay
+* Nathalie
+* Tomas
+* Arnaud
+* Bill
+* Dan
+* Kumar
+* Paul
+* Etsam
+
+==  Agenda ==
+* Zephyr or Nucleus for RTOS-RTOS 
+* RPMSg in user space complications
+* What goes on Google Drive & what goes on Wiki
+* Any discussion points from Bill’s notes on ST build steps?
+* Any update on PMU ROM ELF?
+* What to shoot to accomplish before next Wednesday’s call?
+
+==  Action items ==
+* Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.
+* Tanmay: Once both kernel & user space configurations up, measure & compare performance
+* Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
+* Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
+* All: Please review the [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1 updated checklist] & come prepared to discuss it next Wednesday
+
+==  Decisions ==
+* Measure performance before deciding how to deal w/ RPMsg limitations in user space
+* Think we can demo user space application, but it's not stable right now. Need to put in effort in these areas.  This is not most critical though, so can back burner.
+* Google Drive for drafts, Wiki for more finished work, until we get Markdown docs in place.  Then Markdown will be official docs.
+
+==  Notes ==
+* Jeff: Zephyr or Nucleus for RTOS-RTOS 
+** Jeff is Product Manager for Nucleus.
+** Would love to have Nucleus as an option, but it's a proprietary (with source) commercial offering. Can make eval license available.
+** What is the guidance for the reference system?  Does Nucleus meet the criteria of being really low barrier?  
+** Tomas: Project is OSS focus, but would love to see commercial link to it as compatible.  Adjacent.  Shows the standardization.
+** Bill: 
+*** Agree. Wholly appropriate for our project to say "If you want to see it work with Nucleus, go here & can require login/license".  Same for VxWorks and other.
+*** RTOS-RTOS could also be bare metal-bare metal
+*** Would you disengage if Zephyr was the lead?
+** Jeff: No, we are happy to help promote OpenAMP & be a part of it.
+** Tomas: Suggest to get up & running w/ bare metal & Zephyr. Then next step of proprietary b/c there is always a need (e.g. safety cert).  Encourages standardization.
+** Etsam: OK to start w/ Zephyr & move to Nucleus w/ eval license.
+* Tanmay: RPMSg in user space complications
+** QEMU bring-up: RPMsg in kernel working fine.
+** Needs separate DT to run demo in kernel space vs user space b/c OpenAMP framework only supports 1 IPI for channel.  
+*** User space is using same IPI interrupt b/c they are hard-coded at compile time in Xilinx platform files for OpenAMP framework.  Single interrupt can't have 2 ISRs.
+*** For now, decided to use different interrupt for kernel space & user space, but problem is still there in OpenAMP reop & and described as known limitation in README, that have to recompile, including DT
+*** Think we should allow 2 channels in OpenAMP framework: 1 for kernel space & 1 for user space.  
+*** Arnaud: Do you use resource table in RPU firmware. You should be able to define 2 virtio resources with separate mailbox. Could have 1 dedicated for kernel & 1 for user space side.
+*** Tanmay: We are only using 1 device name and it is shared between user & kernel space.  
+*** Tomas: Xilinx specific?
+*** Tanmay: Think it is Xilinx specific, but need to explore more on OpenAMP side.
+*** Bill: 
+**** It's not a showstopper if we need different kernel & firmware to demo at first.
+**** Are you suggesting 2 separate vdev?  Yes.  This is a nice capability to demonstrate.
+**** Another thing we could do is unbind the driver before we start the app.
+**** Think the way you're going is a nice thing to demo.  But, if it gets hard, there are other options.
+*** Tanmay: 
+**** Will continue pursuing this as a background activity
+**** Customer might expect kernel driver separate from user space
+*** Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.  May take some time to get there.
+*** Bill: Know Xilinx uses RPMsg in user space.  Does anyone else?
+*** Tanmay: Was looking at TI page for PRU.  Otherwise don't know who else.
+*** Bill: When I left TI, this config was about doing firmware loading from user space.  PRU is tightly constrained co-processor, so it's a little challenge to use.
+*** Tomas: Think Cyril started doing in user space b/c of performance to avoid trapping all the time.  Does it improve?  
+*** Tanmay: If we want to transfer large buffer, user space RPMsg is really helpful.  RPU & APU share same memory.
+*** Bill: If you're transferring 16K at a time, you're not making a 16K message.  That's normally done via pass-by-reference.  Put pointer into message & send.  
+*** Bill: But, Tomas' Q is still valid - which is better performance? Once we have both configurations up, let's measure what we're getting.
+*** Tomas: Throughput with small packets & latency test would be good to have application do (on real board)
+*** Etsam: Do we want to simultaneously use RPMsg form user space & kernel space.  If yes, need Tanmay's changes.  If won't be used simultaneously then probably no change is needed.
+*** Tomas: Would like to avoid recompiling kernel.  Changing DT is easier to scale.
+*** Tomas: Big question: Is user space RPMsg faster?  If it's not, why bother?
+*** Bill: Having movable virtual devices will come up.  Even if we don't put RPMsg in user space, Dan's stuff will need signaling & notifications, which is similar to what we're doing.  These capabilities are important.  
+*** Bill: Limitation of putting RPMsg in user space, only 1 process. In kernel, have multi=process capability.
+*** Bill: If big performance improvement, could see
+*** Etsam: Arnaud's suggestion of separate IPI channels if there are channels available.
+*** Tomas: If you change in kernel, harder to change b/c have to upstream.  Can move much faster w/ user space on RTOS side, to add features & try them out.  Then can consider adding in kernel.
+*** Arnaud: We had such problem in co-processor example. Solution we found is to choose configuration in U-Boot.
+*** Bill: Agree, can have both residing on platform & then choose.
+*** Conclusion: Let's measure the performance & see where to go from there
+** Bug in driver: Can't load RPMsg user space firmware from remoterpoc sysfs
+*** Have to use xsdb debugger to load RPU firmware
+*** Getting help from Ben in Xilinx OpenAMP team
+** RPMsg User space demo doesn't work on QEMU, just ZCU102 HW
+*** Will get help from Xilinx QEMU team
+** After assigning separate channels, after booting board, only 1st demo works
+*** Need to investigate more
+** Conclusion: Think we can demo user space application, but it's not stable right now. Need to put in effort in these areas.  This is not most critical though, so can back burner.
+** Starting to work on KV260 SOM bring-up.  Will share instructions w/ Bill when ready.
+* What goes on Google Drive & what goes on Wiki?
+** Bill: The wiki is a stop-gap.  Would like to see this get into .rst or .md to go through Sphinx.
+** Arnaud: Need somehwere on GitHub or someplace to put docs that we want to share, instead of Google Drive.  Google Drive is good for drafts.
+** Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
+** Paul: Was trying to figure out what is the latest work in progress, but not visible on the Wiki. Thinking to put the notes in the Wiki instead of private notes.  Or, can collect project notes someplace.
+** Bill: Can use Google Drive as the staging area.  Paul can put docs in that folder.
+** Suggestion: Google Drive for drafts, Wiki for more finished work, until we get Markdown docs in place.  
+** Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
+* Bill: Spent time w/ ST board
+** https://docs.google.com/document/d/15Rdcg71ZZy8teZjLZqNpgwNocMQIwGKNr_55BSzY9SY/edit#
+** Had some network issues, but everything else went pretty well
+** Never tried working with meta-zephyr before.  It's reasonable.
+** Think we need to discuss if want to use meta-zephyr as a process.
+** ST has nice set of demo images already & works pretty well
+** Tried the bare metal demo.  Have not tried the FreeRTOS demo yet.
+** Working through questions with Arnaud.
+** SCMI
+*** Arnaud: Some differences between upstream & ST kernel b/c some blocking points. Have to discuss w/ Loic & project manager how to handle this.
+*** Bill: Would require changing low-level firmware?
+*** Arnaud: Don't know if our support team is OK to make this a supported flow.  Right now, it's an internal image.
+*** Bill: Can't use M4?
+*** Arnaud: You can't use the A7 b/c can't enable some clocks.  Fixed by an add-on to change the DT for phandle of clocks & some resets.
+*** Bill: Would be good to know how long to resolve the upstreaming blockage to determine path to take.
+*** Arnaud: Customer wants us to support the legacy.  Upstreaming the SCMI will break the legacy.
+** Demo w/ RPMsg char driver
+*** Arnaud: Don't have demo using old version. Not compatible. Can use RPMsg char but need to create specific endpoint on your side & co-processor side & each have to each other's address.
+*** Arnaud: Pushed RPMsg TTY last week.  Perhaps could make demo w/ TTY console.
+*** Bill: Good candidates for OpenAMP staging kernel b/c expect them to go in.
+*** Arnaud: A while ago, created Zephyr serial driver over RPMsg.  But probably not up-to-date.
+** Bill: 
+*** If we will continue using OE, want CI loop that publishes shared state, so ppl can get up-to-speed faster.  Maybe even publish some of the daily builds.  
+*** For CI on HW, expect board will boot, U-Boot will fetch uenv text file and execute.  Fetch kernel, initramfs & start kernel with these parameters.
+*** For QEMU, could try to make it work the same way.
+* Nathalie: PMU ROM ELF - meeting w/ Xilinx Legal today
+* What to shoot for next week?
+** Please review the updated checklist & come prepared to discuss it. (put link in notes)
+*** https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1
+** Tanmay: KV260: Need to try the built images on HW.  If they work right away, will send steps to Bill to try next week.
+
+
 = 2021-09-29 =
 ==  Attended ==
 * Bill
