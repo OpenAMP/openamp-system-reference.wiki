@@ -15,7 +15,7 @@
 ==  Action items ==
 * Tanmay: Check w/ Yocto team about "K26" vs "KV260"
 * Tanmay: Set autoboot to no & see if DHCP gets an IP address
-* Nathalie: Find out if we document that info someplace
+* (DONE) Nathalie: Find out if we document that info someplace (SOM schematic won't be published, just carrier card)
 * Tanmay: There is user guide on how to create boot.bin.  Will find it & send out.
 * Paul: Send link to wiki page
 
@@ -132,7 +132,7 @@
 * Tanmay: Once both kernel & user space configurations up, measure & compare performance
 * Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
 * (DONE) Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
-* All: Please review the [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1 updated checklist] & come prepared to discuss it next Wednesday
+* (DONE) All: Please review the [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1 updated checklist] & come prepared to discuss it next Wednesday
 
 ==  Decisions ==
 * Measure performance before deciding how to deal w/ RPMsg limitations in user space
@@ -261,10 +261,10 @@
 ==  Action items ==
 * Tanmay to share the link to the spreadsheet of SW components needed for example
 * Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
-* (In Progress) Nathalie: Ping Maarten for confirmation on date for app-services call
+* (DONE) Nathalie: Ping Maarten for confirmation on date for app-services call
 * (DONE) Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
 ** [https://docs.google.com/document/d/1_1jb59iN9paYqRKAKOnDXHBCM-UgLQa2F2l5lyiRz1Y/edit?usp=sharing V0 Copy in Archive Folder]
-* (In Progress) Bill will add some more structure to per-platform checklist Google Doc
+* (DONE) Bill will add some more structure to per-platform checklist Google Doc
 
 ==  Decisions ==
 * Would be great if Etsam can look into RTOS-RTOS
@@ -353,7 +353,7 @@
 
 ==  Action items ==
 * (DONE) Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
-* (In Progress) All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
+* (DONE) All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
 
 ==  Decisions ==
 * Push the Wednesday call later by 1hr to avoid conflict with Zephyr TSC weekly call
@@ -935,7 +935,7 @@
 == Action items ==
 * (DONE) Tanmay & Tomas to come back to say when can have this initial milestone
 * (DONE) Arnaud to come back to say when can have this initial milestone
-* (Carried fwd - DONE) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
+* (DONE) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * (DONE) Nathalie: Send invitation for weekly in this timeslot
 * (DONE) Nathalie: Create area in OpenAMP Wiki to put documents, notes
 * (DONE) Nathalie get access for Paul, Tanmay, Dan, anyone else access to OpenAMP Google Drive
