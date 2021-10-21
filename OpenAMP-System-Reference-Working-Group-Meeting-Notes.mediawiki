@@ -1,3 +1,110 @@
+= 2021-10-20 = 
+
+==  Attended ==
+* Bill, Tanmay, Dan, Tomas, Etsam, Arnaud, Nathalie, Paul
+
+==  Agenda ==
+* Individual updates
+** Tanmay’s experiments w/ SOM board and boot images I had built with openamp-image-minimal target
+** Bill posted initial version of KV260 notes in Google Drive
+** Arnaud update on sharing repos
+** Paul update on patches submitted to Zephyr
+* Arnaud: All Scenarios OS project
+* Tomas: How do we relate to LEDGE heterogeneous project (HPP)?
+
+==  Action items ==
+* Tanmay: Check w/ Yocto team about "K26" vs "KV260"
+* Tanmay: Set autoboot to no & see if DHCP gets an IP address
+* Nathalie: Find out if we document that info someplace
+* Tanmay: There is user guide on how to create boot.bin.  Will find it & send out.
+* Paul: Send link to wiki page
+
+==  Notes ==
+* Tanmay tried SOM Getting Started on MacOS
+** Not gunzip, had to install xz utilities
+** Used "screen" and it worked
+*** Bill: Just use the screen command from MacOS & it should work on Linux
+** Once booted up, think we can do the OpenAMP stuff
+* Tanmay: [https://docs.google.com/document/d/1lNCShSYzMNkGTRIhkg--64VfqJJwVj9agPSkJ_5hHiQ/edit?usp=sharing HW bring-up for KV260 Google doc]
+** Facing issues during boot with the images
+*** It's not getting beyond U-Boot
+*** Boot.scr is not same as what we have in PetaLinux BSP, which is different from ZCU102.  For ZCU102 the boot.scr are same.
+**** Nathalie: Your document says KV26, did you use KV260 BSP or K26 BSP?  These are different.  Starter kit is KV260, whereas SOM alone without carrier card is K26.
+**** Tanmay: Check w/ Yocto team about "K26" vs "KV260"
+* Bill: [https://docs.google.com/document/d/1zFYNXBbqFsSWTcu73sbuhzAUPPkodpJKFiZv2PsMC54/edit?usp=sharing KV260 notes]: 
+** Listed issues & questions that came up
+** Copy/pasted some diagrams from documentation that's helpful to non-Xilinx folks
+** Using pre-built images for KV260
+*** Can stop it at U-Boot & play around with it, but if try to do anything w/ Ethernet that doesn't work yet.  Need Ethernet support in U-Boot.
+*** Tanmay: Have seen TFTP boot working for internal SOM boards
+*** Tanmay: Set autoboot to no & see if DHCP gets an IP address
+** Vision CC schematics available but no SOM schematics available
+** It would be good to document QSPI & eMMC part #s & TPM part #s and maybe DDR part # so you can calculate fit & longevity
+*** Nathalie: Find out if we document that info someplace
+** Surprised that boot mode is locked down to QSPI on starter kit
+** Think we can work with A/B update mechanism
+** Would like to be able to automate the interaction w/ recovery program, using curl to program slot B & set it active, or something like that
+** Assuming 100K write cycles, like what's on ZCU102, think it could last ~7yrs in LAVA lab
+** Chatted w/ Michal & think could use JTAG boot
+*** How to use JTAG boot?  Do we need Xilinx tools, or can we use openOCD?  Saw there is a ZynqMP target in upstream.
+*** Has anyone used OpenOCD w/ this SOM?
+*** Bill: Does SOM work w/ the free tools?
+*** Nathalie: Should qualify for webpack free edition of tools
+** Where does the bitfile get loaded?  Where is FSBL getting it?
+*** Tanmay: BIF is not supplied with PetaLinux BSP
+*** Bill: If we need to recreate boot.BIN, how do we?
+*** Etsam: Can do from Vitis or PetaLinux w/ BIF.  Still need to know where the FPGA .bit file lives.
+*** Tanmay: There is user guide on how to create boot.bin.  Will find it & send out.
+*** Nathalie: dfx-mgr loads when you pull in the smartcam application. Not sure if a bitstream is needed for the default.
+* Arnaud
+** Discussed w/ project to know if possible to put as external the repo to be able to run kernel mainstream & u-boot for the ST M32MP1.  Think it should be possible.  Need to find the proper way to disclaim the support first.  Hope to share in a few weeks.
+** This looks interesting: https://git.ostc-eu.org/groups/OSTC/-/wikis/home
+*** Project to harmonize distribution independent from HW & be able to support different OSes
+*** They seem to support Zephyr, FreeRTOS & Linux
+*** Ultra96 boards
+*** Bill: Is this coming out of Open Harmony work?
+*** Arnaud: Yes. Just got this link ~1h before meeting, so have not looked in more detail. Some guys from this project were Linaro members before.
+*** Bill: Open Harmony is Huawei project & some Open Harmony work is happening in Linaro (Davide)
+*** Arnaud: Might meet some of our needs.  Not sure if should fork.  Multi firmware, multi image.
+*** Bill: Nice to have unified build instructions
+*** Arnaud: Guarantees that everything is working together
+** Saw OpenOCD for Zephyr, but have to look into more
+* Paul
+** Kumar asked to look what it would take to run ZCU102 w/ openAMP build for this project w/ Xilinx QEMU in Zephyr SDK.  Was old Xilinx QEMU, so updated to latest and submitted patches for updating Zephyr & Microblaze.  Was accepted - would go into next Zephyr SDK.  Still requires PMU ROM, which requires big download
+** Tanmay: Waiting for final approvals.  Not sure on the timeline.  So far haven't seen objections to make it available on xilinx.com for public download with binary-only license.
+** Done w/ tasks for this project for now
+** Tanmay: Is there instructions for upgrading SW stack?
+** Paul: Updated Xilinx QEMU should be available in the next release.  
+** Paul: Send link to wiki page
+* Bill: If you look at Zephyr docs for how to debug, tells you to download Linux SDK to get OpenOCD that works with ST board, which is very large download.  Suggested to Kumar & Paul to see if can make Zephyr version of OpenOCD work with MP1 platform. Would that be positive for ST?
+** Arnaud: Wrote this documentation 1-2 years ago. Since then, have upstreamed a lot of things.  Have to check that it's fully compliant to use the OpenOCD main project instead of the one containing SDK. Have to discuss w/ Paul & Kumar how we connect to the right target to debug when there are multiple targets.  
+** Bill: Sounds like a lot of deltas have been closed
+** Arnaud: Think should not be big delta.  Can't yet use OpenOCD for Zephyr, but can specify that you don't want to use the default one.
+** Paul: Would like to look into it.  Don’t have MP1 board yet - stuck in customs for a long time.  Think they lost it.
+** Arnaud: Think same for Avenger96.  Same processor & way to debug.  Could look at both.
+** Bill: Can you still order Avenger96?
+** Nathalie: 96boards.org sends you to page that says datasheet only available https://www.arrow.com/en/products/avenger96/arrow-development-tools
+* Tomas: LEDGE HPP has overlap w/ this group. Think they want to do some higher level stuff.  
+** Volunteered to present to LEDGE about what our group is working on
+** This group is coming from Device Tree world. Lot of those guys are PCIe/data center. Are we trying to bridge?
+** Bill: 
+*** If data center evolves to look like us.  
+*** If remote processor is on PCI card, that falls into our domain & we can deal with that.  
+*** Arm has a lot of interest in automotive & they are interested in big automotive case w/ big server chip and will want to augment that.  What if we took a big data center board & put it into industrial or automotive setting.  They probably don't want to change from ACPI to Device Tree.
+*** But once we don't have DT & connection is on PCI and not same chip, then resolve those differences, then it looks like what we are doing.
+** Tomas: Xilinx POV: Have been in embedded but getting dragged into SmartNICs, which is a very different world.
+** Tomas: How to make sure OpenAMP System Reference is aligned with HPP
+*** Bill: OpenAMP is lightweight community project w/ no engineering resources, just volunteers.  HPP has actual resources (infrastructure, people time).  HPP mission is to provide real engineering support to the relevant parts of OpenAMP that further the goals of HPP.
+* Tomas: HW is so far for System Reference ST & Xilinx.  What about NXP & TI? 
+** Bill: have poked NXP.  Would like to see both, but TI is not a Linaro member, so can't spend Linaro resources on TI.  
+** Nathalie: NXP & TI haven't come to the last few OpenAMP TSC meetings.
+** Bill: TI does come to OpenAMP RP calls. Maureen left NXP, so some handoff there.
+** Tomas: Important that we keep HPP updated on what we are doing here.  Maybe HPP will also be a place to recruit participants to OpenAMP System Reference.
+** Bill: Don't know if HPP will become project that RTOS vendors could join standalone, or if will require full LEDGE membership.
+** Tomas: Who else in RTOS or hypervisor might be interested?
+** Bill: Think group we have is good b/c small but have variety 
+
+
 = 2021-10-06 =
 ==  Attended ==
 * Jeff 
