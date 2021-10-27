@@ -1,3 +1,73 @@
+= 2021-10-27 =
+
+==  Attended ==
+* Bill, Tanmay, Dan, Nathalie, Tomas
+
+==  Agenda ==
+* Individual updates
+* Did anything interesting come out of OpenAMP System Reference presentation to LEDGE HPP group?
+* Any updates on recruiting TI or NXP to System Reference working group?
+* What to shoot to accomplish before next Wednesday’s call?
+
+==  Decisions/Conclusions ==
+* Let's look at KV260 recovery program & figure out how to script it.
+* Correction on wanting to use same kernel for everything.  Not expecting to mix ArmV7 and ArmV8 (32 & 64 bit).
+
+==  Action items ==
+* Tanmay will try PetaLinux boot script with Yocto flow images
+* Bill will try automation with recovery image (will involve soldering on a relay)
+* Bill: Send Nathalie email of who to share Drive with
+* Nathalie: Follow up on ELF approvals
+* Tomas & Nathalie: Try ordering the boards for LAVA again
+
+==  Notes ==
+* Tanmay update
+** Ethernet is not up on U-Boot yet, not even in internal SW stack.  Still To Do even on PetaLinux side. 
+*** Bill: Works on ZCU102?
+**** Tanmay: Yes
+*** Bill: 
+**** We can try to automate recovery image app, but user guide assumes a human is looking at web interface.  Need to figure out the HTTP request that actually gets things done on the board.  Would be nice if there was a document that describes the requests.  Or, maybe can look at the code that's public.
+**** For ST board, will set up SD card with U-Boot with TFTP to fetch a script & execute it (fetch kernel, initramfs w/ firmware). Could also test mode where U-Boot loads M4 first, then Linux.
+*** Tanmay: After rootfs, the ethernet is up.  Then, can TFTP kernel image & replace it into /boot section if we want to try multiple images without loading/unloading SD card.  Am doing this.
+**** Bill: Trouble if you load a kernel that doesn't work.  That's why prefer U-Boot based TFTP or using recovery image.
+*** Conclusion: Let's look at KV260 recovery program & figure out how to script it.
+** Was facing issues to boot images built with pure Yocto flow.  Checked w/ Yocto & boot team: lot of PetaLinux overlays are missing from pure Yocto flow.  Working with them to figure out what PetaLinux configurations are & will include in pure Yocto flow.
+*** Bill: Are there other problems besides just the script?  If you bring the PetaLinux script over, can you make it work, or are there problems underneath?  Can hack use the boot script that we want
+*** Tanmay: Bring the PetaLinux script over & try it out with images built.
+** Sent the boot.bin documents
+** K26 vs KV260
+*** K26 is SOM module
+*** KV260 is Starter Kit
+*** Whatever configuration in Yocto is for KV260 board and not SOM alone
+*** soc_variant: K26 + board_variant: KV = KV260
+* Bill: Haven't had a chance to work on this project this week
+* Dan: 
+** Focusing on tomorrow's app-services meeting.  Preparing updates on Zephyr virtio, which is public.
+** Hypervisorless virtio setup on Xilinx ZCU102.  Most of the code is public & will take it from there tomorrow.
+* Tomas: LEDGE HPP call is only once a month, so hasn't happened yet
+* Bill: How best to share WIP with other folks in Linaro?  Add them to the drive, or send PDFs?  e.g. Francois, Joachim are probably OK with read-only
+** Tomas: Fine to open up to ppl who are generally interested in it.
+** Nathalie: Fine to add ppl who we know.  Think the original idea was to just be careful about random ppl on internet accessing.  Grant gave member reps initial access, then some folders (e.g. System Reference) I added more ppl to the access.
+** Bill: Send Nathalie email of who to share Drive with
+* Tomas: What is the status on PMU ROM ELF?
+** Nathalie: Need to follow up w/ VP approvals during meeting this week. Think the other pieces needed for Legal to give green light are in place.
+* Any updates on recruiting TI or NXP to System Reference working group?
+** Bill: Will mention it in next Linaro-NXP call, which hasn't happened yet.  Have bugged John H at TI about being more involved in OpenAMP, but that is not on their radar right now.
+** Tomas: Think it will be easier to convince ppl once we have System Reference on 2 platforms.  Then can do a big push.
+* Bill: Originally, had said same kernel on all platforms, but that was before realized that was an Armv7 and Armv8 platform.  Not expecting 1 kernel for 32-bit & 64-bit.
+* Tanmay: Initially, thought building Yocto on SOM would be same as ZCU102.  Looks like PetaLinux overlays are way ahead on SOM board.  Is it OK if we start developing demos on QEMU so we have something to show & then can port demos once the HW is up?
+** Bill: Important to keep KV260 going in the background.  But, since long lead time for public, not urgent.  Would like to keep uncovering issues & trying to fix them.
+** Tanmay: RPU talking to R5 core 0 talking to R5 core 1
+** Bill: These are all use cases & will have several in flight.  At next Connect, we should demo the best stuff we have working at that time.  Currently focused on what we can accomplish by end of 2021.  Was hoping for automated CI for whatever state we're in, even if vendor kernels & stacks.  Want to be able to build & run tests nightly.
+** Tomas: Having trouble ordering on behalf of someone else b/c all the declarations about intermediaries.  Can Linaro order for themselves & we'll figure out a way to cover the expense?  
+** Bill: May be tricky
+** Tomas & Nathalie: Try 1 more time & then maybe ask Sales for help
+* For next time:
+** Tanmay will try PetaLinux boot script with Yocto flow images
+** Bill will try automation with recovery image (will involve soldering on a relay)
+** Nathalie: Follow up on ELF approvals
+** Tomas & Nathalie: Try ordering the boards for LAVA again
+
 = 2021-10-20 = 
 
 ==  Attended ==
