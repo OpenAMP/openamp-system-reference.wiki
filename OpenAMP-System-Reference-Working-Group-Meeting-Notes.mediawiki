@@ -83,11 +83,11 @@
 * Tomas: How do we relate to LEDGE heterogeneous project (HPP)?
 
 ==  Action items ==
-* Tanmay: Check w/ Yocto team about "K26" vs "KV260"
-* Tanmay: Set autoboot to no & see if DHCP gets an IP address
+* (DONE) Tanmay: Check w/ Yocto team about "K26" vs "KV260"
+* (Obsolete) Tanmay: Set autoboot to no & see if DHCP gets an IP address
 * (DONE) Nathalie: Find out if we document that info someplace (SOM schematic won't be published, just carrier card)
-* Tanmay: There is user guide on how to create boot.bin.  Will find it & send out.
-* Paul: Send link to wiki page
+* (DONE) Tanmay: There is user guide on how to create boot.bin.  Will find it & send out.
+* (DONE) Paul: Send link to wiki page
 
 ==  Notes ==
 * Tanmay tried SOM Getting Started on MacOS
@@ -198,7 +198,7 @@
 * What to shoot to accomplish before next Wednesday’s call?
 
 ==  Action items ==
-* Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.
+* (Obsolete) Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.
 * Tanmay: Once both kernel & user space configurations up, measure & compare performance
 * Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
 * (DONE) Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
