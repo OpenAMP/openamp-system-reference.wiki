@@ -1,3 +1,69 @@
+= 2021-11-03 =
+
+==  Attended ==
+* Bill, Etsam, Tanmay, Paul, Nathalie, Arnaud
+==  Agenda ==
+* Individual updates
+* Tanmay: KV260 BSP Yocto flow status.
+* Nathalie: KV260 ordering, PMU ROM ELF updates
+* What to work on before next Wednesday’s call?
+==  Decisions ==
+* Put on next week's agenda: Arnaud: SDK to use upstream versions.
+==  Action items ==
+* Bill: Milestones draft.
+* Arnaud: Cross check on loading of remoteproc before kernel
+* Tanmay: Focus on remoteproc & RPMsg driver development.
+* Etsam: Start on RTOS-RTOS communication on RPU cluster
+* Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
+==  Notes ==
+* Etsam: Planning to resume work on this project starting today
+* Tanmay: KV260 BSP Yocto flow status.
+** Previously, was stuck at U-Boot prompt
+** There's a gap between what PetaLinux configures & pure Yocto configures.  QSPI & other board-specific configurations not available in Yocto.  Supposed to have all the configuration in Yocto & PetaLinux as wrapper of Yocto, but it's not the case.  There is plan to move the configuration, but it is not there yet.  So, SOM boards cannot work with pure Yocto flow.
+** If we want to use SOM board, we can use it with PetaLinux to develop demo activity.  Currently, OpenAMP is not available for SOM yet.  They are enabling it now.  We can use it for demo development on the HW, but can't use pure Yocto flow yet.
+** Bill: Is including meta-petalinux enough, or you have to download the SDK & BSP?
+** Need SDK & BSP.
+** Bill: So, this board is not usable by this project at this time.
+** Nathalie: 2022.1 probably ~late spring time.  SOM release is staggered after Vivado release.
+** Bill: Wonder if we could talk to Michal about what could be done w/ upstream kernel + some patches
+* Arnaud: Hope to have something in coming weeks for SDK to use upstream version to show
+** Can share it when it will be available publicly
+* Paul: No active tasks right now. Following the project's progress.
+** Bill: Until HPP gets kicked off & officially resourced, probably won't get time from Paul yet.  Depends on getting more member interest.
+* Bill: Trying to automate KV260 board on weekend.  Looks workable, but may move out in our timeline b/c Yocto.  For OpenAMP CI, may have to stop U-Boot at prompt & give it commands to boot something else.  Not ideal.
+* Nathalie: KV260 order has been logged, but to ship it we need the end user statement from Dave on Linaro letterhead.  Should try to get that in while we have the Singapore team's attention & then can worry about order prioritization later.
+** Bill: End-Jan/Mid-Feb would likely be the earliest we could likely make good use of these boards.
+* Nathalie: PMU ROM ELF: Tomas & I have been pinging the VP.  Hopefully Tomas can follow up again during their 1:1 tomorrow.
+* Bill: Milestones: Thinking Mid-Dec, Mid-Feb, a few weeks before Connect
+** Focus on: Xilinx QEMU & ST board 
+*** Mid-Dec: Automated builds & running on those platforms w/ vendor kernel, vendor U-Boot, vendor OpenAMP library.  CI-ready.  Documentation on how you can reproduce these platforms.
+**** Etsam: System DT & Lopper?
+**** Bill: Not yet.  Will need to define a milestone for the intersection of that.
+*** ~January: Doing same w/ upstream kernel + maybe a few carried patches + libraries from OpenAMP git repo
+**** Dependency: Need a patch series that does remoteproc & RPMsg for Xilinx QEMU isolated.  Could use patch series from Ben for this, but if Tanmay has a re-based set of patches for upstream
+**** Tanmay: Draft 1 base patch is ready w/ remoteproc & in internal review.  Then need DT bindings.  After that, should not take long)
+**** Bill: Prefer adding RPMsg
+**** Tanmay: Next: Introduce mailbox & use RPMsg in kernel.  RPMsg patch set targeting internal review by early Dec.  Target mailing list mid-Dec.
+**** Bill: Don’t need to get accepted for this project.  Just need what's on public mailing list that we can integrate & prove.  Will measure when Tanmay's patch hits mailing list.
+*** Increasing # tests that run
+*** What else could we do before Connect (~April)?  
+**** Arnaud: What is the message we want to share?
+**** Bill: OpenAMP is accessible & easy to get started without too much bound up in vendor SDK.  So, should spend time on documentation.  Would be great if we could have another vendor or with hypervisorless virtio.  VxWorks demo is nice, but don't see how System Reference can engage yet.
+*** Arnaud working on upstream kernel, OP-TEE, U-Boot.  No SCMI yet b/c some blockers there.  
+*** Tanmay working on remoteproc & RPMsg patch series for submitting upstream.
+*** Arnaud: Showing OpenAMP in Linux user space would be interesting on Xilinx QEMU.  Nothing working like that on ST side.
+*** Bill: Believe what hypervisorless & user space need from kernel are similar.  Would be great if we could align those.
+*** Bill: If we could show platform loading remoteproc before kernel, would be interesting
+*** Arnaud: Think that's possible on ST, would need to cross-check.
+** Bill will take a shot at drafting the milestones
+** We'll bring in KV260 later 
+* What's on deck for the coming week?
+** Bill: Don't have much bandwidth this week.  Will work on milestones draft.
+** Arnaud: Will share what is planned for upstream stuff
+** Tanmay: Since KV260 effort is a bit blocked, will focus on remoteproc & RPMsg driver development.
+** Etsam: Will resume work on RTOS-RTOS communication on RPU cluster.  R5_0 as master.  Bring up another instance of RTOS on R5_1.  Will use upstream OpenAMP.
+
+
 = 2021-10-27 =
 
 ==  Attended ==
