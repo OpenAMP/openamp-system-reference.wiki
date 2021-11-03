@@ -2,19 +2,23 @@
 
 ==  Attended ==
 * Bill, Etsam, Tanmay, Paul, Nathalie, Arnaud
+
 ==  Agenda ==
 * Individual updates
 * Tanmay: KV260 BSP Yocto flow status.
 * Nathalie: KV260 ordering, PMU ROM ELF updates
 * What to work on before next Wednesday’s call?
+
 ==  Decisions ==
 * Put on next week's agenda: Arnaud: SDK to use upstream versions.
+
 ==  Action items ==
 * Bill: Milestones draft.
 * Arnaud: Cross check on loading of remoteproc before kernel
 * Tanmay: Focus on remoteproc & RPMsg driver development.
 * Etsam: Start on RTOS-RTOS communication on RPU cluster
 * Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
+
 ==  Notes ==
 * Etsam: Planning to resume work on this project starting today
 * Tanmay: KV260 BSP Yocto flow status.
@@ -81,10 +85,10 @@
 
 ==  Action items ==
 * Tanmay will try PetaLinux boot script with Yocto flow images
-* Bill will try automation with recovery image (will involve soldering on a relay)
+* (In progress) Bill will try automation with recovery image (will involve soldering on a relay)
 * Bill: Send Nathalie email of who to share Drive with
-* Nathalie: Follow up on ELF approvals
-* Tomas & Nathalie: Try ordering the boards for LAVA again
+* (In progress) Nathalie: Follow up on ELF approvals
+* (In progress) Tomas & Nathalie: Try ordering the boards for LAVA again
 
 ==  Notes ==
 * Tanmay update
@@ -396,7 +400,7 @@
 
 ==  Action items ==
 * Tanmay to share the link to the spreadsheet of SW components needed for example
-* Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP.
+* (DONE) Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP. --> 2022.1
 * (DONE) Nathalie: Ping Maarten for confirmation on date for app-services call
 * (DONE) Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
 ** [https://docs.google.com/document/d/1_1jb59iN9paYqRKAKOnDXHBCM-UgLQa2F2l5lyiRz1Y/edit?usp=sharing V0 Copy in Archive Folder]
@@ -672,7 +676,7 @@
 ==  Decisions ==
 
 ==  Action items ==
-* (IN PROGRESS) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
+* (DONE) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
 * (DONE) Tanmay to make updates Friday and let Bill know
 * (DONE) Nathalie to forward OpenAMP-rp meeting series to Tanmay
 * Tanmay to CC Bill on anything related to Xilinx R5 driver 
