@@ -1,3 +1,51 @@
+= 2021-11-10 =
+
+==  Attended ==
+* Tanmay, Dan, Tomas, Nathalie, Arnaud, Etsam, Bill M
+
+==  Agenda ==
+* Arnaud: SDK to use upstream versions.
+* Individual updates
+* What to work on before next Wednesday’s call?
+
+==  Action items ==
+* (DONE) Bill: Will dig up that post b/c may be interesting for Dan to talk to him & see if there's overlap in their work.
+* (DONE) Bill will send info to mailing list on MCU-MCU.
+* (DONE) Nathalie: Ping the TSC list for feedback on Bill's checklist
+* (DONE) Nathalie: Dig up the OpenAMP slides template
+* Bill will check if Dave is OOO or ping him about the rest of the attachment
+
+==  Notes ==
+* Arnaud update
+** Delivery to use mainstream for Linux is still in Legal review.  
+* Etsam update
+** Started to look at Zephyr & learned ropes of Zephyr build system and runtime components.  Working on building OpenAMP library with Zephyr in Master mode.
+* Dan update 
+** Colleague working on virtio for Zephyr got virtio net & entropy(?) device support.  Trying to figure out how to push that out for review.
+*** Link to the repo: https://github.com/danmilea/zephyr
+** Bill: Dev outside Linaro posted on one of the internal Jira cards was working on Zephyr as Xen guest + virtio.  Will dig up that post b/c may be interesting for Dan to talk to him & see if there's overlap in their work.
+*** Zephyr PR for xen: https://github.com/zephyrproject-rtos/zephyr/pull/39960
+* Bill update
+** MCU-MCU: Arnaud pointed Bill to some rpmsg based samples in Zephyr code base w/ QEMU.  Was able to reproduce that & verify it works.  Might be useful for Etsam to take a look at.  It also works ona physical ST MCU.  Will try when that board arrives.  Bill will send info to mailing list on MCU-MCU.
+* Tanmay
+** Internal reviews still going on for driver development.  Sent v2 to address the comments.  Got some more feedback & aim to post to upstream by end of this week.
+* Tomas: 
+** Presenting at HPP call next week.  Will explain OpenAMP System Reference project to them.
+** Looking for [https://docs.google.com/document/d/1NtJ0Bk9HKuMS9w_NYN-gb3BdSRYF-OOd0FWfzdM3D1w/edit?usp=sharing Bill's HPP document] & will make slides.  
+** Also looking for [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing Bill's checklist]
+*** Nathalie: I sent out Bill's checklist to TSC list and didn't hear back from anyone.  Did Bill get any other feedback on the checklist?
+*** Bill: Francois is organizing some meetings w/ Linaro members to define what's needed for HPP.  We should get some input that way.  
+*** Nathalie: Ping the TSC list for feedback on Bill's checklist
+** Nathalie: Dig up the OpenAMP slides template
+** Etsam: What is intersection of OpenAMP with HPP?
+** Bill: HPP is a collection of Linaro members who will decide how to apply resources.  Contributions will be in context of OpenAMP.
+* Nathalie
+** For KV260 board order for Linaro, got back 1st page from Dave but rest didn't come through.
+** Bill will check if Dave is OOO or ping him about the rest of the attachment
+* What to work on before next Wednesday’s call?
+** Tanmay: Working on upstreaming the driver
+** Tomas: System Reference slides to present at HPP
+
 = 2021-11-03 =
 
 ==  Attended ==
@@ -15,9 +63,9 @@
 ==  Action items ==
 * Bill: Milestones draft.
 * Arnaud: Cross check on loading of remoteproc before kernel
-* Tanmay: Focus on remoteproc & RPMsg driver development.
-* Etsam: Start on RTOS-RTOS communication on RPU cluster
-* Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
+* (In progress) Tanmay: Focus on remoteproc & RPMsg driver development.
+* (DONE) Etsam: Start on RTOS-RTOS communication on RPU cluster
+* (In progress) Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
 
 ==  Notes ==
 * Etsam: Planning to resume work on this project starting today
