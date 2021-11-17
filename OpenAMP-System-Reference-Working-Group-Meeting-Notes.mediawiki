@@ -1,3 +1,64 @@
+= 2021-11-17 =
+
+==  Attended ==
+* Bill, Dan, Tomas, Nathalie, Arnaud, Tanmay
+
+==  Agenda ==
+* Tomas, Bill: Update from presentation at HPP call
+* Individual updates
+* What to work on before next Wednesday’s call?
+
+==  Decisions/Conclusions: ==
+* HPP is a project getting kicked off within Linaro, which is a super set of what OpenAMP is doing.  Initial scope is the OpenAMP System Reference work.
+* We should try to have a 1 week virtual sprint in the new year
+
+==  Action items ==
+* Tomas: Add to slide 7: Want to showcase proprietary RTOSes
+* Tomas: Send Nathalie the latest slides after update
+* Nathalie: Update to new WR logo in the slides
+* Nathalie: PDF-ize & post & share the sharing link
+* Nathalie: Post the PPT template and presentation & share the sharing link to members
+* Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
+* (DONE) Nathalie: Find email from whoever else in Arun's team was having similar IT mailing list issue & send to Tanmay
+
+==  Notes ==
+* Tomas, Bill: Update from presentation at HPP call
+** Could use these slides as a starter when telling ppl about OpenAMP System Reference project
+** Tomas: Add to slide 7: Want to showcase proprietary RTOSes
+** Tomas: Send Nathalie the latest slides after update
+** Nathalie: Update to new WR logo in the slides
+** Nathalie: PDF-ize & post & share the sharing link
+** Nathalie: Post the PPT template and presentation & share the sharing link to members
+** Bill: HPP = Heterogeneous Processing/Platform Project in Linaro
+*** We're using this work to kick-start things
+*** Francois started a working doc that Bill M has added to that 
+*** Initial scope: OpenAMP System Reference, next steps + what server ppl interested in
+** Tomas: HPP is a super set of what we're doing here, not separate, will complement.  There are data center ppl involved too.
+** Bill: Things we heard yesterday:
+*** We had proposed VM, but there is interest in getting it to work in container.  Using containers to make this easier to use, similar to how RunX makes Xen easier to use via container life cycle management tools on top.
+*** How would this work in EDK & ACPI?  Would need more info on their use cases.
+*** Not everything in HPP would be in scope for OpenAMP, but a broad cross-section.  
+* Bill: Sent pull requests for Dan to look at.  Not sure if applicable.
+** Dan: Looks like we're not duplicating work.
+* Arnaud: No update.  Blocked in Legal review.  ETA mid-December.
+** Bill: Assuming for mid-Dec the target will be documenting in a shareable way the things we've already shown working.  Can show MCU-MCU on QEMU.  ST dual MCU platform would be nice.
+** Arnaud: Interesting to have virtual sprint next year to find way to integrate in common distribution to merge everything in 1 manifest repo.
+** Bill: Think virtual sprint is a good idea.
+** Nathalie: Has Bill organized one before & could offer guidance.
+** Bill: Kumar may have.  Could be as simple as 1hr meeting every day for a week w/ assumption that participants are working on this for most of the rest of the week.
+** Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
+* Tanmay update
+** Tried to post patches upstream.  Looks like our internal IT has firewall that's delaying.  Have an open ticket with IT.  First time posting on patchwork using Xilinx email ID.
+** Nathalie: Find email from whoever else in Arun's team was having similar IT mailing list issue & send to Tanmay
+* What to work on before next Wednesday’s call?
+** Tomas: Should we have next Wednesday's call?  Will people be around?  
+*** People will be around, let's have the call.
+** Tanmay: Hoping to get comments & post new patch set.  Once patch series merged, can start working on RPMsg framework.
+** Bill: Not sure
+** Arnaud: Busy on ST stuff
+** Dan: Nothing planned
+
+
 = 2021-11-10 =
 
 ==  Attended ==
@@ -13,7 +74,7 @@
 * (DONE) Bill will send info to mailing list on MCU-MCU.
 * (DONE) Nathalie: Ping the TSC list for feedback on Bill's checklist
 * (DONE) Nathalie: Dig up the OpenAMP slides template
-* Bill will check if Dave is OOO or ping him about the rest of the attachment
+* (DONE) Bill will check if Dave is OOO or ping him about the rest of the attachment
 
 ==  Notes ==
 * Arnaud update
@@ -843,7 +904,7 @@
 * System Ready & U-Boot
 
 ==  Action items ==
-* (IN PROGRESS) Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
+* (DONE) Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
 * (DONE) Nathalie: Check into supporting special efforts with KV260.
 
 ==  Decisions ==
