@@ -1,3 +1,58 @@
+= 2021-11-24 =
+
+==  Attended ==
+* Bill, Tomas, Dan, Nathalie, Etsam
+
+==  Agenda ==
+* Tanmay: Update on upstreaming
+* Nathalie: PMU ROM & KV260 updates
+* Other individual updates
+* 12/1 or not 12/1? Is much progress expected by 12/1 call if US folks are the ones with tasks in flight & US Thanksgiving is end of this week?
+* Continue with weekly sync, or change to every 2 weeks?
+* Objectives to complete before next meeting?
+*  Reminder to please respond to the poll for which weeks would be best candidates for a virtual sprint in ~Q1CY22: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
+		
+==  Decisions ==
+* Let's move to meeting every 2 weeks.  TBD if after 12/8 or in January.
+
+==  Action items ==
+* Nathalie: Find out what the meta-xilinx PR is & follow it.
+* Nathalie: Cancel 12/1 call.
+* All: Fill in the Doodle poll for virtual sprint: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
+
+==  Notes ==
+* Nathalie: PMU ROM & KV260 updates
+** PMU ROM ELF has approvals needed, so Tanmay can file the request for posting to Xilinx open downloads area, which is used 
+** KV260 - have the orders in w/ 60 week lead time.  Meta-xilinx SW support without PetaLinux is needed before we want to try to get the board.
+*** Nathalie: Find out what the meta-xilinx PR is & follow it.
+*** Bill: How big is the gap & can it be fixed from the outside?  What is the timeline for fixing?
+*** Tomas: Beyond the SOM board, there's something Yocto vs. PetaLinux that is incompatible that needs to be fixed & trying to put pressure on it.  Need to get clarity on what's going on and remind the tech leads to keep applying pressure.
+* Bill: Saw Tanmay's patch series hit the list.  Have not had a chance yet to review it.
+* Etsam: Spent few hours this week on enabling OpenAMP on RPU cluster. Started with pre-canned IPC RPMsg application.  Then started looking for ZCU102 board port in Zephyr & couldn't find.  Want to use ZCU102 b/c have been using extensively internally & want to be able to leverage that driver work.
+** Dan: Running Zephyr kernel on R5 on simulated ZCU102. Works with QEMU R5 config.  Tweaked it to use 2nd serial console.  No special config to do. You just build Zephyr w/ hello world for qemu_cortex_r5. Using remoteproc to load it.  PetaLinux on A53.  Can run RTOS or Zephyr on one of the R5s using remoteproc.  Should be possible to start both R5 but haven't tried.
+** Bill: https://docs.zephyrproject.org/latest/boards/arm/qemu_cortex_r5/doc/index.html
+** Etsam: This had been a blocker.  Now unblocked: Can continue w/ the QEMU model.
+* Dan: Pushed some more virtio updates for Zephyr in the Zephyr fork on GitHub.  Now have support for virtionet console __ device.  9p is work in progress.
+** Tomas: What's missing now from Zephyr port?
+** Dan: Hypervisorless adaptations are ongoing.  In macro hell b/c that's what Zephyr uses.  Hope to get it done soon.
+** Bill: Is the R5 work on QEMU related to this?
+** Dan: Yes, goal is to use ZCU102 board emulated. 
+* Should we have 12/1 meeting?
+** US folks OOO for Thanksgiving
+** Dan OOO on 12/1
+** Nathalie: Cancel 12/1 call.
+* Every week or every 2 weeks?
+** Bill: Things are slowing down.  In favor of 2 weeks.
+** Dan: Agree
+** Tomas: Agree
+** Etsam: Agree
+** Maybe starting in January.  We'll start with 8th & TBD if we meet 15th Dec.  Likely last 2 weeks of Dec won't have much progress, so probably will cancel those.
+* Objectives to complete before next meeting?
+** Nothing specific
+*  Reminder to please respond to the poll for which weeks would be best candidates for a virtual sprint in ~Q1CY22: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
+** Nathalie: If you don’t know what would be best weeks, at least mark what weeks would not be bad weeks (bad weeks = release crunch, OOO, or when you will be very tied up)
+
+
 = 2021-11-17 =
 
 ==  Attended ==
