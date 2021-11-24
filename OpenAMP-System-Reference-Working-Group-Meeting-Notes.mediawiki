@@ -17,7 +17,7 @@
 
 ==  Action items ==
 * Nathalie: Find out what the meta-xilinx PR is & follow it.
-* Nathalie: Cancel 12/1 call.
+(DONE) * Nathalie: Cancel 12/1 call.
 * All: Fill in the Doodle poll for virtual sprint: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
 
 ==  Notes ==
@@ -73,7 +73,7 @@
 * Nathalie: Update to new WR logo in the slides
 * Nathalie: PDF-ize & post & share the sharing link
 * Nathalie: Post the PPT template and presentation & share the sharing link to members
-* Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
+* (In progress) Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
 * (DONE) Nathalie: Find email from whoever else in Arun's team was having similar IT mailing list issue & send to Tanmay
 
 ==  Notes ==
@@ -124,7 +124,7 @@
 * Individual updates
 * What to work on before next Wednesday’s call?
 
-==  Action items ==
+==  Actions ==
 * (DONE) Bill: Will dig up that post b/c may be interesting for Dan to talk to him & see if there's overlap in their work.
 * (DONE) Bill will send info to mailing list on MCU-MCU.
 * (DONE) Nathalie: Ping the TSC list for feedback on Bill's checklist
@@ -247,12 +247,12 @@
 * Let's look at KV260 recovery program & figure out how to script it.
 * Correction on wanting to use same kernel for everything.  Not expecting to mix ArmV7 and ArmV8 (32 & 64 bit).
 
-==  Action items ==
-* Tanmay will try PetaLinux boot script with Yocto flow images
-* (In progress) Bill will try automation with recovery image (will involve soldering on a relay)
-* Bill: Send Nathalie email of who to share Drive with
-* (In progress) Nathalie: Follow up on ELF approvals
-* (In progress) Tomas & Nathalie: Try ordering the boards for LAVA again
+==  Actions ==
+* (DONE) Tanmay will try PetaLinux boot script with Yocto flow images - Using Petalinux boot script won’t help to boot because other configurations are missing in Yocto flow for SOM as well.
+* (DONE) Bill will try automation with recovery image (will involve soldering on a relay)
+* (DONE) Bill: Send Nathalie email of who to share Drive with - Bill added them.
+* (DONE) Nathalie: Follow up on ELF approvals
+* (DONE) Tomas & Nathalie: Try ordering the boards for LAVA again
 
 ==  Notes ==
 * Tanmay update
@@ -316,7 +316,7 @@
 * Arnaud: All Scenarios OS project
 * Tomas: How do we relate to LEDGE heterogeneous project (HPP)?
 
-==  Action items ==
+==  Actions ==
 * (DONE) Tanmay: Check w/ Yocto team about "K26" vs "KV260"
 * (Obsolete) Tanmay: Set autoboot to no & see if DHCP gets an IP address
 * (DONE) Nathalie: Find out if we document that info someplace (SOM schematic won't be published, just carrier card)
@@ -562,8 +562,8 @@
 * Per platform checklist
 * What to target for next week?
 
-==  Action items ==
-* Tanmay to share the link to the spreadsheet of SW components needed for example
+==  Actions ==
+* (DONE) Tanmay to share the [https://docs.google.com/spreadsheets/d/14tNdsf0c6hCW6W8UMegfYbj8JCjcG9B66hx0QaHZz6w/edit#gid=0 link to the spreadsheet of SW components needed for example]
 * (DONE) Tanmay: Will ask Xilinx Yocto team about meta-som for KV260.  PetaLinux BSPs are released for KV260.  PetaLinux overlays are all on top of Yocto.  Will ask when that will go out in Yocto release instead of PetaLinux BSP. --> 2022.1
 * (DONE) Nathalie: Ping Maarten for confirmation on date for app-services call
 * (DONE) Nathalie: Save a V0 of per-platform checklist and then this one can be the working copy
@@ -655,7 +655,7 @@
 * Make checklist of features per platform
 * What to shoot to accomplish before next Wednesday’s call?
 
-==  Action items ==
+==  Actions ==
 * (DONE) Nathalie: Move the Wednesday call to 1hr later because of Kumar recurring conflict
 * (DONE) All: Please review & tweak the checklist before we turn it into a 2-D table: https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?usp=sharing
 
@@ -728,7 +728,7 @@
 * What to shoot to accomplish before next Friday’s call
 * Rescheduling to better slot
 
-==  Action items ==
+==  Actions ==
 * (DONE) Dan, Arnaud: Sign up for mailing list with gmail account
 * (DONE) Nathalie: Check for bounces (no bounces)
 * (DONE) Tanmay: Call it System DT flow in plan, instead of decoupling flow.  Post plan to https://github.com/OpenAMP/openamp-system-reference/wiki 
@@ -843,7 +843,7 @@
 * (DONE) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
 * (DONE) Tanmay to make updates Friday and let Bill know
 * (DONE) Nathalie to forward OpenAMP-rp meeting series to Tanmay
-* Tanmay to CC Bill on anything related to Xilinx R5 driver 
+* (In progress) Tanmay to CC Bill on anything related to Xilinx R5 driver 
 * (DONE) Nathalie: Let Linaro IT know we still have issues with list
 * (DONE) Nathalie: Send Tanmay the correct email ID for the list
 * (DONE) Nathalie: Send out another poll for moving the meeting time
@@ -958,7 +958,7 @@
 ** Have folks been getting the TSC, TSC-voting, system-reference emails?
 * System Ready & U-Boot
 
-==  Action items ==
+==  Actions ==
 * (DONE) Nathalie: Set up discussion with Xilinx Legal if we can post just this ELF outside of export control
 * (DONE) Nathalie: Check into supporting special efforts with KV260.
 
@@ -1035,7 +1035,7 @@
 * Individual updates
 * What to discuss next call
 
-==  Action items ==
+==  Actions ==
 * (DONE) Tanmay: Email Nathalie for help on open sourcing flow at Xilinx 
 
 ==  Notes ==
@@ -1116,8 +1116,8 @@
 * (DONE) Etsam, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
 * Kumar: Creating Ubuntu 20.04 Docker image
 * Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
-* Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy
-* Bill: To be an "OpenAMP implementation" what are you supposed to support? - ask Bill to bring up in openamp-rp group (as part of which way of doing RPMsg discussion)
+* (DONE) Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy - Tanmay discussed w/ Ben & Sergei: Xilinx is using RPMSG char driver and Ben and Sergei will see how Arnaud’s upstream patches affects Xilinx use cases.
+* (DONE) Bill: To be an "OpenAMP implementation" what are you supposed to support? - ask Bill to bring up in openamp-rp group (as part of which way of doing RPMsg discussion) - this is in brainstorm checklist
 	
 ==  Notes ==
 * What infrastructure do we need to start with (mailing list – public/private?, git repo(s), etc) (Broaden scope of the Google Docs & wiki topics)
@@ -1236,7 +1236,7 @@
 * Figure this out later: Should we try to plan a virtual sprint?
 * Frequency to reconvene?
 		
-== Action items ==
+== Actions ==
 * (DONE) Tanmay & Tomas to come back to say when can have this initial milestone
 * (DONE) Arnaud to come back to say when can have this initial milestone
 * (DONE) Etsam, Dan, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
