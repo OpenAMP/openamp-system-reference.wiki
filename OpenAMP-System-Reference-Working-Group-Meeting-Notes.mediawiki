@@ -26,7 +26,7 @@
 * Arnaud, Bill, Dan, Etsam, Tanmay: estimate what you could have working for demo by March/April
 * Dan: Early 2022 provide walk through of how to reproduce hypervisorless virtio on ZCU102 with the GitHub published virtio infrastructure
 * Dan: Discuss app-services work for Zephyr with Kumar
-* Nathalie: Set up series for every 2 weeks starting 1/5
+* (DONE) Nathalie: Set up series for every 2 weeks starting 1/5
 
 ==  Notes ==
 * Tanmay:
@@ -99,7 +99,7 @@
 
 ==  Action items ==
 * Nathalie: Find out what the meta-xilinx PR is & follow it.
-(DONE) * Nathalie: Cancel 12/1 call.
+* (DONE) Nathalie: Cancel 12/1 call.
 * All: Fill in the Doodle poll for virtual sprint: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
 
 ==  Notes ==
@@ -150,8 +150,8 @@
 * We should try to have a 1 week virtual sprint in the new year
 
 ==  Action items ==
-* Tomas: Add to slide 7: Want to showcase proprietary RTOSes
-* Tomas: Send Nathalie the latest slides after update
+* (DONE) Tomas: Add to slide 7: Want to showcase proprietary RTOSes
+* (DONE) Tomas: Send Nathalie the latest slides after update
 * Nathalie: Update to new WR logo in the slides
 * Nathalie: PDF-ize & post & share the sharing link
 * Nathalie: Post the PPT template and presentation & share the sharing link to members
@@ -263,7 +263,7 @@
 * Arnaud: Cross check on loading of remoteproc before kernel
 * (In progress) Tanmay: Focus on remoteproc & RPMsg driver development.
 * (DONE) Etsam: Start on RTOS-RTOS communication on RPU cluster
-* (In progress) Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
+* (DONE) Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
 
 ==  Notes ==
 * Etsam: Planning to resume work on this project starting today
@@ -516,7 +516,7 @@
 ==  Action items ==
 * (Obsolete) Bill: Want to get to point where we have 1 kernel image for all the platforms.  Need to add that to checklist.
 * Tanmay: Once both kernel & user space configurations up, measure & compare performance
-* Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
+* (DONE) Nathalie: Work w/ Arnaud to get docs page on OpenAMP Project website
 * (DONE) Nathalie: Add note to Wiki that the Google folder is just accessible by members of the working group.
 * (DONE) All: Please review the [https://docs.google.com/document/d/1Y3fpQV8A9CQD1ye5YYX4Gyi80f1VTHo892zJv64ZzMg/edit?pli=1 updated checklist] & come prepared to discuss it next Wednesday
 
