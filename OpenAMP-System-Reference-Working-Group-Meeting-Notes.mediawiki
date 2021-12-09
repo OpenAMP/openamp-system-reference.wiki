@@ -1,3 +1,85 @@
+= 2021-12-08 =
+
+==  Attended  ==
+* Tanmay, Tomas, Arnaud, Bill, Dan, Nathalie
+
+==  Agenda  ==
+* Reminder on poll for virtual sprint
+* Ask Arnaud about docs to post on website
+* Individual updates
+* Should System Reference group write up a proposal for possible OpenAMP contracting $ for board to vote on?
+* What to work on for 12/31 milestone?
+* Should we reconvene on 12/15?
+* When to reconvene in new year?
+
+==  Decisions ==
+* Next call in early January, every 2 weeks
+* What to target for 1/5?
+** Dan: Targeting to make what is in progress more shareable
+** Bill: Reproducible builds
+** Arnaud: Document how to build using upstream SW
+** Tanmay/Nathalie: Get the PMU ROM ELF posted for wget
+** Tanmay: Continue efforts to upstream Xilinx driver
+
+==  Action items ==
+* Tanmay & Nathalie to discuss offline how to post the PMU ROM ELF to be able to wget
+* Arnaud, Bill, Dan, Etsam, Tanmay: estimate what you could have working for demo by March/April
+* Dan: Early 2022 provide walk through of how to reproduce hypervisorless virtio on ZCU102 with the GitHub published virtio infrastructure
+* Dan: Discuss app-services work for Zephyr with Kumar
+* Nathalie: Set up series for every 2 weeks starting 1/5
+
+==  Notes ==
+* Tanmay:
+** Tanmay & Nathalie to discuss offline how to post the PMU ROM ELF to be able to wget
+** Posted v2 and getting feedback from Matthieu
+*** Bill needs to catch up on the v2 status
+* Arnaud:
+** Still working on ST layers to be able to use mainstream SW
+** Have green light to share and there is an integrator working on the meta layer. Will send mail on list when it's ready to share.
+* Dan:
+** Have working prototype of Zephyr doing hypervisorleess virtio on ZCU102 with the GitHub published virtio infrastructure
+** Targeting more shareable state by end of year
+** Early next year, we can look at how to use it in end-to-end demo
+** Bill: Would be great to get a walk through on how to reproduce that
+* Bill: 
+** Working on automating the builds that we already have.  They take about 1h on decent HW.
+** Would like to see if can automate publishing of shared state, so that it's quicker to reproduce by new ppl.  Will hopefully work on for end of year.
+* Nathalie: Should System Reference group write up a proposal for possible OpenAMP contracting $ for board to vote on? Or, should we go with Maarten's proposal?
+** Tomas: We could see what Maarten writes up & build upon that.
+** Arnaud: Documentation for OpenAMP library.  Have re-worked code.  Not getting time to work on the docs.
+** Tomas: Need to specify which documentation: User POV, Adding own OS.  System reference will help us understand what's missing from docs.  This group should have input to what we need for docs.
+** Arnaud: System reference will have integrated platform.  Seeing that ppl are misunderstanding how to use openamp library & libmetal, how to install on platform, etc.
+** Dan: Challenge of ramp-up for Zephyr help.  Biggest challenge is documenting & preparing for upstream Zephyr.
+*** Arnaud: Are you discussing app-services Zephyr work with Kumar?
+*** Dan: No, will do. Thanks for suggestion.
+*** Arnaud: Would be good to make sure our integration proposal is feasible from Zephyr POV.
+* Ed's proposal: https://github.com/OpenAMP/open-amp/wiki/Technical-Writer-RFI
+** Tomas: This is more about organizing & finding gaps.  Can be done by someone without in-depth knowledge.  Then would be next phase of work to gather the information from the developers and put it all together.
+** Arnaud: Part of the documentation could be auto-generated from the code itself, so we would not have to maintain. e.g. API doc.  Could have someone put infrastructure in place that could be filled by SME.
+** Tomas: Layouts of memory areas & structures could also be auto-generated.
+* Arnaud: Discussed in openamp-rp about generating a spec document. Today there is only a 1st draft.
+** Bill: It definitely needs to be there.  What Arnaud wrote up + what existed was an outline of a spec.  Supportive of spending $ on docs if we think we have a plan of what might work.
+** Bill: Was Ed a tech writer previously?
+** Tomas: Yes, and he proposed fixed price.
+* Tomas: Should we set up a goal for Linaro Connect Virtual, or demo someplace?
+** Bill: https://www.linaro.org/blog/reimagining-linaro-virtual-events/
+*** They will be creating topic-specific events instead of a Connect week, without fixed date.
+*** We could try to have a mini event around heterogeneous processing or OpenAMP. Good/bad news: We could set our own timetable.
+*** Targeting for around when Connect would normally happen seems OK
+** Tomas: If everyone could estimate what they could have working for demo by March/April, we can discuss at our next call
+* Should we reconvene on 12/15 or 12/22 or 1/5?
+** Tomas, Nathalie OOO on 12/22
+** Bill: 1/5 makes sense
+** Nathalie: Set up series for every 2 weeks starting 1/5
+* What to target for 1/5?
+** Dan: Targeting to make what is in progress more shareable
+** Bill: Reproducible builds
+** Arnaud: Document how to build using upstream SW
+** Tanmay/Nathalie: Get the PMU ROM ELF posted for wget
+** Tanmay: Continue efforts to upstream Xilinx driver
+
+
+
 = 2021-11-24 =
 
 ==  Attended ==
