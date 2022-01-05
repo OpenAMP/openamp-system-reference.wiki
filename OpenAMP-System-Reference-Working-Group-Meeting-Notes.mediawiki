@@ -1,3 +1,95 @@
+= 2022-01-05 =
+
+==  Attended ==
+* Bill, Tomas, Nathalie, Dan, Arnaud, Jeff, Tanmay
+
+==  Agenda ==
+* What could be feasible for March/April demo?
+* Virtual sprint – checking month-by-month: Could sometime in January make sense?
+* Who is new Zephyr point of contact?
+* Individual updates.  Objectives for 1/5 call were:
+** Dan: Targeting to make what is in progress more shareable
+** Bill: Reproducible builds
+** Arnaud: Document how to build using upstream SW
+** Tanmay/Nathalie: Get the PMU ROM ELF posted for wget
+** Tanmay: Continue efforts to upstream Xilinx driver
+* What to aim to complete prior to next call?
+
+==  Decisions/Conclusions ==
+* Virtual sprint in week of Jan 31 
+* March/April demo goal
+** User-consumable instructions for Xilinx QEMU and ST HW
+** Automated build in VM with at least 1 test passing, from staging kernel & OpenAMP libraries main branch
+** Hypervisorless virtio demo on Xilinx QEMU with some OpenAMP attached + instructions/scripts to reproduce
+** Stretch: Outline of official OpenAMP documentation
+* Zephyr points of contact: Start with Kevin Townsend & Bill Mills & they may loop in others.
+
+==  Action items ==
+* Jeff: Once Tammy joins, send Nathalie her email address.
+* Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
+* Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
+* Nathalie: Set up the daily meetings for 1hr
+* Bill, Dan, Tanmay, Arnaud: Block off 4h/day during that week
+* Tanmay: Send instructions to download the ELF with the steps
+
+==  Notes ==
+* Jeff: Etsam has left Mentor Embedded. Brought back a former Nucleus dev, Tammy, and she'll join next week.  She'll take up Etsam's role with OpenAMP.
+** Jeff: Once Tammy joins, send Nathalie her email address.
+** Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
+* What could be feasible for March/April demo?
+** Platforms: Xilinx QEMU, ST HW
+*** User-consumable instructions for these platforms
+** Build from a staging kernel at OpenAMP (TBD if Xilinx patches will get in by then, or else RFC patches) & OpenAMP libraries from main branch
+*** Automated builds, at least 1 test passing
+*** Build in a VM. Options: GitHub actions, EC2, Linaro Jenkins
+** Hypervisorless Virtio demo on Xilinx QEMU with some OpenAMP attached with instructions/scripts to reproduce
+*** Currently uses pre-built SD card image from Xilinx release, to get QEMU for ZCU102.  Maybe could integrate w/ the PMU firmware stuff that Tanmay made available.
+** Stretch: Outline of official OpenAMP documentation
+** Vincent's work might have some overlap
+* Hypervisorless virtio
+** Followed the instructions to boot QEMU with ZCU102 as target.  Uses whatever Xilinx kernel is there in the release & other components.  
+** Nothing that hypervisorless virtio introduces
+** Xilinx has quite a bit of patches
+** Dan: Figure out which Xilinx patches are needed, so we can know what needs to get upstream for this demo to work with upstream kernel.
+** Currently using hack w/ a char device that supports select
+* Virtual sprint
+** What would it look like? 1 week. 1hr sync/day. Carve out good chunk of that time this week to work on OpenAMP.  Could set up a group Slack.
+*** Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
+** Arnaud: First step could be to get the staging kernel together.  Not sure if January is too early.  We have to try to merge in the non-upstream patches.
+** Bill: So we don't start out too ugly, could start with a personal repo first & get something working.
+** Tanmay: Last week of Jan can work.
+** Arnaud: Would depend on the week. May have to shift workday to be more aligned.
+** Bill: Jan Linaro members meeting is week of 24th
+** Dan: Could make end of Jan work
+** Week of Jan 31: Bill, Tanmay OK.  Arnaud, Dan: can't make the Friday, rest OK.  9am PT daily calls.
+*** Nathalie: Set up the daily meetings for 1hr
+*** Bill, Dan, Tanmay, Arnaud: Block off 4h/day during that week
+* Zephyr point of contact
+** Kevin Townsend will take over the Zephyr TSC role.  Bill will also have an expanded role in Zephyr.  Some others will be involved too.
+* Individual updates.  Objectives for 1/5 call were:
+** Dan: Targeting to make what is in progress more shareable
+*** Cleaning up.  Getting close, no commit date.
+** Bill: Reproducible builds
+*** Shooting for 2 weeks from now
+*** Want to build Xilinx & ST builds that are already documented. Might switch to upstream ST configuration.  Script to EC2 instance.
+** Arnaud: Document how to build using upstream SW
+*** https://github.com/STMicroelectronics/meta-st-stm32mp-oss
+*** Gets updated every 1-2 weeks
+*** Manual setup would be of interest to us
+*** Yocto layer: ST is based on dumfel but meta-layer is based on easter.  May need 2 different environments for Linux & Zephyr part.  Can try to set up a staging w/ everything on easter.
+*** Arnaud: https://github.com/STMicroelectronics/meta-st-stm32mp-oss/blob/honister/doc/oss_zephyr.md dead link in in README should be https://github.com/STMicroelectronics/meta-st-stm32mp-oss/blob/honister/docs/oss_zephyr.md - the maintainer has been notified & will fix soon
+** Tanmay/Nathalie: Get the PMU ROM ELF posted for wget
+*** It's available now in public download area for wget with the license file in a zip
+*** Will make the QEMU process very easy
+*** Tanmay: Send instructions to download the ELF with the steps
+** Tanmay: Continue efforts to upstream Xilinx driver
+*** Still addressing Mathieu's comments
+*** Will have 1 round of internal review before posting next patch set.  Aiming to post in 2 weeks.
+* What to aim to complete prior to next call?
+** Dan, Bill, Tanmay: Continue on above
+** Arnaud: Nothing additional planned
+		
+
 = 2021-12-08 =
 
 ==  Attended  ==
