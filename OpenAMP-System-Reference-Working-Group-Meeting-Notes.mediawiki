@@ -28,9 +28,9 @@
 * Jeff: Once Tammy joins, send Nathalie her email address.
 * Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
 * Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
-* Nathalie: Set up the daily meetings for 1hr
-* Bill, Dan, Tanmay, Arnaud: Block off 4h/day during that week
-* Tanmay: Send instructions to download the ELF with the steps
+* Nathalie: Set up the daily meetings for 1hr during week of Jan 31, 2022
+* Bill, Dan, Tanmay, Arnaud: Block off 4h/day during week of Jan 31, 2022
+* (DONE) Tanmay: Send instructions to download the ELF with the steps
 
 ==  Notes ==
 * Jeff: Etsam has left Mentor Embedded. Brought back a former Nucleus dev, Tammy, and she'll join next week.  She'll take up Etsam's role with OpenAMP.
@@ -114,10 +114,10 @@
 ** Tanmay: Continue efforts to upstream Xilinx driver
 
 ==  Action items ==
-* Tanmay & Nathalie to discuss offline how to post the PMU ROM ELF to be able to wget
-* Arnaud, Bill, Dan, Etsam, Tanmay: estimate what you could have working for demo by March/April
+* (DONE) Tanmay & Nathalie to discuss offline how to post the PMU ROM ELF to be able to wget
+* (DONE) Arnaud, Bill, Dan, Etsam, Tanmay: estimate what you could have working for demo by March/April
 * Dan: Early 2022 provide walk through of how to reproduce hypervisorless virtio on ZCU102 with the GitHub published virtio infrastructure
-* Dan: Discuss app-services work for Zephyr with Kumar
+* Dan: Discuss app-services work for Zephyr with Kevin Townsend
 * (DONE) Nathalie: Set up series for every 2 weeks starting 1/5
 
 ==  Notes ==
@@ -192,7 +192,7 @@
 ==  Action items ==
 * Nathalie: Find out what the meta-xilinx PR is & follow it.
 * (DONE) Nathalie: Cancel 12/1 call.
-* All: Fill in the Doodle poll for virtual sprint: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
+* (Obsolete) All: Fill in the Doodle poll for virtual sprint: https://doodle.com/poll/n4wb9698y8748c76?utm_source=poll&utm_medium=link
 
 ==  Notes ==
 * Nathalie: PMU ROM & KV260 updates
@@ -247,7 +247,7 @@
 * Nathalie: Update to new WR logo in the slides
 * Nathalie: PDF-ize & post & share the sharing link
 * Nathalie: Post the PPT template and presentation & share the sharing link to members
-* (In progress) Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
+* (DONE) Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
 * (DONE) Nathalie: Find email from whoever else in Arun's team was having similar IT mailing list issue & send to Tanmay
 
 ==  Notes ==
