@@ -105,9 +105,9 @@
 ==  Action items ==
 * Jeff: Once Tammy joins, send Nathalie her email address.
 * Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
-* Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
-* Nathalie: Set up the daily meetings for 1hr during week of Jan 31, 2022
-* Bill, Dan, Tanmay, Arnaud: Block off 4h/day during week of Jan 31, 2022
+* (DONE) Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
+* (DONE) Nathalie: Set up the daily meetings for 1hr during week of Jan 31, 2022
+* (DONE) Bill, Dan, Tanmay, Arnaud: Block off 4h/day during week of Jan 31, 2022
 * (DONE) Tanmay: Send instructions to download the ELF with the steps
 
 ==  Notes ==
@@ -429,7 +429,7 @@
 * Put on next week's agenda: Arnaud: SDK to use upstream versions.
 
 ==  Action items ==
-* Bill: Milestones draft.
+* (DONE) Bill: Milestones draft.
 * Arnaud: Cross check on loading of remoteproc before kernel
 * (In progress) Tanmay: Focus on remoteproc & RPMsg driver development.
 * (DONE) Etsam: Start on RTOS-RTOS communication on RPU cluster
