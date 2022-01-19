@@ -1,3 +1,81 @@
+= 2022-01-19 =
+
+==  Attended:  ==
+* Bill, Dan, Arnaud, Nathalie, briefly Jeff & Tomas
+==  Agenda: ==
+* Individual updates.  Objectives from 1/5 call:
+** Dan: Targeting to make what is in progress more shareable
+** Bill: Reproducible builds
+** Tanmay: Continue efforts to upstream Xilinx driver
+* Should we use Discord for the Virtual Sprint?
+* What to work on prior to the Virtual Sprint in week of 1/31?  Any sprint pre-work?
+* HPP: Jira tracking of System Reference work
+* Is this timeslot still ok with everyone for 2022?
+==  Decisions: ==
+* We will use the Discord server for the Virtual sprint
+* Sprint objective: Have documentation available on OpenAMP wiki or doc to reproduce the demo. Start to try to integrate Xilinx, WR & ST demo, or at least come up with a plan for integration.
+==  Action items: ==
+* Tanmay: Send status update by email
+==  Notes: ==
+* Reference
+** Medium-term outlook: March/April demo goal
+*** User-consumable instructions for Xilinx QEMU and ST HW
+*** Automated build in VM with at least 1 test passing, from staging kernel & OpenAMP libraries main branch
+*** Hypervisorless virtio demo on Xilinx QEMU with some OpenAMP attached + instructions/scripts to reproduce
+*** Stretch: Outline of official OpenAMP documentation
+**  End of year goal proposed by Bill: 
+*** Generic heterogeneous version of QEMU that is not tied to any hardware. Linaro will focus on Arm CPUs. e.g. Mix and match your own combo of Cortex M, R, etc.
+* Dan: 
+** Hypervisorless virtio code has all been pushed to GitHub
+*** Kvmtool virtio back-end on OpenAMP project (believe master branch) + Dan's fork of Zephyr repo in a separate branch (hvlvirtio.0)
+**** Kvmtool: Have copy of kernel module that provides support for IPI
+**** https://github.com/OpenAMP/kvmtool/tree/master/user-mbox-rsld
+*** To do: Need to create the instructions to reproduce
+* Bill:
+** Working on reproducible builds today & tomorrow
+*** Was able to build what Dan & team had published for basic virtio
+*** Zephyr on A53 w/ virtio front-ends & QEMU w/ back-ends
+*** Looked over the patches
+*** Will start with ST upstream
+** Vincent from Linaro has an SCMI server running in Zephyr. Would like to reproduce that.
+*** He's taking a different approach to virtio, re-using OpenAMP virtio layer
+*** Want to look at both to see how they differ
+*** Need to check w/ Vincent if OK to share to this group
+* Arnaud:
+** No new updates
+** Focused on some ST work
+** Need to have deeper look at Vincent's patch for virtio SCMI
+*** Have not seen PR yet
+*** Had some discussion when he started this work, about OpenAMP virtio
+*** Following this b/c interesting if we can have something in common between virtualization & multiprocessor systems approach
+** Arnaud is more focused on IPC than virtualization
+* Discord
+** Nathalie, Bill, Tanmay, Dan have been able to join
+** We can re-use this Discord channel for the virtual sprint
+* What to work on prior to the Virtual Sprint in week of 1/31?  Any sprint pre-work?
+** Bill wants to get the reproducible builds done before we start
+** Sprint objective: Have documentation available on OpenAMP wiki or doc to reproduce the demo. Start to try to integrate Xilinx, WR & ST demo, or at least come up with a plan for integration.
+*** OpenAMP wiki could be first step, before Sphinx
+*** Requires all the code to be public - we think we're there. Xilinx ELF is published. ST is pretty close to upstream. Dan has pushed.
+*** Requires Dan's instructions.
+* HPP: Jira tracking of System Reference work
+** Think not all ppl on this call have access to Linaro Jira
+** Why Jira? Bill has to justify Linaro resource expenditure & want to get more members involved. Will be formalizing over next few weeks.
+** Bill will initially define work items through late-March/early-April is what we have defined in our medium term outlook for demo goal. See above for Bill's proposal for long-term goal.
+* Arnaud: Someone in Zephyr wants to implement sample using three processors, more realistic
+** https://github.com/zephyrproject-rtos/zephyr/pull/41908#issuecomment-1015658997
+** RPMsg only, no remoteproc framework nor resource table
+** Bill: circle w/ host/remote dependencies wouldn't really work w/ remoteproc loading
+** Arnaud: Not a real use-case, more to show capabilities.
+* Is this timeslot still OK for 2022
+** Dan, Arnaud, Bill: Yes
+* Virtual sprint planning
+** Nathalie will join on Monday to help get organized
+** Team can ping Nathalie to join one of the other syncs (except Tuesday have a conflict)
+** Dan & Arnaud can't join on Friday, so we will push out the 2/2 OpenAMP System Reference bi-weekly sync meeting to 2/9 and cover the wrap up then.  Arnaud will provide his wrap up by email.
+
+
+
 = 2022-01-05 =
 
 ==  Attended ==
