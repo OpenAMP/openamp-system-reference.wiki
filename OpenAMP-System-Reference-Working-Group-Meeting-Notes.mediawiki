@@ -319,12 +319,12 @@
 * HPP is a project getting kicked off within Linaro, which is a super set of what OpenAMP is doing.  Initial scope is the OpenAMP System Reference work.
 * We should try to have a 1 week virtual sprint in the new year
 
-==  Action items ==
+==  Actions ==
 * (DONE) Tomas: Add to slide 7: Want to showcase proprietary RTOSes
 * (DONE) Tomas: Send Nathalie the latest slides after update
-* Nathalie: Update to new WR logo in the slides
-* Nathalie: PDF-ize & post & share the sharing link
-* Nathalie: Post the PPT template and presentation & share the sharing link to members
+* (DONE) Nathalie: Update to new WR logo in the slides
+* (DONE) Nathalie: PDF-ize & post & share the [https://www.openampproject.org/docs/presentations/OpenAMPSystemReferenceProject_2021Nov.pdf sharing link]
+* (DONE) Nathalie: Post the PPT template and presentation & share the sharing link to members
 * (DONE) Nathalie: Poll this group for what week might be best to have a virtual sprint in the new year.
 * (DONE) Nathalie: Find email from whoever else in Arun's team was having similar IT mailing list issue & send to Tanmay
 
