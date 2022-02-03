@@ -197,7 +197,7 @@ This inform that following rpmsg channels devices have been created:
 *  a '''rpmsg-raw''' device
 
 ===== Demo 1: rpmsg-client-sample device =====
-* Principle:
+* Principle
 <blockquote>
 This demo is automatic run when the coprocessor firmware is started. It allows to confirm that the rpmsg and virtios  protocols are working properly.
 * The Zephyr requests the creation of the '''rpmsg-client-sample''' channel to the Linux rpmsg framework using the "name service announcement" rpmsg.
@@ -221,7 +221,7 @@ This demo is automatic run when the coprocessor firmware is started. It allows t
 ```
 </blockquote>
 ===== Demo 2: rpmsg-tty device =====
-* Principle:
+* Principle
 <blockquote>
 This channel allows to create a /dev/ttyRPMSGx for terminal based communication with Zephyr.
 </blockquote>
@@ -309,7 +309,7 @@ TTY 1: hello dev1
 ```
 3- Destroy RPMSG TTY devices
 
-* destroy the /dev/ttyRPMSG0
+* Destroy the /dev/ttyRPMSG0
 ```
 root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 -d rpmsg-tty 257 -1
 ```
@@ -328,29 +328,92 @@ The /dev/ttyRPMGx devices no more exists
 </blockquote>
 
 ===== Demo 4: rpmsg-char device =====
-* Principle:
+* Principle
 <blockquote>
 This channel allows to create a /dev/rpmsgX for sysfs based communication with Zephyr.
 </blockquote>
 
 * Demo
 <blockquote>
-1- Check presence of the /dev/rpmsg0
+1- Prerequisite
+:* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, an compile it in an arm environment unsing <code>make</code> instruction and install it on target
+:* optional enable rpmsg bus trace to observe rp messages in kernel trace:
+```
+echo -n 'file virtio_rpmsg_bus.c +p' > /sys/kernel/debug/dynamic_debug/control
+```
+2- Check presence of the /dev/rpmsg0
 : By default the Zephyr has created a rpmsg-raw channel 
 ```
 [   54.514795] virtio_rpmsg_bus virtio0: creating channel rpmsg-raw addr 0x402
 ```
-2- Check device exists
+3- Check device exists
+```
+root@stm32mp15-disco-oss:~# ls /dev/rpmsg?
+/dev/rpmsg0
+```
+4- Send and receive messages on /dev/rpmsg0
+:  The zephyr is programmed to resent received message with a prefixed "from ept 0x0402: ", 0x0402 is the zephyr endpoint address
+```
+root@stm32mp15-disco-oss:~# ./rpmsgping /dev/rpmsg0
+message for /dev/rpmsg0: "from ept 0x0402: ping /dev/rpmsg0"
+```
+</blockquote>
+
+===== Demo 5: Multi endpoint demo using rpmsg-ctrl device =====
+* Principle
+<blockquote>
+Use the rpmsg_ctrl RPMSG_CREATE_EPT_IOCTL IoCtrl to instantiate endpoints on Linux side. Theses endpoint will not be associated to a channel
+but will allows to communicate with a predefined remote proc endpoint. For each endpoint created, a /dev/rpmsg sysfs interface will be created
+For this on Zephyr side an endpoint with a prefixed address 0x1 has been created. When it receive a message it resent a the message to the Linux sender endpoint  
+</blockquote>
+
+* Demo
+<blockquote>
+1- Prerequisite
+:* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, an compile it in an arm environment unsing <code>make</code> instruction and install it on target
+:* optional enable rpmsg bus trace to observe rp messages in kernel trace:
+```
+echo -n 'file virtio_rpmsg_bus.c +p' > /sys/kernel/debug/dynamic_debug/control
+```
+2- Check presence of the /dev/rpmsg0
+: By default the Zephyr has created a rpmsg-raw channel 
+```
+[   54.514795] virtio_rpmsg_bus virtio0: creating channel rpmsg-raw addr 0x402
+```
+3- Check device exists
 ```
 root@stm32mp15-disco-oss:~# ls /dev/rpmsg*
 /dev/rpmsg0       /dev/rpmsg_ctrl0
 ```
-3- Send and receive messages on /dev/rpmsg0
-:  The zephyr is programmed to resent received message with a prefixed "from ept 0x0402: ", 0x0402 is the zephyr endpoint address
+4- Create 3 new endpoints
 ```
-root@stm32mp15-disco-oss:~# ./ping2 /dev/rpmsg0
+./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint1 100 1
+./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 101 1
+./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 103 1
+root@stm32mp15-disco-oss:~# ls /dev/rpmsg?
+/dev/rpmsg0  /dev/rpmsg1  /dev/rpmsg2  /dev/rpmsg3
+
+```
+5- Test them
+```
+root@stm32mp15-disco-oss:~# ./rpmsgping  /dev/rpmsg0
 message for /dev/rpmsg0: "from ept 0x0402: ping /dev/rpmsg0"
+root@stm32mp15-disco-oss:~# ./rpmsgping  /dev/rpmsg1
+message for /dev/rpmsg1: "from ept 0x0001: ping /dev/rpmsg1"
+root@stm32mp15-disco-oss:~# ./rpmsgping  /dev/rpmsg2
+message for /dev/rpmsg2: "from ept 0x0001: ping /dev/rpmsg2"
+root@stm32mp15-disco-oss:~# ./rpmsgping  /dev/rpmsg3
+message for /dev/rpmsg3: "from ept 0x0001: ping /dev/rpmsg3"
 ```
+6- Destroy them
+```
+root@stm32mp15-disco-oss:~# ./rpmsgdestroyept /dev/rpmsg1
+root@stm32mp15-disco-oss:~# ./rpmsgdestroyept /dev/rpmsg2
+root@stm32mp15-disco-oss:~# ./rpmsgdestroyept /dev/rpmsg3
+root@stm32mp15-disco-oss:~# ls /dev/rpmsg?
+/dev/rpmsg0
+```
+
 </blockquote>
 
 = Future work = 
