@@ -164,6 +164,59 @@ sudo cp tmp-newlib/deploy/images/stm32mp157c-dk2/zephyr-openamp-rsc-table.elf <m
 ```
 Don't forget to properly unoumt the sdcard partitions.
 
+==== Demos ====
+===== Start the demo environment =====
+* power on the [stm32mp157C/F-dk2 board](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/8/82/STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png/600px-STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png), and wait login prompt on your serial terminal
+```
+stm32mp15-disco-oss login: root
+
+```
+* start the Cortex-M4 firmware
+```
+echo zephyr-openamp-rsc-table.elf > /sys/class/remoteproc/remoteproc0/firmware 
+echo start >/sys/class/remoteproc/remoteproc0/state 
+```
+you should observe following traces on console
+```
+root@stm32mp15-disco-oss:~#
+[   54.495343] virtio_rpmsg_bus virtio0: rpmsg host is online
+[   54.500044] virtio_rpmsg_bus virtio0: creating channel rpmsg-client-sample addr 0x400
+[   54.507923] virtio_rpmsg_bus virtio0: creating channel rpmsg-tty addr 0x401
+[   54.514795] virtio_rpmsg_bus virtio0: creating channel rpmsg-raw addr 0x402
+[   54.548954] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: new channel: 0x402 -> 0x400!
+[   54.557337] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 1 (src: 0x400)
+[   54.565532] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 2 (src: 0x400)
+[   54.581090] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 3 (src: 0x400)
+[   54.588699] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 4 (src: 0x400)
+[   54.599424] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 5 (src: 0x400)
+...
+```
+This inform that following rpmsg channels devices have been created:
+*  a '''rpmsg-client-sample''' device
+*  a '''rpmsg-tty''' device
+*  a '''rpmsg-raw''' device
+
+===== Demo 1: rpmsg-client-sample device =====
+* Principle:
+: This demo is automatic run when the coprocessor firmware is started. It allows to confirm that the rpmsg and virtios  protocols are working properly.
+:* The Zephyr requests the creation of the '''rpmsg-client-sample''' channel to the Linux rpmsg framework using the "name service announcement" rpmsg.
+:* On message reception the Linux rpmsg bus create an associted device and probe the [rpmsg-client-sample driver](https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c)
+:* The Linux '''rpmsg-client-sample''' driver sent 100 rpmsg to the remote processor, which answer to each message
+:* After anwsering to each rpmsg the Zephy destroy the channel 
+
+* Associated traces:
+```
+[   54.548954] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: new channel: 0x402 -> 0x400!
+[   54.557337] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 1 (src: 0x400)
+[   54.565532] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 2 (src: 0x400)
+...
+[   55.436401] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 99 (src: 0x400)
+[   55.445343] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 100 (src: 0x400)
+[   55.454280] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: goodbye!
+[   55.461424] virtio_rpmsg_bus virtio0: destroying channel rpmsg-client-sample addr 0x400
+[   55.469707] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: rpmsg sample client driver is removed
+```
+
 = Future work = 
 
 == Efforts ==
