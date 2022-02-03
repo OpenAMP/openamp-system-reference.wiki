@@ -388,9 +388,9 @@ root@stm32mp15-disco-oss:~# ls /dev/rpmsg*
 ```
 4- Create 3 new endpoints
 ```
-./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint1 100 1
-./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 101 1
-./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 103 1
+root@stm32mp15-disco-oss:~# ./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint1 100 1
+root@stm32mp15-disco-oss:~# ./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 101 1
+root@stm32mp15-disco-oss:~# ./rpmsgexport /dev/rpmsg_ctrl0 my_endpoint2 103 1
 root@stm32mp15-disco-oss:~# ls /dev/rpmsg?
 /dev/rpmsg0  /dev/rpmsg1  /dev/rpmsg2  /dev/rpmsg3
 
