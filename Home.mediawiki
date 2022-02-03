@@ -199,11 +199,11 @@ This inform that following rpmsg channels devices have been created:
 ===== Demo 1: rpmsg-client-sample device =====
 * Principle
 <blockquote>
-This demo is automatic run when the coprocessor firmware is started. It allows to confirm that the rpmsg and virtios  protocols are working properly.
+This demo is automatically run when the co-processor firmware is started. It confirms that the rpmsg and virtio protocols are working properly.
 * The Zephyr requests the creation of the '''rpmsg-client-sample''' channel to the Linux rpmsg framework using the "name service announcement" rpmsg.
-* On message reception the Linux rpmsg bus create an associted device and probe the [https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c rpmsg-client-sample driver]
-* The Linux '''rpmsg-client-sample''' driver sent 100 rpmsg to the remote processor, which answer to each message
-* After answering to each rpmsg the Zephy destroy the channel 
+* On message reception the Linux rpmsg bus creates an associated device and probes the [https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c rpmsg-client-sample driver]
+* The Linux '''rpmsg-client-sample''' driver sent 100 messages to the remote processor, which answers to each message
+* After answering to each rpmsgs the Zephyr destroys the channel 
 </blockquote>
 
 * Associated traces:
@@ -233,13 +233,12 @@ This channel allows to create a /dev/ttyRPMSGx for terminal based communication 
 ```
 [   54.507923] virtio_rpmsg_bus virtio0: creating channel rpmsg-tty addr 0x401
 ```
-2- Check device exists
 ```
 root@stm32mp15-disco-oss:~# ls /dev/ttyRPMSG*
 /dev/ttyRPMSG0
 ```
-3- Send and receive messages on /dev/ttyRPMSG0
-:  The zephyr is programmed to resent received message with a prefixed "TTY 0: ", 0 is the instance of the tty link
+2- Send and receive messages on /dev/ttyRPMSG0
+:  The zephyr is programmed to resent received messages with a prefixed "TTY 0: ", 0 is the instance of the tty link
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
 root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
@@ -251,27 +250,28 @@ TTY 0:  goodbye Zephyr
 ===== Demo 3: dynamic creation/release of a rpmsg-tty device =====
 * Principle
 <blockquote>
-:This demo is based on the [https://lkml.org/lkml/2022/1/24/293 rpmsg_char restructuring series] not yet upstreamed. this correlated the 
-/dev/rpmsg_ctrl from the rpmsg_char device and then introduce 2 new rpmsg IOctrl:
-:* RPMSG_CREATE_DEV_IOCTL : create a local rpmsg device and send an ns annoucement to the remote processor
-:* RPMSG_RELEASE_DEV_IOCTL: release a local rpmsg device 
+:This demo is based on the [https://lkml.org/lkml/2022/1/24/293 rpmsg_char restructuring series] not yet upstreamed. This series de-correlates the /dev/rpmsg_ctrl from the rpmsg_char device and then introduces 2 new rpmsg IOCtrls:
+:* RPMSG_CREATE_DEV_IOCTL : to create a local rpmsg device and to send a name service creation announcement to the remote processor
+:* RPMSG_RELEASE_DEV_IOCTL: release the local rpmsg device and to send a name service destroy announcement to the remote processor
 </blockquote>
+
 *Demo 
 <blockquote>
 1- Prerequisite
-:* Due to a limitation in the rpmsg protocol, the zephyr does not know the existence of the /dev/ttyRPMG0 until the Linux sends it a first message. creating a new channel before this one is well establish will lead to bad endpoints association. To avoid this just send a message on /dev/ttyRPMSG0
+:* Due to a limitation in the rpmsg protocol, the zephyr does not know the existence of the /dev/ttyRPMG0 until the Linux sends it a first message. Creating a new channel before this first one is well establish leads to bad endpoints association. To avoid this just send a message on /dev/ttyRPMSG0
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
 root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
 TTY 0:  hello Zephyr
 ```
-:* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, an compile it in an arm environment unsing <code>make</code> instruction and install it on target
+:* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, and compile it in an arm environment unsing <code>make</code> instruction and install it on target
+
 :* optional enable rpmsg bus trace to observe rp messages in kernel trace:
 ```
 echo -n 'file virtio_rpmsg_bus.c +p' > /sys/kernel/debug/dynamic_debug/control
 ```
-2- create a new tty channel
-Create a <code>rpmsg-tty</code> channnel with local address set to <code>257</code> and undifined remote address <code>-1</code>.
+2- create a new TTY channel
+Create a <code>rpmsg-tty</code> channel with local address set to <code>257</code> and undefined remote address <code>-1</code>.
 ```
 root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 rpmsg-tty 257 -1
 ```
@@ -280,7 +280,7 @@ The /dev/ttyRPMSG1 is created
 root@stm32mp15-disco-oss:~# ls /dev/ttyRPMSG*
 /dev/ttyRPMSG0  /dev/ttyRPMSG1
 ```
-A name service announcement has been sent to Zephyr, which have created a local endpoint (@ 0x400), and send "bound" message to the /dev/ttyRPMG1 (@ 257)
+A name service announcement has been sent to Zephyr, which has created a local endpoint (@ 0x400), and sent a "bound" message to the /dev/ttyRPMG1 (@ 257)
 ```
 root@stm32mp15-disco-oss:~# dmesg
 [  115.757439] rpmsg_tty virtio0.rpmsg-tty.257.-1: TX From 0x101, To 0x35, Len 40, Flags 0, Reserved 0
@@ -298,6 +298,7 @@ root@stm32mp15-disco-oss:~# dmesg
 [  115.758035] rpmsg_virtio RX: 62 6f 75 6e 64 00                                bound.
 [  115.758077] virtio_rpmsg_bus virtio0: Received 1 messages
 ```
+
 2- Play with /dev/ttyRPMSG0 and /dev/ttyRPMSG1
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
@@ -307,6 +308,7 @@ TTY 0: hello dev0
 root@stm32mp15-disco-oss:~# echo hello dev1 >/dev/ttyRPMSG1
 TTY 1: hello dev1
 ```
+
 3- Destroy RPMSG TTY devices
 
 * Destroy the /dev/ttyRPMSG0
@@ -330,7 +332,7 @@ The /dev/ttyRPMGx devices no more exists
 ===== Demo 4: rpmsg-char device =====
 * Principle
 <blockquote>
-This channel allows to create a /dev/rpmsgX for sysfs based communication with Zephyr.
+This channel allows to create a /dev/rpmsgX for character device based communication with Zephyr.
 </blockquote>
 
 * Demo
@@ -359,12 +361,11 @@ message for /dev/rpmsg0: "from ept 0x0402: ping /dev/rpmsg0"
 ```
 </blockquote>
 
-===== Demo 5: Multi endpoint demo using rpmsg-ctrl device =====
+===== Demo 5: Multi endpoints demo using rpmsg-ctrl device =====
 * Principle
 <blockquote>
-Use the rpmsg_ctrl RPMSG_CREATE_EPT_IOCTL IoCtrl to instantiate endpoints on Linux side. Theses endpoint will not be associated to a channel
-but will allows to communicate with a predefined remote proc endpoint. For each endpoint created, a /dev/rpmsg sysfs interface will be created
-For this on Zephyr side an endpoint with a prefixed address 0x1 has been created. When it receive a message it resent a the message to the Linux sender endpoint  
+Use the rpmsg_ctrl RPMSG_CREATE_EPT_IOCTL IoCtrl to instantiate endpoints on Linux side. Theses endpoints will not be associated to a channel but will communicate with a predefined remote proc endpoint. For each endpoint created, a /dev/rpmsg sysfs interface will be created
+On Zephyr side, an endpoint with a prefixed address 0x1 has been created. When it receives a message it re-sends a the message to the Linux sender endpoint, prefixed by "from ept 0x0001:" 
 </blockquote>
 
 * Demo
