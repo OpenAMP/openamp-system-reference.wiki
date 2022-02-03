@@ -52,7 +52,7 @@ stm32mp15-demo
 
 ==== Generate the stm32mp15 image ====
 ===== Install stm32mp1_distrib_oss dunfell =====
-From the ''''stm32mp15-demo'''' directory
+From the <code>stm32mp15-demo</code> directory
 
 ```
 cd stm32mp1_distrib_oss
@@ -79,7 +79,7 @@ git checkout -b WORKING origin/dunfell
 cd -
 ```
 ===== Initialize the OpenEmbedded build environment=====
-The OpenEmbedded environment setup script must be run once in each new working terminal in which you use the BitBake or devtool tools (see later) from ''''stm32mp15-demo/stm32mp1_distrib_oss'''' directory:
+The OpenEmbedded environment setup script must be run once in each new working terminal in which you use the BitBake or devtool tools (see later) from <code>stm32mp15-demo/stm32mp1_distrib_oss</code> directory:
 ```
  source ./layers/openembedded-core/oe-init-build-env build-stm32mp15-disco-oss
 
@@ -93,7 +93,7 @@ The OpenEmbedded environment setup script must be run once in each new working t
  echo "PACKAGE_CLASSES = \"package_deb\" " >> conf/local.conf
 ```
 ===== Build stm32mp1_distrib_oss image =====
-From ''''stm32mp15-demo/stm32mp1_distrib_oss/build-stm32mp15-disco-oss/'''' directory
+From <code>stm32mp15-demo/stm32mp1_distrib_oss/build-stm32mp15-disco-oss/</code> directory
 
 ```
  bitbake core-image-base
@@ -111,7 +111,7 @@ From 'stm32mp15-demo/stm32mp1_distrib_oss/build-stm32mp15-disco-oss/' directory,
 ```
 ==== Generate the Zephyr firmware image ====
 ===== Install meta-zephyr Honister version =====
-From ''''stm32mp15-demo'''' directory
+From <code>stm32mp15-demo</code> directory
 
 ```
 cd zephy_distrib
@@ -137,7 +137,7 @@ git checkout -b WORKING origin/OpenAMP_demo
 cd -
 ```
 ===== Initialize the OpenEmbedded build environment =====
-The OpenEmbedded environment setup script must be run once in each new working terminal in which you use the BitBake or devtool tools (see later) from the ''''stm32mp15-demo/zephy_distrib'''' directory:
+The OpenEmbedded environment setup script must be run once in each new working terminal in which you use the BitBake or devtool tools (see later) from the <code>stm32mp15-demo/zephy_distrib</code> directory:
 
 ```
 MACHINE="stm32mp157c-dk2" DISTRO="zephyr" source layers/openembedded-core/oe-init-build-env build-zephyr
@@ -148,7 +148,7 @@ bitbake-layers add-layer ../layers/meta-zephyr/
 
 ===== Build the Zephyr image =====
 For instance to build the zephyr-openamp-rsc-table example which answers to the Linux rpmsg sample client example:
-From the ''''stm32mp15-demo/zephy_distrib/build-zephyr'''' directory:
+From the <code>stm32mp15-demo/zephy_distrib/build-zephyr</code> directory:
 ```
 MACHINE="stm32mp157c-dk2" DISTRO="zephyr" bitbake zephyr-openamp-rsc-table
 ```
@@ -157,7 +157,7 @@ Note that:
 *building the distribution can take 1 or 2 hours depending on performance of the PC.
 
 ===== Install the Zephyr binary on the sdcard ===== 
-The Zephyr sample binary is available in the sub-folder of build directory '''stm32mp15-demo/zephy_distrib/build-zephyr/tmp-newlib/deploy/images/stm32mp157c-dk2/''''. It needs to be installed on the "rootfs" partition of the sdcard
+The Zephyr sample binary is available in the sub-folder of build directory <code>stm32mp15-demo/zephy_distrib/build-zephyr/tmp-newlib/deploy/images/stm32mp157c-dk2/</code>. It needs to be installed on the "rootfs" partition of the sdcard
 
 ```
 sudo cp tmp-newlib/deploy/images/stm32mp157c-dk2/zephyr-openamp-rsc-table.elf <mount point>/rootfs/lib/firmware/
@@ -166,7 +166,7 @@ Don't forget to properly unoumt the sdcard partitions.
 
 ==== Demos ====
 ===== Start the demo environment =====
-* power on the [stm32mp157C/F-dk2 board](https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/8/82/STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png/600px-STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png), and wait login prompt on your serial terminal
+* power on the [https://wiki.st.com/stm32mpu/nsfr_img_auth.php/thumb/8/82/STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png/600px-STM32MP157C-DK2_with_power_stlink_flasher_ethernet.png stm32mp157C/F-dk2 board], and wait login prompt on your serial terminal
 ```
 stm32mp15-disco-oss login: root
 
@@ -198,13 +198,16 @@ This inform that following rpmsg channels devices have been created:
 
 ===== Demo 1: rpmsg-client-sample device =====
 * Principle:
-: This demo is automatic run when the coprocessor firmware is started. It allows to confirm that the rpmsg and virtios  protocols are working properly.
-:* The Zephyr requests the creation of the '''rpmsg-client-sample''' channel to the Linux rpmsg framework using the "name service announcement" rpmsg.
-:* On message reception the Linux rpmsg bus create an associted device and probe the [rpmsg-client-sample driver](https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c)
-:* The Linux '''rpmsg-client-sample''' driver sent 100 rpmsg to the remote processor, which answer to each message
-:* After anwsering to each rpmsg the Zephy destroy the channel 
+<blockquote>
+This demo is automatic run when the coprocessor firmware is started. It allows to confirm that the rpmsg and virtios  protocols are working properly.
+* The Zephyr requests the creation of the '''rpmsg-client-sample''' channel to the Linux rpmsg framework using the "name service announcement" rpmsg.
+* On message reception the Linux rpmsg bus create an associted device and probe the [https://elixir.bootlin.com/linux/latest/source/samples/rpmsg/rpmsg_client_sample.c rpmsg-client-sample driver]
+* The Linux '''rpmsg-client-sample''' driver sent 100 rpmsg to the remote processor, which answer to each message
+* After answering to each rpmsg the Zephy destroy the channel 
+</blockquote>
 
 * Associated traces:
+<blockquote>
 ```
 [   54.548954] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: new channel: 0x402 -> 0x400!
 [   54.557337] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: incoming msg 1 (src: 0x400)
@@ -216,6 +219,139 @@ This inform that following rpmsg channels devices have been created:
 [   55.461424] virtio_rpmsg_bus virtio0: destroying channel rpmsg-client-sample addr 0x400
 [   55.469707] rpmsg_client_sample virtio0.rpmsg-client-sample.-1.1024: rpmsg sample client driver is removed
 ```
+</blockquote>
+===== Demo 2: rpmsg-tty device =====
+* Principle:
+<blockquote>
+This channel allows to create a /dev/ttyRPMSGx for terminal based communication with Zephyr.
+</blockquote>
+
+* Demo
+<blockquote>
+1- Check presence of the /dev/ttyRPMSG0
+: By default the Zephyr has created a rpmsg-tty channel 
+```
+[   54.507923] virtio_rpmsg_bus virtio0: creating channel rpmsg-tty addr 0x401
+```
+2- Check device exists
+```
+root@stm32mp15-disco-oss:~# ls /dev/ttyRPMSG*
+/dev/ttyRPMSG0
+```
+3- Send and receive messages on /dev/ttyRPMSG0
+:  The zephyr is programmed to resent received message with a prefixed "TTY 0: ", 0 is the instance of the tty link
+```
+root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
+root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
+TTY 0:  hello Zephyr
+root@stm32mp15-disco-oss:~# echo " goodbye Zephyr" >/dev/ttyRPMSG0
+TTY 0:  goodbye Zephyr
+```
+</blockquote>
+===== Demo 3: dynamic creation/release of a rpmsg-tty device =====
+* Principle
+<blockquote>
+:This demo is based on the [https://lkml.org/lkml/2022/1/24/293 rpmsg_char restructuring series] not yet upstreamed. this correlated the 
+/dev/rpmsg_ctrl from the rpmsg_char device and then introduce 2 new rpmsg IOctrl:
+:* RPMSG_CREATE_DEV_IOCTL : create a local rpmsg device and send an ns annoucement to the remote processor
+:* RPMSG_RELEASE_DEV_IOCTL: release a local rpmsg device 
+</blockquote>
+*Demo 
+<blockquote>
+1- Prerequisite
+:* Due to a limitation in the rpmsg protocol, the zephyr does not know the existence of the /dev/ttyRPMG0 until the Linux sends it a first message. creating a new channel before this one is well establish will lead to bad endpoints association. To avoid this just send a message on /dev/ttyRPMSG0
+```
+root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
+root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
+TTY 0:  hello Zephyr
+```
+:* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, an compile it in an arm environment unsing <code>make</code> instruction and install it on target
+:* optional enable rpmsg bus trace to observe rp messages in kernel trace:
+```
+echo -n 'file virtio_rpmsg_bus.c +p' > /sys/kernel/debug/dynamic_debug/control
+```
+2- create a new tty channel
+Create a <code>rpmsg-tty</code> channnel with local address set to <code>257</code> and undifined remote address <code>-1</code>.
+```
+root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 rpmsg-tty 257 -1
+```
+The /dev/ttyRPMSG1 is created
+```
+root@stm32mp15-disco-oss:~# ls /dev/ttyRPMSG*
+/dev/ttyRPMSG0  /dev/ttyRPMSG1
+```
+A name service announcement has been sent to Zephyr, which have created a local endpoint (@ 0x400), and send "bound" message to the /dev/ttyRPMG1 (@ 257)
+```
+root@stm32mp15-disco-oss:~# dmesg
+[  115.757439] rpmsg_tty virtio0.rpmsg-tty.257.-1: TX From 0x101, To 0x35, Len 40, Flags 0, Reserved 0
+[  115.757497] rpmsg_virtio TX: 01 01 00 00 35 00 00 00 00 00 00 00 28 00 00 00  ....5.......(...
+[  115.757514] rpmsg_virtio TX: 72 70 6d 73 67 2d 74 74 79 00 00 00 00 00 00 00  rpmsg-tty.......
+[  115.757528] rpmsg_virtio TX: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ................
+[  115.757540] rpmsg_virtio TX: 01 01 00 00 00 00 00 00                          ........
+[  115.757568] remoteproc remoteproc0: kicking vq index: 1
+[  115.757590] stm32-ipcc 4c001000.mailbox: stm32_ipcc_send_data: chan:1
+[  115.757850] stm32-ipcc 4c001000.mailbox: stm32_ipcc_tx_irq: chan:1 tx
+[  115.757906] stm32-ipcc 4c001000.mailbox: stm32_ipcc_rx_irq: chan:0 rx
+[  115.757969] remoteproc remoteproc0: vq index 0 is interrupted
+[  115.757994] virtio_rpmsg_bus virtio0: From: 0x400, To: 0x101, Len: 6, Flags: 0, Reserved: 0
+[  115.758022] rpmsg_virtio RX: 00 04 00 00 01 01 00 00 00 00 00 00 06 00 00 00  ................
+[  115.758035] rpmsg_virtio RX: 62 6f 75 6e 64 00                                bound.
+[  115.758077] virtio_rpmsg_bus virtio0: Received 1 messages
+```
+2- Play with /dev/ttyRPMSG0 and /dev/ttyRPMSG1
+```
+root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
+root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
+root@stm32mp15-disco-oss:~# echo hello dev0 >/dev/ttyRPMSG0
+TTY 0: hello dev0
+root@stm32mp15-disco-oss:~# echo hello dev1 >/dev/ttyRPMSG1
+TTY 1: hello dev1
+```
+3- Destroy RPMSG TTY devices
+
+* destroy the /dev/ttyRPMSG0
+```
+root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 -d rpmsg-tty 257 -1
+```
+* Destroy the /dev/ttyRPMSG1
+Get the source address
+```
+root@stm32mp15-disco-oss:~# cat /sys/bus/rpmsg/devices/virtio0.rpmsg-tty.-1.*/src
+0x402
+```
+Destroy the  /dev/ttyRPMSG1 specifying the address 1026 (0x402)
+```
+root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 -d rpmsg-tty 1026 -1
+```
+
+The /dev/ttyRPMGx devices no more exists
+</blockquote>
+
+===== Demo 4: rpmsg-char device =====
+* Principle:
+<blockquote>
+This channel allows to create a /dev/rpmsgX for sysfs based communication with Zephyr.
+</blockquote>
+
+* Demo
+<blockquote>
+1- Check presence of the /dev/rpmsg0
+: By default the Zephyr has created a rpmsg-raw channel 
+```
+[   54.514795] virtio_rpmsg_bus virtio0: creating channel rpmsg-raw addr 0x402
+```
+2- Check device exists
+```
+root@stm32mp15-disco-oss:~# ls /dev/rpmsg*
+/dev/rpmsg0       /dev/rpmsg_ctrl0
+```
+3- Send and receive messages on /dev/rpmsg0
+:  The zephyr is programmed to resent received message with a prefixed "from ept 0x0402: ", 0x0402 is the zephyr endpoint address
+```
+root@stm32mp15-disco-oss:~# ./ping2 /dev/rpmsg0
+message for /dev/rpmsg0: "from ept 0x0402: ping /dev/rpmsg0"
+```
+</blockquote>
 
 = Future work = 
 
