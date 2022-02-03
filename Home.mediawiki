@@ -92,8 +92,6 @@ The OpenEmbedded environment setup script must be run once in each new working t
  echo "DISTRO = \"nodistro\"" >> conf/local.conf
  echo "PACKAGE_CLASSES = \"package_deb\" " >> conf/local.conf
 ```
-
-
 ===== Build stm32mp1_distrib_oss image =====
 From ''''stm32mp15-demo/stm32mp1_distrib_oss/build-stm32mp15-disco-oss/'''' directory
 
@@ -157,6 +155,14 @@ MACHINE="stm32mp157c-dk2" DISTRO="zephyr" bitbake zephyr-openamp-rsc-table
 Note that:
 *to build around 30 GB is needed
 *building the distribution can take 1 or 2 hours depending on performance of the PC.
+
+===== Install the Zephyr binary on the sdcard ===== 
+The Zephyr sample binary is available in the sub-folder of build directory '''stm32mp15-demo/zephy_distrib/build-zephyr/tmp-newlib/deploy/images/stm32mp157c-dk2/''''. It needs to be installed on the "rootfs" partition of the sdcard
+
+```
+sudo cp tmp-newlib/deploy/images/stm32mp157c-dk2/zephyr-openamp-rsc-table.elf <mount point>/rootfs/lib/firmware/
+```
+Don't forget to properly unoumt the sdcard partitions.
 
 = Future work = 
 
