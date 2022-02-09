@@ -1,3 +1,56 @@
+= 2022-02-09 =
+==  Attended  ==
+* Bill, Dan, Tanmay, Tammy, Nathalie
+==  Agenda ==
+* Virtual sprint wrap-up
+** Key takeaways
+** Next steps
+* What to work on prior to next week's call?
+==  Decisions ==
+* Keep the Discord chat & continue to work async towards possible tech day in mid-May
+==  Action items ==
+* Discuss w/ Arnaud next week: Discord & Bill's suggestions to re-organize wiki
+* Bill: Send share link to sprint notes in OpenAMP Google Drive to the team
+==  Notes ==
+* Arnaud is OOO this week. See Feb 3 in Bill's notes for Arnaud's status.
+* Bill: 
+** Updated sprint notes document & captured everyone's detailed status updates from today
+** Would like to move it from Bill's Google Drive to OpenAMP Google Drive.  Will send out new share links.
+* Bill: Have been cleaning up meta-openamp in a fork.  ST has not been able to use meta-openamp, so guessing others can't as well (points to Xilinx stuff).  Want to ensure doesn't break anything for Xilinx, though Xilinx does have their own fork.
+** Nathalie: Mark H would probably be the Xilinx person to talk to for meta-openamp
+** Tanmay: Sergei K is maintaining the Xilinx version of libmetal for userspace on OpenAMP
+* Tanmay: Updated instructions for 2021.2 Xilinx release. 
+** Next: Will post v3 to public list, including updates for additional feedback from Xilinx.
+** Share RPU firmware binaries for lockstep & split mode for Bill to use.  This doesn't need to be shared to public for final publish.
+* Dan:
+** Published build instructions for hypervisorless virtio w/ PetaLinux and Zephyr.  Fixed issues reported by Tammy.  Tested on clean install of Ubuntu 20.04.  Notified app-services mailing list.
+** Started looking at SCMI virtio framework published by Vincent G.  Full info will be presented when we meet for virtio framework sync next week.
+* Tammy:
+** Reproduced Dan's work & reported issues.
+** What is future purpose of the content?
+*** Dan: It is a reference for hypervisorless virtio. Then will build upon for OpenAMP demos.  Will include RPMsg next to regular virtio queues.
+*** Bill: For the CI build, will translate this info into OE recipes.  
+*** Dan: Goal is for end-result to be usable as a development environment.  e.g. Installing the SDKs in good locations.  
+* Bill: Think should be able to use Dan's mailbox driver for ST HW platform.
+** Dan: Sure, it's meant to be plug-and-play to replace the notification framework with anything else.
+* Dan: Info to buy ST HW platform?
+** Bill: The ST platform can be bought from DigiKey. STM32157f-DK2. All the builds we work on today work on the "f" version.  Bill has "f" version.
+* Nathalie: Target is mid-May for a tech day. Do we need another virtual sprint to get there, or will async work be sufficient?
+** Bill: Milestones in HPP Jira outline & backlog list. Kicking off virtual sprint was good for getting log jam unblocked. Can continue async work. Would like to keep the Discord til end of April.
+** Tanmay: The Discord was very helpful
+* Bill: What to publish as output of sprint?  
+** Make a wiki page for the sprint that covers what was accomplished & next steps for next few weeks
+* Bill: Wiki recommendations:
+** Make home page more generic. Move Arnaud's stuff to another page.
+** We can look at this next week when Arnaud is back.
+* What to work on before next week's call?
+** Tanmay: Post RPU binaries for Bill to try.
+** Bill: Reproduce Tanmay's work. If time, reproduce Dan's.
+** Dan: Virtio discussion prep.
+** Tammy: Can support, not enough time this week for independent tasks. 
+
+
+
 = 2022-01-19 =
 
 ==  Attended:  ==
