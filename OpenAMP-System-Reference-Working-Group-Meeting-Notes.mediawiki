@@ -1,3 +1,84 @@
+= 2022-02-16 =
+==  Attended ==
+* Dan, Tammy, Arnaud, Bill, Nathalie
+==  Agenda ==
+* Keeping Discord going
+* Bill's suggestions to re-organize wiki & publishing output of the sprint
+* Submit to ELC NA CFP?  Deadline is March 14.  Event is June 21-24 Austin, TX and Virtual.
+* Submit to Zephyr Developer Summit CFP?  Deadline is March 4.  Event is June 8-9 Mountain View, CA
+* Individual updates.  Objectives from previous call:
+** Tanmay: Post RPU binaries for Bill to try.
+** Bill: Reproduce Tanmay's work. If time, reproduce Dan's.
+** Dan: Virtio discussion prep.
+** Tammy: Can support, not enough time this week for independent tasks.
+==  Decisions/conclusions ==
+* OK to keep the Discord chat going
+* Openamp-system-reference repo: Let's go with what we have & we'll restructure as we go along
+* Event Submissions:
+** This group: Linaro webinar
+** Xilinx: Consider submitting for System DT at ELC NA
+** WR: Considering submitting for Zephyr Developer Summit
+==  Action items ==
+* Arnaud to split it out instructions to its own page in the wiki & reference Dan's & Bill's pages
+* Nathalie: Suggest to Stefano & Bruce to submit something about System DT to ELC NA
+==  Notes ==
+* Keeping Discord going
+** We can continue with Discord
+** ST: Can't use the app, but can use on web.  Unfortunately, the notifications don't pop up right away.
+* Bill's suggestions to re-organize wiki & publishing output of the sprint
+** We have collection of good instructions scattered around
+*** Arnaud's notes are in System Reference wiki
+*** Dan has notes in his GitHub
+*** Bill has a README
+*** Arnaud to split it out instructions to its own page in the wiki & reference Dan's & Bill's pages
+** Also have notes on future projects
+* What do we want to do with openamp-system-reference repo?
+** Arnaud: Would be good to integrate Bill's CI work
+** Bill's meta-openamp -> OpenAMP meta-openamp?  
+*** Xilinx builds seem to point to the Xilinx fork
+*** Xilinx also not building from master
+*** Will have meeting w/ Xilinx about it to double-check
+** Bill: CI could go into here or into another CI repo
+** Arnaud: Would be good to have document structure that we can point to the website
+** Bill: Long-term: Sphinx instead of wiki
+** Nathalie: Would there be sample applications that could go into openamp-system-reference?
+** Arnaud: meta-openamp might also be the base for system reference
+** Bill: 
+*** Some examples sit in OpenAMP repo. Arnaud has applications we need to inherit somewhere.
+*** Openamp-system-reference is a good project & document, but don't think it will be a long-term code repo
+*** Let's go with what we have & we'll restructure as we go along
+* Bill: Goal: Trying to get message out about the project, so any of the options listed next would be good.
+* Bill: No Linaro Connect in spring.  Linaro Tech Days are 1 day or 2 half days on a theme with multiple things.  Probably too big for us.  Thinking a webinar could make sense (1-3 hours).  
+** Presentation on what we're trying to do w/ system reference
+** Remoteproc & RPMsg updates
+** Hypervisorless virtio background & making it real
+** Demo
+** Timeframe: Late May, early June
+* Submit to [https://events.linuxfoundation.org/open-source-summit-north-america/ ELC NA] CFP?  Deadline is March 14.  Event is June 21-24 Austin, TX and Virtual.
+** Bill: Maybe System DT.  Organizers don't know yet if can present virtually, but guidance is that we should submit & they will figure it out.
+** Nathalie: planning to organize a call with the usual Xilinx submitters in week of 2/21 or 2/28
+* Submit to [https://linuxfoundation.smapply.io/prog/zephyr_developer_summit_2022/ Zephyr Developer Summit CFP]?  Deadline is March 4.  Event is June 8-9 Mountain View, CA
+** Bill: WR could talk about adding virtio to Zephyr
+** Dan: We are looking into submitting something for Zephyr Developer Summit.  To be confirmed, still in early stages.
+* ELCE in Sept/Oct: would be more convenient for ST, they aren't planning to submit to ELC NA
+* Event Submissions:
+** This group: Linaro webinar
+** Xilinx: Consider submitting for System DT at ELC NA
+** WR: Considering submitting for Zephyr Developer Summit
+* Individual updates.  Objectives from previous call:
+** Tanmay: Post RPU binaries for Bill to try.
+** Bill: Reproduce Tanmay's work. If time, reproduce Dan's.
+*** Bill published work to reproduce Tanmay's instructions in a script. Haven't tested his remoteproc driver w/ upstream kernel yet.  Didn't get notice from Tanmay about split & lockstep RPU binaries.
+*** Haven't had a chance to reproduce Dan's.
+** Dan: Virtio discussion prep.
+*** Looking forward to tomorrow's discussion.  
+*** Some misconceptions to clear up.  Think there is more alignment than ppl think.
+** Arnaud: Focused on virtio implementation from Dan & Vincent.
+*** Trying to have overview of the architecture & find synergies and differences between the different approaches.
+** Tammy: May have some more issues to file against OpenAMP library.  Have some questions on opening PRs for this project.
+*** Arnaud: There's info in the README of https://github.com/OpenAMP/open-amp and the CI checks that the contribution is aligned to the rules.
+
+
 = 2022-02-09 =
 ==  Attended  ==
 * Bill, Dan, Tanmay, Tammy, Nathalie
