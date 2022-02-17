@@ -1,6 +1,6 @@
 = Echo test =
 == ST Echo Test Example ==
-Intruction to install the yocto environment, build and load an image, run the echo example is available here:
+Instruction to install the yocto environment, build and load an image, run the echo example is available here:
 [https://github.com/arnopo/oe-manifest/blob/OpenAMP/README.md]
 
 For more information and help on the stm32mp15 platform and environment, please refer to [https://wiki.st.com/stm32mpu/wiki/Main_Page stm32mpu wiki].
