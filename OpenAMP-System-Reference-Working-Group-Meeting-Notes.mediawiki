@@ -20,6 +20,7 @@
 ==  Action items ==
 * (IN PROGRESS) Tomas give Bruce a heads up during 1:1
 * (IN PROGRESS) Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
+* Bill: Send out the Google Drive links for commenters & editors for the virtio-related proposal
 * Nathalie: Start email thread w/ Arnaud & NXP folks
 
 ==  Notes ==
