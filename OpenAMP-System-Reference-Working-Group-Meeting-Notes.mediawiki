@@ -18,8 +18,8 @@
 * [https://linaro.atlassian.net/wiki/spaces/HPP/overview HPP homepage] lists Jira cards related to this project
 
 ==  Action items ==
-* Tomas give Bruce a heads up during 1:1
-* Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
+* (IN PROGRESS) Tomas give Bruce a heads up during 1:1
+* (IN PROGRESS) Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
 * Nathalie: Start email thread w/ Arnaud & NXP folks
 
 ==  Notes ==
@@ -92,6 +92,7 @@
 ** Bill: Reproduce Tanmay's work. If time, reproduce Dan's.
 ** Dan: Virtio discussion prep.
 ** Tammy: Can support, not enough time this week for independent tasks.
+
 ==  Decisions/conclusions ==
 * OK to keep the Discord chat going
 * Openamp-system-reference repo: Let's go with what we have & we'll restructure as we go along
@@ -99,9 +100,11 @@
 ** This group: Linaro webinar
 ** Xilinx: Consider submitting for System DT at ELC NA
 ** WR: Considering submitting for Zephyr Developer Summit
-==  Action items ==
-* Arnaud to split it out instructions to its own page in the wiki & reference Dan's & Bill's pages
-* Nathalie: Suggest to Stefano & Bruce to submit something about System DT to ELC NA
+
+==  Actions ==
+* (DONE) Arnaud to split it out instructions to its own page in the wiki & reference Dan's & Bill's pages
+* (DONE) Nathalie: Suggest to Stefano & Bruce to submit something about System DT to ELC NA
+
 ==  Notes ==
 * Keeping Discord going
 ** We can continue with Discord
@@ -170,9 +173,9 @@
 * What to work on prior to next week's call?
 ==  Decisions ==
 * Keep the Discord chat & continue to work async towards possible tech day in mid-May
-==  Action items ==
-* Discuss w/ Arnaud next week: Discord & Bill's suggestions to re-organize wiki
-* Bill: Send share link to sprint notes in OpenAMP Google Drive to the team
+==  Actions ==
+* (DONE) Discuss w/ Arnaud next week: Discord & Bill's suggestions to re-organize wiki
+* (DONE) Bill: Send share link to sprint notes in OpenAMP Google Drive to the team
 ==  Notes ==
 * Arnaud is OOO this week. See Feb 3 in Bill's notes for Arnaud's status.
 * Bill: 
@@ -230,7 +233,7 @@
 * We will use the Discord server for the Virtual sprint
 * Sprint objective: Have documentation available on OpenAMP wiki or doc to reproduce the demo. Start to try to integrate Xilinx, WR & ST demo, or at least come up with a plan for integration.
 ==  Action items: ==
-* Tanmay: Send status update by email
+* (OBSOLETE) Tanmay: Send status update by email
 ==  Notes: ==
 * Reference
 ** Medium-term outlook: March/April demo goal
@@ -317,9 +320,9 @@
 ** Stretch: Outline of official OpenAMP documentation
 * Zephyr points of contact: Start with Kevin Townsend & Bill Mills & they may loop in others.
 
-==  Action items ==
-* Jeff: Once Tammy joins, send Nathalie her email address.
-* Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
+==  Actions ==
+* (DONE) Jeff: Once Tammy joins, send Nathalie her email address.
+* (DONE) Nathalie: Add Tammy to relevant OpenAMP mailing lists & calendar invitation for this working group.
 * (DONE) Nathalie: Try setting up a Slack channel using Xilinx Slack w/ external ppl
 * (DONE) Nathalie: Set up the daily meetings for 1hr during week of Jan 31, 2022
 * (DONE) Bill, Dan, Tanmay, Arnaud: Block off 4h/day during week of Jan 31, 2022
@@ -409,7 +412,7 @@
 ==  Action items ==
 * (DONE) Tanmay & Nathalie to discuss offline how to post the PMU ROM ELF to be able to wget
 * (DONE) Arnaud, Bill, Dan, Etsam, Tanmay: estimate what you could have working for demo by March/April
-* Dan: Early 2022 provide walk through of how to reproduce hypervisorless virtio on ZCU102 with the GitHub published virtio infrastructure
+* (DONE) Dan: Early 2022 provide walk through of how to reproduce hypervisorless virtio on ZCU102 with the GitHub published virtio infrastructure
 * Dan: Discuss app-services work for Zephyr with Kevin Townsend
 * (DONE) Nathalie: Set up series for every 2 weeks starting 1/5
 
