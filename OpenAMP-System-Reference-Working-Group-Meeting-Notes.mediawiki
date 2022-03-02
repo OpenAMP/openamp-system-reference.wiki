@@ -1,3 +1,84 @@
+= 2022-03-02 =
+==  Attended ==
+* Tomas, Bill, Arnaud, Tammy, Tanmay, Nathalie, Dan
+
+==  Agenda ==
+* Bill: Virtio proposal
+* Recap of overall project status
+* Bill: Community outreach updates
+* Nathalie: Update on Xilinx plan for ELC NA CFP
+* Dan: Update on Zephyr Developer Summit CFP (March 4 deadline)
+* Individual updates
+* What to work on for next call?
+* When to have next OpenAMP TSC
+
+==  Decisions/conclusions ==
+* Virtio proposal: Collaborate on it in OpenAMP Google Drive
+* Next TSC call: early April
+* [https://linaro.atlassian.net/wiki/spaces/HPP/overview HPP homepage] lists Jira cards related to this project
+
+==  Action items ==
+* Tomas give Bruce a heads up during 1:1
+* Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
+* Nathalie: Start email thread w/ Arnaud & NXP folks
+
+==  Notes ==
+* Bill: How to progress the proposal?
+** Dan: Depends who we want to invite to contribute. Google doc can track changes & have revision.  
+** Nathalie: Can put in the Share With Mailing List folder, so we know that it has wide open access.  You still need to set up the desired share when generating the link.
+** Dan, Arnaud: Collaborating on the Google Doc will be a good way to proceed on the Virtio topic
+** Bill: Once it's done being edited, we can move it elsewhere.
+* Recap of where we are
+** Virtual sprint got log jam unblocked
+** We have instructions for all the platforms (reproduced by Tammy & her feedback incorporated)
+*** Dan's work has a public page on how to do hypervisorless virtio on Xilinx QEMU
+*** Arnaud's work is mostly there to build from upstream. Still ST-specific.
+*** Tanmay has done Xilinx instructions 
+** Yet to put them all together in 1 place
+** Xilinx HW status
+*** Tanmay: Kria: Build issues w/ Yocto in PetaLinux. Not in open source Yocto layer yet.  Team is working on that.
+*** Bill: Wes & Michal will give Bill a binary copy of FW to load on board for doing TFTP. Instruction to build upstream kernel to work on board.
+*** Bill: Baremetal R5 to build has a lot of hooks into Xilinx stuff.  May want to build Zephyr for R5 on Xilinx HW.  May be some hiccups to go from QEMU to HW.
+* Bill: Community outreach updates
+** Published to system reference mailing list: [https://linaro.atlassian.net/wiki/spaces/HPP/overview HPP homepage] (HPP is how Linaro resources get assigned to OpenAMP) 
+** Bill & Francois presented what we're doing here + Stratos to AGL virtualization working group.  Renesas was expressing most interest.  Audience was very interested in being users.  Bill will try to recruit developers.  
+* Bruce as member engineer
+** We may need to get him re-activated in Linaro system, so we can put him as assignee of some of the Jira cards
+** Tomas give Bruce a heads up during 1:1
+** Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
+* Nathalie: Update on Xilinx plan for ELC NA CFP
+** Mark: Yocto + System DT for heterogeneous
+** Stefano: How to use System DT (includes intro to System DT)
+* Dan: Any update on Zephyr Developer Summit CFP? (March 4 deadline)
+** Have prepared abstract on Zephyr virtio & hypervisorless.  Need to check with management if OK to submit it.
+** Bill: You might be able to submit a provisional abstract & withdraw if needed.  Easier than trying to get it in if approval goes past deadline.
+* Individual updates.  Objectives from previous call:
+** Tanmay: Post RPU binaries for Bill to try.
+*** Posted the link to Discord yesterday 
+*** Binaries on Drive, along with instructions
+** Bill: Reproduce Dan’s work
+*** Still open
+** Arnaud: 
+*** Started to push patches on Zephyr to announce the resource table sample & echo to rpmsg tty
+*** Others want to enable this on eMX platform.  Maybe someone from NXP might be interested.  Close to ST implementation & so should work.
+*** Nathalie: A few NXP folks who were previously on the mailing list left NXP.  Not sure how many of the OpenAMP mailing lists the new guys signed up for.
+*** Nathalie: Start email thread w/ Arnaud & NXP folks
+* ZCU102 vs KV260 for OpenAMP?
+** KV260 has multi-stage boot
+** Underlying SoC is same.  Once it's up & running, the systems are fairly similar.
+** Kria is expected to grow a bigger community b/c lower cost
+** ZCU102 has more features on board
+** Up to Bill what makes sense
+** Bill pulled in KV260 onboarding in, to July from September
+* What to work on before next call?
+** Tanmay: In sync w/ Mathieu on what needs to happen next.  Will post v4 for upstreaming Xilinx remoteproc driver in next 2 weeks.
+** Arnaud: Try to upstream work to close to mainline repositories (Zephyr & Linux)
+** Bill: Add staging kernel into builds.  Try Xilinx KV260.
+** Tammy: Have to finish current project before can address the changes in the outstanding tickets (so not in the next 2 weeks)
+* Let's shoot for early April for OpenAMP TSC
+
+
+
 = 2022-02-16 =
 ==  Attended ==
 * Dan, Tammy, Arnaud, Bill, Nathalie
