@@ -1,3 +1,70 @@
+= 2022-03-16 =
+==  Attended ==
+* Bill, Tanmay, Dan, Arnaud, Nathalie
+
+==  Agenda ==
+* Virtio proposal status (Google doc)
+* Individual updates.  From last meeting: What to work on before next call?
+** Tanmay: In sync w/ Mathieu on what needs to happen next. Will post v4 for upstreaming Xilinx remoteproc driver in next 2 weeks.
+** Arnaud: Try to upstream work to close to mainline repositories (Zephyr & Linux)
+** Bill: Add staging kernel into builds. Try Xilinx KV260.
+** Tammy: Have to finish current project before can address the changes in the outstanding tickets (so not in the next 2 weeks)
+* Did Arnaud hear back from NXP?
+* Next call: Nathalie on vacation.  Tanmay & Tomas are alternate Zoom hosts
+
+==  Decisions/Conclusions ==
+
+==  Action items ==
+* Nathalie: Set up a call for next week to discuss & send out to System Reference alias
+* Bill will add a discussion section to the Virtio Google Doc to capture the tradeoffs from the comments
+
+==  Notes ==
+* Virtio proposal status (Google doc)
+** Bill & Arnaud made some updates
+** Dan will be looking at it this week
+** Next OpenAMP TSC is April 12.  Would like to have a bit more concrete of a plan by then.
+** Nathalie: Set up a call for next week to discuss & send out to System Reference alias
+** Bill will add a discussion section to the Virtio Google Doc to capture the tradeoffs from the comments
+* Tanmay update
+** Sync'd with Mathieu on V4 and need to do about 30% work left
+** Internal Xilinx release is taking a lot of bandwidth at the moment
+** Kria board is now working with Yocto flow for kernel & DTS for 2022.1.  TLM & __ firmware will be binaries, but that is OK for OpenAMP.
+*** Bill: Should be fine.  
+** Tanmay to test Yocto flow on Kria board & post V4 next month.  This month is busy with release, will make up for time in April.
+* Arnaud update
+** Good news: Discussed w/ Bjorn about RPMsg restructuring.  It is integrated in next branch of remoteproc.  Should be able to probe from remote side the RPMsg & create local channel on Linux side.  Hoping for 5.18, maybe 5.19 kernel.
+* Bill update
+** Worked on builds locally, yet to publish
+** Did prep work for CI on boards (work for next month)
+** Got firmware from Michal for KV260 for TFTP-based test
+** Received ZCU102 at home & trying to do some pre-work for lab team
+** Have ST board as well
+** Started poking at remote LAVA workers (rPi paired with board you want & it can sit anywhere like Bill's office).  Might defer this task to next month.  Expect boards to be available in main LAVA.
+** Worked on Virtio proposal
+* Dan update
+** Submitted abstract for hypervisorless virtio for Zephyr developer summit
+** Pushed changes to ZCU102 build infrastructure to account for updates in Zephyr project modules
+** Pushed updates to Zephyr fork for configurable zero-copy for TX & RX for virtionet driver
+*** This is just for Zephyr virtio
+** Planning on prototyping Virtio "framework" merge with OpenAMP to see what kind of effort would be required, for upcoming discussion
+* Nathalie update
+** Bruce & Stefano did get their System DT abstract submitted for ELC NA
+* Bill: Linaro seminar targeting last week of May
+** In April, we'll have to make go/no-go decision.  Create outline & slides.
+** Think we have disjoint demos already that people would be excited about
+* Arnaud: Reached out to NXP, but no answer
+* Arnaud: Git submodule would allow to reference another git repository
+** Looked into: Instead of making fork of OpenAMP in Zephyr, wonder if could get Zephyr to reference OpenAMP, but don't think can make a submodule of a Zephyr module.  Will submit an issue to Zephyr to get discussion going on this.
+** Bill: Could do same with west?  Could have OpenAMP Zephyr integration repo & an OpenAMP repo listed separately within west
+** Arnaud: Perhaps
+** Bill: QEMU uses git submodules quite a bit, but isn't in west manifest
+** Arnaud: West integrates submodule, but it's a direct reference 
+* What to work on before next System Reference call?
+** Arnaud will try to get discussion going w/ Zephyr on submodule usage
+** Dan will focus on Zephyr integration
+
+
+
 = 2022-03-02 =
 ==  Attended ==
 * Tomas, Bill, Arnaud, Tammy, Tanmay, Nathalie, Dan
