@@ -15,7 +15,7 @@
 ==  Decisions/Conclusions ==
 
 ==  Action items ==
-* Nathalie: Set up a call for next week to discuss & send out to System Reference alias
+* (DONE) Nathalie: Set up a call for next week to discuss & send out to System Reference alias
 * Bill will add a discussion section to the Virtio Google Doc to capture the tradeoffs from the comments
 
 ==  Notes ==
@@ -85,10 +85,10 @@
 * [https://linaro.atlassian.net/wiki/spaces/HPP/overview HPP homepage] lists Jira cards related to this project
 
 ==  Action items ==
-* (IN PROGRESS) Tomas give Bruce a heads up during 1:1
+* (DONE) Tomas give Bruce a heads up during 1:1
 * (IN PROGRESS) Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
-* Bill: Send out the Google Drive links for commenters & editors for the virtio-related proposal
-* Nathalie: Start email thread w/ Arnaud & NXP folks
+* (DONE) Bill: Send out the Google Drive links for commenters & editors for the virtio-related proposal
+* (DONE) Nathalie: Start email thread w/ Arnaud & NXP folks
 
 ==  Notes ==
 * Bill: How to progress the proposal?
@@ -300,7 +300,7 @@
 ==  Decisions: ==
 * We will use the Discord server for the Virtual sprint
 * Sprint objective: Have documentation available on OpenAMP wiki or doc to reproduce the demo. Start to try to integrate Xilinx, WR & ST demo, or at least come up with a plan for integration.
-==  Action items: ==
+==  Actions: ==
 * (OBSOLETE) Tanmay: Send status update by email
 ==  Notes: ==
 * Reference
