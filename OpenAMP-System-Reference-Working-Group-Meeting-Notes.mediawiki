@@ -1,3 +1,67 @@
+= 2022-03-23 =
+==  Attended ==
+* Tammy, Dan, Bill, Stefano, Nathalie, Tanmay, Arnaud
+
+==  Agenda ==
+* Google Doc: https://docs.google.com/document/d/1hoMpIfgUEEQQMK3_64COSr0IGGYvDWFDIHjK4i_fAeM/edit?usp=sharing
+* Prepare proposal for OpenAMP TSC call on 4/12
+
+==  Decisions/Conclusions ==
+* Bill: Webinar may get pushed into June.  
+* Dan's Zephyr dev talk would be early June, if accepted & WR agrees to send him
+* Nathalie OOO next Wed, team will still meet.  Tomas & Tanmay are alternate hosts.
+
+==  Action Items ==
+* Dan: Ask WR if can change license from Apache to BSD to match OpenAMP
+* Bill will summarize the plan for OpenAMP TSC
+
+==  Notes ==
+* Bill: Had good discussion in the comments. 
+** Arnaud would like to see 1 library instead of 2. 
+** Vincent wants to make sure we include virtio-mmio layer.
+** If we have this big of a library, we may need more advanced build-time config + some library logic to not pull in unnecessary stuff
+* Dan: 
+** 1 library would be better
+** Have quick & dirty prototyped switching from virtqueue definitions to standard OpenAMP virtqueue. It's feasible.
+** OpenAMP & Libmetal are entangled.  Makes solution more complex.  Should discuss this at some point.
+** Rest of virtio stack as defined by Vincent: Routines wh/ parse device header.  Duplicated, but functionally identical in both Zephyr stacks.
+** Trying to figure out how to detect/remove any Zephyr-specific artifacts in virtio drivers themselves.  In the framework, easy-ish to use only OpenMAP primitives.  But b/c entanglement w/ libmetal only used enqueue/dequeue.
+** Possible to merge, matter of doing the work.
+** Then need to make it possible for Zephyr to use without too many dependencies.
+* Dan: Wanted to call out the explicit dependency on libmetal.  
+** Want to preserve alignment to Zephyr device driver model, even if it will be abstracted in this library - that is missing in the other virtio implementation.  Zephyr-specific device structure & APIs to interact w/ Zephyr & show up in device list - Vincent's implementation doesn't include that.
+** Arnaud: Some APIs will need wrapper in Zephyr to port virtionet API from OpenAMP.
+** Bill: Reasonable for library to support "when in Zephyr" context.  If doing baremetal/other RTOS could that go away?
+** Dan: Ideally, not there yet.
+* Clear: We want to shoot for 1 library
+** Arnaud: Good starting point would be to have MMIO transport layer in OpenAMP library. 1st step driver could indirectly use virtqueue in Zephyr, then move generic part of protocol in OpenAMP lib.  Then just Zephyr driver update & no impact for user.  So, effort would be to integrate MMIO in OpenAMP & keep Dan's Zephyr driver as-is, relying on OpenAMP virtuqueue.
+** Dan: Think it's do-able.  Don't know the effort yet.  Need to start digging into OpenAMP library.
+** Arnaud: MMIO transport would be at same level as rproc virtio.  Top level API would be virtio dispatcher that provides the ops to get/set status, send/receive notification.  Can help for this.
+* Bill: Agree w/ Arnaud we should pull Zephyr fork into OpenAMP repo to show multiple ppl interested
+** Arnaud: Also relevant to OpenAMP demo.
+** Dan: Spending some cycles to try to get this to a usable state.
+* Bill: OK if the 2 source bases evolve together: Zephyr fork & OpenAMP library branch.  Would want to avoid PRs into Zephyr before we have the whole story worked out.
+* Bill: When would make sense to have official PR to Zephyr?
+** Dan: Under 3 mo if we agree that initial version of virtio-mmio transport in OpenAMP would be limited to virtqueues + device API.  Then on top, have Zephyr drivers (e.g. virtionet) that would use this API from OpenAMP.
+** Bill: Think that's a good interim step.  Would like virtionet driver that could work w/ other OS.
+* Bill: Interim step: Can WR change license from Apache to BSD?
+** Dan: Not sure. Apache license was inherited from Zephyr.
+** Dan: Ask WR if can change license from Apache to BSD to match OpenAMP
+* Bill: Google Doc good for starting the conversation.  The body will need to be re-worked.
+** Zephyr fork in Dan's will move to OpenAMP repo
+** Dan will investigate changing to BSD license
+** Arnaud & Dan to look at virtio-mmio in library as interim step
+** Arnaud: Merge in Vincent's work too, can be in dedicated branch of our Zephyr fork
+** Dan: Should be easy-ish to unify layers dealing with queues & device headers.  Then have to adapt Vincent's work (whole layer) to be OpenAMP-friendly
+* Bill: Where would bounce buffer handling go?
+** Dan: Took some shortcuts in Zephyr.  Some shared structures go to shared memory automatically.  Moving from that to generic mechanism would require OpenAMP-ish work
+* Bill will summarize the plan for OpenAMP TSC
+* Bill: Webinar may get pushed into June.  
+* Dan's Zephyr dev talk would be early June, if accepted & WR agrees to send him
+* Nathalie OOO next Wed, team will still meet.  Tomas & Tanmay are alternate hosts.
+
+
+
 = 2022-03-16 =
 ==  Attended ==
 * Bill, Tanmay, Dan, Arnaud, Nathalie
