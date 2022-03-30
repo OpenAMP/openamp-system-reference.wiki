@@ -1,5 +1,31 @@
 = 2022-03-23 =
 ==  Attended ==
+* Tammy, Dan, Bill, Tanmay, Arnaud
+
+==  Notes ==
+Individual updates
+* Tanmay:
+** V4 start now
+* Arnaud:
+** fixes for rpmsg for next for rc1
+** missing CONFIG enable for ARM64 etc
+** look at flow control for virtio (similar to QC )
+* Tammy:
+** Did first PR, Arnaud accepted
+** More coming
+* Dan:
+** Abstract for Zephyr summit approved
+** Outlook for something shareable?: not clear at this time
+** Good first goal: 
+*** being able to include a common base for virtio plus add Vincent's mmio
+* Bill:
+** continue to work on board automation.  zcu102 is going well, need to get back to kv260 and ST mp1
+** goal for 2 weeks is to power on and board will tftp what it needs and run the demo Arnaud documented in Feb
+** AP: should update both Zephyr and Linux of Arnaud's work
+** AP: 5.18-rc1 would be a good kernel target
+
+= 2022-03-23 =
+==  Attended ==
 * Tammy, Dan, Bill, Stefano, Nathalie, Tanmay, Arnaud
 
 ==  Agenda ==
