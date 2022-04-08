@@ -1,4 +1,37 @@
-= 2022-03-23 =
+= 2022-03-31 =
+
+Special meeting to discuss meta-openamp.
+
+==  Attended ==
+
+Bill Mills (Linaro), Mark Hatle (Xilinx/AMD), Ben Levinsky (Xilinx/AMD), Tanmay Shah (Xilinx/AMD), ckohn@xilinx.com (Xilinx/AMD)
+
+== Notes ==
+
+We had general agreement of the approach.  No proposed changes will interfere with Xilinx SDKs or community meta-xilinx builds.
+
+All discussion here needs to be ratified by OpenAMP TSC.
+
+* We purpose that Bill, Ben, and Mark be made the maintainers of: openamp/meta-openamp.
+** https://github.com/mhatle, https://github.com/wmamills, https://github.com/bentheredonethat
+** all previous maintainers have left Xilinx)
+** Xilinx will continue to maintain it's xilinx/meta-openamp and figure out how to align to openamp/meta-openamp over time.
+** Bill would like to act on this now and then get TSC's official approval.
+
+* The three maintainers will integrate their own work as PRs with cross review as well as accepting and reviewing PRs from others.
+
+* Mark will take the first shot of merging what Bill has done with the most recent Xilinx work on the honister branch.  He will then submit that as a PR to openamp/meta-openamp.
+** Mark Published an initial version 3/31 and Bill is reviewing
+
+* Ben & Mark should subscribe to openamp-system-reference-list:
+** https://lists.openampproject.org/mailman3/lists/openamp-system-reference.lists.openampproject.org/
+** Please self subscribe with whatever email you wish.
+
+* Ben & Mark to be added to biweekly system reference meeting. '''Done'''
+** Mark is optional and we will give him a heads up if we need him.
+
+
+= 2022-03-30 =
 ==  Attended ==
 * Tammy, Dan, Bill, Tanmay, Arnaud
 
