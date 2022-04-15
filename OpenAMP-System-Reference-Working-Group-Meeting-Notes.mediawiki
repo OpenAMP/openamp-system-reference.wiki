@@ -148,7 +148,7 @@ Individual updates
 
 ==  Action Items ==
 * Dan: Ask WR if can change license from Apache to BSD to match OpenAMP
-* Bill will summarize the plan for OpenAMP TSC
+* (DONE) Bill will summarize the plan for OpenAMP TSC
 
 ==  Notes ==
 * Bill: Had good discussion in the comments. 
@@ -213,9 +213,9 @@ Individual updates
 
 ==  Decisions/Conclusions ==
 
-==  Action items ==
+==  Actions ==
 * (DONE) Nathalie: Set up a call for next week to discuss & send out to System Reference alias
-* Bill will add a discussion section to the Virtio Google Doc to capture the tradeoffs from the comments
+* (DONE) Bill will add a discussion section to the Virtio Google Doc to capture the tradeoffs from the comments
 
 ==  Notes ==
 * Virtio proposal status (Google doc)
