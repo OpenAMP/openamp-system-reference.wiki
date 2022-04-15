@@ -1,3 +1,79 @@
+= 2022-04-13 =
+==  Attended ==
+* Mark, Tammy, Nathalie, Dan, Arnaud, Ben, Bill, Tomas
+* Tanmay is OOO this week
+==  Agenda ==
+* Next steps for meta-openamp
+* Meta-openamp: Ben, Mark intros, if haven’t met the rest of the group yet
+* Questions for Arnaud related to OpenAMP repo: Members, permissions, etc.
+* Approval from TSC to proceed with virtio proposal.  I think Dan has most of the tasks for the first phase.  Anything to discuss with the group?
+* Individual updates
+* What to work on leading up to next System Reference WG call?
+		
+==  Decisions/Conclusions ==
+* Meta-openamp: 
+** Mark will do the PR, Bill can do the merge in the actual tree.  
+** Let's classify Versal & ZynqMP machines as best effort
+** Bill will test on HW on ST 32-bit platform
+* For now, Arnaud's repo will be the upstream for the rpmsg Linux examples.
+==  Action items ==
+* Arnaud will grant permissions to Mark, Bill, Ben & enable them to add collaborators
+* Arnaud will create Zephyr repo & give Dan maintainer access
+* Arnaud will check w/ Ed if can grant Bill core maintainer access to OpenAMP org
+* Bill will start email thread on cleaning up OpenAMP repo memberships
+* Arnaud to create virtio-exp branch for Dan to target in openamp & libmetal repos
+* Arnaud will put patches in OpenAMP Zephyr repo & update ST meta-layer, but Bill can get started with what's in Arnaud's repo
+==  Notes ==
+* Bill: Next steps for meta-openamp
+** Building upstream kernel, so no remoteproc for Xilinx QEMU
+** Will test on 32-bit platform (ST platform)
+** Who should do the PR?  
+*** Mark will do based on his tree
+*** Bill can do the merge in the actual tree
+** Hopefully Mark was able to extract the Xilinx-specific items in the subdir, so it shouldn't interfere with the non-Xilinx HW testing
+** How much testing on ZynqMP & Versal to do?  How to test it?
+*** Xilinx builds pulls from Xilinx meta-openamp. Could be pointed to this repo, but may have other ties.
+*** Mark: That's probably the easiest way to do it.  No date yet for internal move to Kirkstone, depends on toolchain interactions.
+** Let's classify Versal & ZynqMP machines as best effort
+** CI is building for generic Arm64 machine w/ upstream kernel + everyone's remoteproc.  Xilinx doesn't have remoteproc upstream yet (Tanmay's work in progress)
+** Generic 32-bit build includes ST, which can be tested on HW
+* Intros for Ben & Mark
+** Tammy: Siemens since ATI, MGC - Nucleus RTOS.  Historically involved in networking & middleware.  MCAPY.  Recently took over multicore framework group in Siemens.
+** Dan: WR tech office for long time.  Working w/ Maarten on high level framework for app services.
+** Ben: Working on Xilinx port of OpenAMP for a few years, plus kernel & baremetal drivers for Xilinx. Ramping up on Yocto for meta-openamp.
+** Mark: Before Xilinx, was at WR & MontaVista.  YP integration, OS integration.  Not an OpenAMP person, so leave OpenAMP details to this group & will contribute on YP layer maintenance.
+** Arnaud: At ST long time, multi-core framework since 4-5 years.  STM-32 MPU & MCUs.  Maintainer of openamp & libmetal libraries.
+* Who has permission to grant Mark, Bill & Ben the access in OpenAMP GitHub for meta-openamp maintainership?
+** Arnaud will grant permissions to Mark, Bill, Ben & enable them to add collaborators
+* We need to create Zephyr repo in OpenAMP GitHub w/ Dan having write access
+** Arnaud will create Zephyr repo & give Dan maintainer access
+* Arnaud will check w/ Ed if can grant Bill core maintainer access to OpenAMP org
+* Bill will start email thread on cleaning up OpenAMP repo memberships
+* Approval from TSC to proceed with virtio proposal.  I think Dan has most of the tasks for the first phase.  Anything to discuss with the group?
+** Dan: It's pretty clear
+* Dan update:
+** Working on virtio framework merge into 1 repo.  Target merged within a few weeks, max.
+** Bill: Dan can do locally & send PRs.  Should we test this in a branch before merging?
+** Arnaud: Yes, branch would be first step.
+** Vincent's changes affect both libmetal & openamp.  Everything would need to be in sync to use openamp virtqueue impl in zephyr. Would need branch in each project, then should be easy to sync.
+** Dan will get it working locally first.  
+** Arnaud to create virtio-exp branch for Dan to target in openamp & libmetal repos
+* Bill update:
+** Xilinx board automation
+** Testing out merge of Bill's work with Mark's work, then will give Mark go-ahead to do PR
+** Next: 
+*** More of that.  
+*** Want to start building Arnaud's rpmsg Linux examples in common CI (in Arnaud's GitHub repo)
+*** Arnaud will put patches in OpenAMP Zephyr repo & update ST meta-layer, but Bill can get started with what's in Arnaud's repo
+** Where to put Arnaud's rpmsg Linux examples upstream?
+*** Arnaud: No plan to upstream.  Started by a fork of utilities created by Bjorn Anderson.  Doesn't make sense to propose to Bjorn.
+*** Bill: Would like those to be part of OpenAMP CI & meta-openamp
+*** Arnaud: Can just have in OpenAMP CI for testing platform target.  For now, Arnaud's repo will be the upstream for the rpmsg Linux examples.
+* Tammy: No update 
+* Arnaud: Working on RPMsg flow control for Linux & OpenAMP to prototype use of dedicated rpmsg for flow control for endpoint to stop transmission & restart it.  Proposed by Qualcomm for their rpmsg backend & trying to adapt for virtio backend.
+
+
+
 = 2022-03-31 =
 
 Special meeting to discuss meta-openamp.
