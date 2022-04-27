@@ -1,3 +1,118 @@
+= 2022-04-27 =
+==  Attended ==
+* Tanmay, Arnaud, Dan, Bill, Nathalie
+==  Agenda ==
+* Updates on repository-related tasks from last call
+* OpenAMP & libmetal implementation for Zephyr
+* Virtio re-work in light of Arm desires/requirements
+* HPP goals for May
+* Individual updates
+* What to work on prior to next sync up?
+==  Decisions/Conclusions ==
+* Agreed not to fork openamp and libmetal implementation for Zephyr.  (Bill suggests to integrate similarly to MCU boot in Zephyr, but we didn't close on that vs. branch yet - Arnaud still to take a look at MCU boot.)
+* Need to understand Arm's timeframe & requirements better to know if what we could do by July would be sufficiently aligned.  We don't want to make the work Zephyr-specific.
+==  Action items ==
+* Arnaud: To take a look at how MCU boot is integrated into Zephyr
+* Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
+* Bill: Publish updates to repo (just got ST part working today)
+* Tanmay: Write up which layers are included & which machine name & target
+* Arnaud: Look at Bill's repo w/ different manifests.
+* Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
+==  Notes ==
+* Updates
+** Arnaud will grant permissions to Mark, Bill, Ben & enable them to add collaborators
+*** Done for meta-openamp
+** Arnaud will create Zephyr repo & give Dan maintainer access
+*** Created Zephyr repo
+*** Missed giving Dan access (no notification received)
+** Arnaud will check w/ Ed if can grant Bill core maintainer access to OpenAMP org
+*** Still open
+** Bill will start email thread on cleaning up OpenAMP repo memberships
+*** Still open
+** Arnaud to create virtio-exp branch for Dan to target in openamp & libmetal repos
+*** Waiting on discussion about duplication about openamp & libmetal
+*** Will create branch tomorrow
+** Arnaud will put patches in OpenAMP Zephyr repo & update ST meta-layer, but Bill can get started with what's in Arnaud's repo
+*** Still open
+* OpenAMP & libmetal implementation for Zephyr
+** Dan: Agree to use CI/CD method w/ branches instead of forking
+** Bill: 
+*** Agree w/ not duplicating.  Would take it further.  
+*** Talked to Kevin Townsend (Linaro rep for Zephyr) that it's sad to have to reformat our repo so much to be Zephyr module.  This is old policy & there are new ways so that we wouldn't have to do that.  Looked at MCU boot & TF-M integration in Zephyr.  TF-M puts modules in main Zephyr repo & it references the TF-M repos.  MCU boot has a zero diff between tip of Zephyr & the MCU boot upstream that they're based on - managed by putting Zephyr dir into upstream & declaring what they need & making sure it works, which conforms to Zephyr policy.
+*** Suggest to leave as-is on main (don't need another branch) with Zephyr subdir that makes it work in Zephyr.  Need a West manifest that clones our repo.  Want Zephyr to use that as import methodology.
+*** Then we ask Zephyr to import our upstream as-is
+** Arnaud: 
+*** Posted discussion about this in Zephyr but didn't receive any comments. Would like to get some help from Zephyr devs.  Saw different approaches based on submodule, fork, etc.
+*** For next rebase for next release in May, would like to see how to do this in better way
+** Bill:
+*** We can make our stuff work that way regardless of if they adopt that way
+*** Thinking to try to prototype before next call
+*** Best to look at MCU boot
+** Arnaud: To take a look at how MCU boot is integrated into Zephyr
+* Bill: Virtio re-work in light of Arm desires/requirements
+** Dan was in the messages
+** Arm has volunteered one of their Zephyr devs to help out
+** Concern: They are hoping for Zephyr upstream solution in 2nd half of this year.  Does that mean July 1 or Dec 31?
+** Dan: 
+*** Believe they are in a hurry.  Pros & cons
+*** Prefer to do it the way we decided w/ OpenAMP virtio library that is not just Zephyr-specific.  If can squeeze enough time, I can get the technical POC ready.
+*** They want to have it as official upstream implementation - not sure what their constraints are.  
+*** Arm wants it to be part of upstream Zephyr.
+** Bill: 
+*** Don't know what their constraints are.  Nov/Dec may be possible to support.
+*** Arm just interested in basic Virtio, not hypervisorless.  Think they are trying to enable their fast models.
+** Arnaud: 
+*** How to clarify the Arm target?
+** Bill: July?  Could prove out some stuff in our forks, then work out upstreaming separately.
+** Dan: Some of our goals may be achievable by July 1, but not sure how that aligns with Arm roadmap.  They were supposed to have more internal discussions w/ Andy W.
+** Bill: Not sure if the call happened yet.  Andy inherited everything Grant was working on, so he is a bit overloaded right now.  Don't want to get stuck in Zephyr only implementation.
+** Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
+* HPP goals for May
+** For end of April, we were supposed to have 
+*** Upstream builds completed (In progress)
+*** CI running so pushes to OpenAMP would automatically build & test on ST board & QEMU
+*** User documentation (Wiki is done, Sphinx yet to do)
+** Accelerated KV260 board CI & worked on ZCU102, so when CI comes up, hopefully will have 3 boards running
+*** Tanmay: KV260 board support is enabled in Yocto & can boot w/ OpenAMP examples.  Tested last week but hit a snag on login.
+*** Tanmay: Write up which layers are included & which machine name & target
+*** Bill: Would like to reproduce eventually.  This goal is upstream Poky + OpenAMP, which is limited amt of stuff for KV260 b/c not upstream.  In-scope to include Tanmay's patches.
+** Goal for end of May (ambitious)
+*** Complete user builds
+*** Complete CI 1.1 w/ KV260
+** Think not much will happen in June (3 weeks of conferences)
+** Arnaud: So, we could be able to have manifest w/ different platforms in 1 OpenAMP repo?  So, we could mix ST & Xilinx in 1 manifest & just build depending on platform?
+*** Bill: In OpenAMP CI, assuming f/w gets built separately & not trying to roll that in.  Can build ST or Xilinx config, but OpenAMP CI doesn’t use any ST or Xilinx repos & that works OK for ST so far.  
+*** Bill: Publish updates to repo (just got ST part working today)
+*** Arnaud: Look at Bill's repo w/ different manifests.
+* Zephyr dev summit
+** Dan will be participating virtually
+* Individual updates
+** Tanmay:
+*** Posted Xilinx remoteproc driver V4 on remoteproc list
+*** Can boot KV260 with 2022.1 release.  
+** Bill:
+*** Had a plan to get Mark's & Bill's changes to meta-openamp & Bill had action to test results on ST board.  Bill's plan to use QEMU Arm as stand-in for generic ArmV7 platform didn't work.  Had to create a generic ArmV7A machine.  Added a meta-openamp-bsp layer specific to the CI builds.  Can now build something that works on ST board.  ST is target b/c building upstream Linux w/ no patches, which doesn't work for Xilinx yet.  
+** Arnaud:
+*** Cleaning backlog on actions
+*** Open tasks for release & upstream
+*** Bill: If I prototype direct Zephyr integration, will send pull request
+** Dan:
+*** Not much news
+* Nathalie: Xilinx 2022.1 release is now out
+* For next call
+** Tanmay
+*** Will document the steps & how to run echo test demo OOB on KV260.
+*** Xilinx modifying DT manually & adding remoteproc nodes manually.  Would like to make those nodes available by default.  Until upstream, can do some scripting to make the nodes available.  Can start on that after documentation.
+**** Bill: Ultimate goal is to demo Lopper also. Maybe we should do interim solution before that, unless Bruce has something already working.
+**** Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
+** Bill
+*** Start prototype building direct from OpenAMP, libmetal forks & go on to Zephyr & Zephyr forks
+** Arnaud
+*** Limited bandwidth in coming months: no new development, just support & review
+*** Will do branch creation tomorrow
+** Dan
+*** Coming back to merge.  Hoping to have something shareable next week, to align w/ creation of the branches
+
 = 2022-04-13 =
 ==  Attended ==
 * Mark, Tammy, Nathalie, Dan, Arnaud, Ben, Bill, Tomas
