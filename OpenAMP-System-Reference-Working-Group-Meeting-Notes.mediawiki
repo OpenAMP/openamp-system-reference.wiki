@@ -1,3 +1,80 @@
+= 2022-05-11 =
+==  Attended ==
+* Bill, Tammy, Ben, Nathalie, Arnaud, Tanmay
+* Dan is OOO this week
+
+==  Agenda ==
+* Openamp and libmetal implementation for Zephyr: integrate similarly to MCU boot in Zephyr or branch?
+* Any updates on Arm's timeframe & requirements for virtio?
+
+==  Decisions ==
+* Would be good time to involve Xiaomi in virtio work
+
+==  Action items ==
+* Bill prototyped implementation similar to MCU boot for Zephyr & if it works, will send PR to virtio-experiment branch at openamp & libmetal
+* Arnaud: Set up call with Bill, Dan & Xiaomi when Dan is back in office about virtio work
+* Bill: Need to figure out where to put DTSI stuff in CI. 
+* Bill: Suggest to call submission openamp-ci-builds & mark the other CI stuff obsolete.  Will propose in email to TSC.
+* Bill to post a link to the Google Doc into https://github.com/OpenAMP/open-amp/issues/390
+
+==  Notes ==
+* Openamp and libmetal implementation for Zephyr: integrate similarly to MCU boot in Zephyr or branch?
+** Arnaud hasn't had a chance to look at it.  Pinged a guy in Zephyr who works on OpenAMP services to highlight a discussion.  No feedback yet.
+** Bill prototyped implementation similar to MCU boot for Zephyr & if it works, will send PR to virtio-experiment branch at openamp & libmetal
+*** Added Zephyr directory & cmake file
+*** Adjusted Zephyr YAML file to point at that one instead of root
+*** There's nothing to do in Zephyr, it's all inside the library.  We can use this technique, regardless of what Zephyr does.
+* Any updates on Arm's timeframe & requirements for virtio?
+** Bill added Arnaud to the thread & Arm just replied today that they will get back to us
+* Arnaud's email on Xiaomi being involved in virtio development on OpenAMP
+** https://github.com/OpenAMP/open-amp/issues/390
+** They have same requirement & propose to be involved in implementation
+** Arnaud: Set up call with Bill, Dan & Xiaomi when Dan is back in office
+** Arnaud added Dan & Bill as assignees to the issue, to track the discussion
+** Xiang Xiao from Xiaomi has been a good contributor to OpenAMP, he's also a maintainer of NuttX RTOS.  OpenAMP has some integration into NuttX, for Xiaomi use cases
+* Dan's update by email:
+** I merged the code from the Vincent Guittot’s SCMI branch with the WR virtio Zephyr virtio
+** Most of the framework virtio MMIO code is using standard OpenAMP library virtio API
+** I’ll complete the cleanup and try to do an end-to-end validation of the SCMI setup with the new branch before committing the code to the repos Arnaud created when I get back to the office next week.
+** Arnaud: This will be a good starting point to involve Xiaomi in the discussion
+** Bill to post a link to the Google Doc into https://github.com/OpenAMP/open-amp/issues/390
+* Tanmay update
+** Created document on how to bring up KV260 with Xilinx Yocto.  These steps can be automated into a script.
+** Issue with DTSI in meta-som layer.  Documented fix.  Worked for Tanmay even on VirtualBox.  Need this so that remoteproc driver can probe.
+** Tried different SD cards but still get read-only issue.  Notified Yocto team.
+*** Arun sent steps to Tanmay to check board Rev.  Think have RevB (pre-production).
+*** Nathalie: Suggest to Tanmay to get a Rev1 (production) board to match Bill's HW rev.
+* Bill update
+** Mark submitted his work as PR to meta-openamp. Bill will review & accept at OpenAMP.
+** Have some commits in personal GitHub & then will submit as PRs for Mark or Ben to review & accept
+** Published work in personal Open CI builds repo.  Will want to push this to OpenAMP soon
+*** https://github.com/wmamills/openamp-ci-builds
+** https://github.com/wmamills/openamp-ci-builds/blob/main/ci/xilinx-vendor.sh is automation of Tanmay's instructions
+*** Tanmay: This is for QEMU, what will we do when we have SOM?
+*** Bill: Will run generic ARM64, will build firmware through Zephyr.  On ST will run generic ARMv7a
+** Plan to do the Zephyr integration on libmetal & OpenAMP
+** Going to send PR to virtio experimentation branches for Zephyr fork to build with
+* Arnaud: Bill should have permissions for Zephyr.  Friday will give Bill permissions on whole project, based on email to OpenAMP TSC - no one raised concerns so far & has until Friday to do so.
+* Bill: We have a lot of stray CI & test scripts & repos & Docker image.  
+** Arnaud: Need to do some cleanup
+** Bill: Suggest to call submission openamp-ci-builds & mark the other CI stuff obsolete.  Will propose in email to TSC.
+* Arnaud update:
+** Starting to look at CI in Bill's repo.  Hit package installation issue with Python.
+*** Bill: Needs a Python to be python.  Bare Ubuntu has no python command.  You can install package & set preference for 2 or 3, you can use python3.  Intended to run this in a clean VM.
+*** Bill: Had been using git protocol, which GitHub shut down at the end of Feb.  Updated to resolve.  Make sure to have those changes.
+** Focused on flow control patches in Linux & OpenAMP to be able to propose something to community
+* Tammy update
+** Have some issues that might result in PRs
+** Some internal work from certification process may result in additional issues/PRs. No major serious issues.
+* Tanmay: OpenAMP DTSI with Bruce sync up on Lopper
+** Decoupling flow: is only available for SOM.  Will send patches in meta-openamp.  Will be available for all boards in 2022.2 Yocto release.
+* Tanmay: Where to put patches to include in CI?
+** Bill: Need to figure out where to put DTSI stuff in CI. 
+*** Have a layer Meta-openamp-bsp.  Could do some DT stuff there… Preference is upstream kernel version & add overlays.
+*** OK if Tanmay's stuff is a little different from upstream for now b/c using the vendor file 
+
+
+
 = 2022-04-27 =
 ==  Attended ==
 * Tanmay, Arnaud, Dan, Bill, Nathalie
