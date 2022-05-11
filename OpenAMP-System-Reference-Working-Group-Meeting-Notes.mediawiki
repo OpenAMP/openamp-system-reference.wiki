@@ -90,11 +90,11 @@
 * Need to understand Arm's timeframe & requirements better to know if what we could do by July would be sufficiently aligned.  We don't want to make the work Zephyr-specific.
 ==  Action items ==
 * Arnaud: To take a look at how MCU boot is integrated into Zephyr
-* Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
-* Bill: Publish updates to repo (just got ST part working today)
+* (DONE) Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
+* (DONE) Bill: Publish updates to repo (just got ST part working today)
 * Tanmay: Write up which layers are included & which machine name & target
-* Arnaud: Look at Bill's repo w/ different manifests.
-* Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
+* (In progress) Arnaud: Look at Bill's repo w/ different manifests.
+* (DONE) Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
 ==  Notes ==
 * Updates
 ** Arnaud will grant permissions to Mark, Bill, Ben & enable them to add collaborators
@@ -210,10 +210,10 @@
 * For now, Arnaud's repo will be the upstream for the rpmsg Linux examples.
 ==  Action items ==
 * (DONE) Arnaud will grant permissions to Mark, Bill, Ben & enable them to add collaborators
-* (In progress) Arnaud will create Zephyr repo & give Dan maintainer access
-* Arnaud will check w/ Ed if can grant Bill core maintainer access to OpenAMP org
+* (DONE) Arnaud will create Zephyr repo & give Dan maintainer access
+* (DONE) Arnaud will check w/ Ed if can grant Bill core maintainer access to OpenAMP org
 * Bill will start email thread on cleaning up OpenAMP repo memberships
-* Arnaud to create virtio-exp branch for Dan to target in openamp & libmetal repos
+* (DONE) Arnaud to create virtio-exp branch for Dan to target in openamp & libmetal repos
 * Arnaud will put patches in OpenAMP Zephyr repo & update ST meta-layer, but Bill can get started with what's in Arnaud's repo
 ==  Notes ==
 * Bill: Next steps for meta-openamp
@@ -1768,11 +1768,11 @@ Individual updates
 
 ==  Decisions ==
 
-==  Action items ==
+==  Actions ==
 * (DONE) Nathalie, Bill, Tomas to discuss how to order the boards in email & which budget they come out of
 * (DONE) Tanmay to make updates Friday and let Bill know
 * (DONE) Nathalie to forward OpenAMP-rp meeting series to Tanmay
-* (In progress) Tanmay to CC Bill on anything related to Xilinx R5 driver 
+* (DONE) Tanmay to CC Bill on anything related to Xilinx R5 driver 
 * (DONE) Nathalie: Let Linaro IT know we still have issues with list
 * (DONE) Nathalie: Send Tanmay the correct email ID for the list
 * (DONE) Nathalie: Send out another poll for moving the meeting time
