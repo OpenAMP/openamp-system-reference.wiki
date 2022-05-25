@@ -1,3 +1,79 @@
+= 2022-05-25 =
+
+== Attended:  ==
+* Bill, Dan, Tanmay, Nathalie, Tammy
+
+== Agenda ==
+* Any updates on Arm's timeframe & requirements for virtio?
+* Discuss Arnaud’s proposal to have pre-integration of Dan’s work first before calling meeting with Xiaomi
+* Individual updates
+
+== Decisions/Conclusions ==
+* Arm never came back with specific requirements and their implied deadline is approaching, so we will just proceed with our original plan
+* We will have pre-integration of Dan’s work first before calling meeting with Xiaomi
+
+== Action items ==
+* Tanmay: Will share link to Tammy with careveout example
+* Tammy: Check w/ folks in openamp-rp call about carveout/trace naming and channel name re-use
+
+== Notes ==
+* Any updates on Arm's timeframe & requirements for virtio?
+** Haven't heard back from them yet, so it's probably not that urgent
+** Let's just proceed with our plan
+* Discuss Arnaud’s proposal to have pre-integration of Dan’s work first before calling meeting with Xiaomi
+** Bill & Dan OK with that
+* Dan
+** Pushing bunch of changes to OpenAMP GitHub Zephyr & openamp & libmetal repos to virtio_exp branch (without west updates)
+** Most code for virtio mmio to openamp, somewhat generic. Only deals w/ virtio devices as they are defined in openamp + config structure which can be passed
+** Kept just 1 Zephyr-specific API call in Zephyr, which probably could be replaced eventually. Meant to be generic.
+** We can use virtqueue API as defined by OpenAMP with minimal changes and virtio mmio framework can be moved to OpenAMP
+** Drivers may need additional work.  Seems do-able b/c Zephyr simple.
+** All work branched off of main fairly up to date version for each of the repos
+* Arnaud said to go ahead w/ Bill's for virtio_exp & we'll figure out what we want to do with main branch
+* Bill will send PR to libmetal & openamp on virtio_exp branch for libraries
+* Bill
+** Made PRs for meta-openamp: Ben reviewed.  Need Mark's review on at least 1, ideally all 3.
+** 1 PR dependent on the others, pending these being accepted.
+** Did west Zephyr integration experiment
+** Have been updating Xilinx vendor build script: building KV260 as Tanmay outlined + ZCU102 with older technique on 2022.1
+** Sent Mark email on race condition in Xilinx layers
+** Philippe in Linaro is starting to look at KV260 (picked up from Cambridge). 
+*** One of his tasks: Trying to get Zephyr hello world running on R5 w/ Zephyr R5 build
+*** Bill was helping him to get started
+*** Tanmay can help if need for building RPU FW with Yocto
+*** Philippe is OK to use the SDK first & then use the Zephyr build
+*** Has lots of RTOS & SoC experience
+* Has Dan tried his SW on real HW?
+** Not yet
+* Tanmay
+** Driver upstreaming: Got comments on V5.  Will post V6 end of this week.
+** Created patch in meta-openamp layer with openamp dtsi included by default, for 2022.2 Yocto build, so don't have to modify DT
+** Not sure what will be in Mark's back-ports to 2022.1, if this comes over will let this group know b/c will need to remove steps that pull in openamp nodes
+** Bill: ZCU102 procedure uses devtool & modify is more difficult
+** Tanmay: Will include for all ZynqMP boards, so think should help ZCU102 as well
+** Bill: In 2022.1, the PMU ROM is fetched automatically by the layers.  So, disabled that step.
+* Tammy
+** Still working on certification efforts that go until fall
+** Working on complete code coverage
+*** Carveout & trace in resource tables: Couldn't specify a name for the trace & memory carveout. Works fine if don't populate name field.
+*** PetaLinux would reject the name
+*** Has that code been tested, or are there any examples?  Are names not supported yet?  Is this petalinux-specific?
+** Tanmay: Memory carveouts are hard coded in openamp side.  Using same DT node included with PetaLinux.
+** By default there is no carveout section in resource table, just the address.  This is for setting up a separate memory carveout region w/ resource table.  FW resource carveout structure.
+** Tanmay: There may be limitation in driver or userspace, may need to check w/ Ben.  Not sure if need to add to DT b/c driver checking carveout & may not allow
+** Modified the driver.  Weird that it's not accepted if there is a name.
+** Tanmay: Checking if name is available in list or not & then failing.
+** Tanmay: Will share link to Tammy with careveout example
+* Tammy: Should be allowed to create 1151 endpoints but max out at 512. Does each endpoint need to have unique channel name?
+** Bill: assuming that name & local port number is unique tuple. Destination number (can have multiple destinations)
+** Tammy: Code will let you create multiple tuples of same name, but Linux will only communicate with the last one created.  Can create multiple endpoints under same channel name.  Think shouldn't let you do it if not usable.
+** Bill: good topic for openamp-rp call when the library maintainers are there.  Different libraries have different policies.  Sounds like undefined behavior that kernel doesn't need to adapt to.  
+** Bill: Server example: Give it name & local source & leave destination as end - multiple endpoints can connect to that service.  That is a legal pattern, but you should only need to create that server once.  Reusing name or local source port should be an error.  Question is if openamp tracks it to give an error.
+* Tammy: Libmetal kills thread in a few places where think shouldn't (e.g. recoverable cases).  Waiting for ppl to weigh in before file bug.  Also, certification is against 2020.04.
+* Tammy: Check w/ folks in openamp-rp call about carveout/trace naming and channel name re-use			
+		
+
+
 = 2022-05-11 =
 ==  Attended ==
 * Bill, Tammy, Ben, Nathalie, Arnaud, Tanmay
