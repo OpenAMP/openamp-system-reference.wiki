@@ -37,11 +37,11 @@
 ** Did west Zephyr integration experiment
 ** Have been updating Xilinx vendor build script: building KV260 as Tanmay outlined + ZCU102 with older technique on 2022.1
 ** Sent Mark email on race condition in Xilinx layers
-** Philippe in Linaro is starting to look at KV260 (picked up from Cambridge). 
+** Filipe Neves in Linaro is starting to look at KV260 (picked up from Cambridge). 
 *** One of his tasks: Trying to get Zephyr hello world running on R5 w/ Zephyr R5 build
 *** Bill was helping him to get started
 *** Tanmay can help if need for building RPU FW with Yocto
-*** Philippe is OK to use the SDK first & then use the Zephyr build
+*** Filipe  is OK to use the SDK first & then use the Zephyr build
 *** Has lots of RTOS & SoC experience
 * Has Dan tried his SW on real HW?
 ** Not yet
