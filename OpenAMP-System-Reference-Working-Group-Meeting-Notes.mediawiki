@@ -1,3 +1,109 @@
+= 2022-06-20 =
+==  Attended:  ==
+* Tanmay, Tammy, Bill, Ben, Mark, Arnaud, Jaxson, Nathalie, Dan joined at half-past
+==  Decisions ==
+* If Arnaud, Dan, Bill & Jaxson want to meet to discuss virtio, they can set up a topic-specific call that is more friendly to China time zone & omit the Pacific time zone folks
+==  Action items ==
+* Nathalie: Need to check lead time for expedite on KR260
+* Nathalie: Check w/ Michal about if ZCU102 vs. KR260 makes more sense
+* Jaxson: Check w/ manager if have bandwidth to work on block device.
+* Bill to start an email thread w/ Jaxson & Arm folks, and Jaxson will drive discussion on Arm side
+* Nathalie: Push next call to 29th
+==  Notes ==
+* Meta-openamp
+** Mark looked at it quickly -  no obvious problems.  Hopefully next week between ELC sessions to look in more detail. Otherwise after ELC.  Stretch goal: Friday
+** Ben: Looks fine, unless there's any underlying Yocto problem.
+** If Mark & Ben review, Bill can push
+* Are Linaro OK to receive Production SOMs before KR260?
+** Yes, would allow Bill to get caught up to Ilias on KV260
+* 2022.1 KV260
+** Issue in Yocto layer causes read-only file system after booting board
+* Bill: KR260 looks well positioned to do networking tests planned for ZCU102 b/c has SFP. Should we put ZCU102 on hold?
+** Nathalie: Need to check lead time for expedite on KR260
+** Nathalie: Check w/ Michal about if ZCU102 vs. KR260 makes more sense
+* Virtio 
+** Arnaud: Dan pushed some updates today, which Arnaud hasn't had a chance to look at yet
+*** Dan's work is probably mature enough to merge for others to contribute on top
+*** Dan has pushed Virtio MMIO back-end support
+*** Service part is not integrated yet & still in Zephyr
+*** Nothing that would block merge in main branch in short to middle term
+** Jaxson: Implementation already pushed into OpenAMP repo?
+** Arnaud: 
+*** Today it's a pull request https://github.com/OpenAMP/open-amp/pull/397
+*** Pull request for libmetal is already integrated virtio-exp branch https://github.com/OpenAMP/libmetal/tree/virtio-exp
+*** Dan has pushed to OpenAMP Zephyr repo directly in branch https://github.com/OpenAMP/zephyr/tree/virtio-exp
+** Arnaud: Just the first step.  Device part, not driver part, for virtio MMIO
+** Bill: Expect more will come into library & out of Zephyr
+** Jaxson: Our requirement it that Zephyr can use the virtio devices provided by the __, like a board w/ set of HW implemented as virtio devices.
+*** Need front-end driver of the virtio
+*** Zephyr can't tell difference if device is backed by HW or hypervisor
+** Bill: Dan's work not focused on back-end, just front-end.  Someday later we have goal to expand to back-end.
+*** Dan had 2 branches
+**** Traditional virtio (what Jaxson is interested in)
+**** Hypervisorless virtio 
+** Bill: What devices is Arm interested in?  Dan had virtio-net & console.  In another branch they had rng.
+*** Jaxson: Virtio-net is first priority, then block
+*** Bill: Virtio-net is aligned.  No one has worked on block, so you could help with that.
+*** Jaxson: Check w/ manager if have bandwidth to work on block device.
+** Bill: What is Arm's timeline, when in 2nd half?  Is there a demo date?  July 1 is too soon, Sept? Oct? Nov?
+*** Jaxson: Demo.  Need to check details w/ manager & architect.  Only received this requirement recently.
+*** Bill to start an email thread w/ Jaxson & Arm folks, and Jaxson will drive discussion on Arm side
+** Jaxson: OpenAMP has Zephyr fork & Zephyr has OpenAMP?
+*** Arnaud: If you clone Zephyr from OpenAMP & then check out virtio-exp and West will work
+** Arnaud: Started a West discussion in Zephyr to find a way to point directly to openamp & libmetal instead of having copy in Zephyr.  They don't like to have another remote URL than Zephyr.  Not sure if will be able to directly integrate OpenAMP in YAML
+*** Bill: Upstream they don’t, but for our work our West manifest can point to the library.  They only want to integrate release points.  We care about nightly.
+*** Arnaud: To avoid the copy, it's upstreamable in Zephyr, but need the virtio-exp work to have the OpenAMP & libmetal Zephyr modules.  That's why Bill's method works better.
+*** Arnaud: Could we find a solution with Zephyr to avoid having openamp & libmetal module, or have update to point using GitHub submodules?
+*** Bill: Think what I did can go upstream, discussed w/ Kevin Townsend (on Zephyr TSC).  Objection was Arnaud didn't like having the Zephyr directory.  
+*** Arnaud: In OpenAMP this is specific to Zephyr integration.  Moves the glue.  Don't want to set this precedent.  
+*** Bill: OpenAMP community has accepted Zephyr as primary integration point, so special.
+*** Arnaud: NuttX would then try to push some glue & could become OS-dependent.  Zephyr is already quite dependent.
+*** Arnaud: Simplifying the fork for user is not sufficient justification
+*** Bill: It's to make CI work b/c CI tools understand West manifest.
+*** Arnaud: Git submodule works w/ West 
+*** Bill: That will not check out the latest on our branch
+*** Arnaud: Today, you have to specify version for Zephyr openamp module & modify the module to point to the last version of OpenAMP
+*** Bill: Want to avoid custom script in every CI
+*** Arnaud: Just run West init. In OpenAMP submodule, do git checkout of what you want.  You have git project for OpenAMP submodule & access to the whole tree.  Can cd to this folder & checkout.
+*** Bill: Clunky to tell every user
+*** Arnaud: Zephyr aligned to releases
+*** Bill: To make Zephyr a first class citizen in CI, should test every commit against known good Zephyr
+** <Dan joined>
+** Dan: Latest PR is fixes to checkpatch & build checks
+** Arnaud: What we have is mature enough to merge
+** Dan: Latest status: Basic virtio & MMIO framework in openamp in good enough shape to be consumed by drivers.  Next: Start moving drivers from Zephyr to openamp.  Will start with something simple like entropy or console & see how it fits within the openamp ecosystem.
+*** Nathalie: Is block considered simple, to align w/ Jaxson's request?
+*** Dan: We don't have block support.  Just network, entropy & console.  Not sure if Zephyr is the right place to do that.
+*** Jaxson: First interest is virtio-net.  Second is virtio-block that we could help implement.
+*** Dan: Sounds like a great plan.  Need to decide what source to base the work.  
+*** Jaxson: 397 is just initial PR?  No devices, just framework?
+*** Dan: Yes
+*** Bill: Think console more interesting than entropy, but whichever one.  Then net after that. Does that align w/ Dan's interest?
+*** Dan: It does, need to figure out schedule.
+*** Dan: Goal of starting simple is to identify APIs needed in OpenAMP & if any pieces missing.  Network has some Zephyr specific stuff, so not an easy target.
+** Dan: Have samples for the 3 virtio devices in the Zephyr fork. They use the virtio API from OpenAMP (old virtqueue + new virtio MMIO).
+** Dan: Zephyr repo is not for upstreaming, it's for experimentation.  Not meant to stay as a standalone Zephyr fork.  Virtio implementation would move to lib openamp.
+* This time is late for Jaxson
+** Let's add Jaxson to the Discord & mailing list
+** If topic doesn't require the Pacific time folks (Tanmay, Ben, Nathalie), the rest can feel free to meet earlier on Jaxson-specific topics
+* Tanmay: Updating Yocto layer to make all OpenAMP binaries by default in rootfs for all the boards.  Targeting 2022.2 release.  This would reduce # steps to get up and running.
+** Mark: Need to look at what we have staged for 2022.2 release & start getting that pushed to the other layers.  Hoping to get better at contributing to tip, just haven't had time.
+** Bill: Not Kirkstone?
+** Mark: Correct, will be Honister.  For 2023 will be Langdale. No hard plans for Kirkstone.
+** Bill: Use cases for 
+*** Using Xilinx SDK
+*** Using full layer stack, starting from scratch
+*** Using meta-xilinx by itself w/ different distro & now need meta-som?
+** Mark: meta-som wasn't supposed to go out with that name.  Expect we will rename it, but we didn't know what to call it b/c were getting acquired by AMD when it got pushed.
+* Mark: meta stuff repo what you need…
+** Intention for arbitrary distribution in 2023 w/ Langdale: Meta-xilinx repo, meta-openamp repo, If need custom boards: meta-xilinx tools.
+** Intention: In 2023, should be all you need
+** Sticking point now is BSPs, very PetaLinux-specific.  Working on machine side.
+** Gaps on deployment to QEMU Xilinx, which aim to be closed in 2023 release
+* Bill: In OpenAMP, FW built to System Ready standards & we're just building generic kernel & file system that should run on multuiple boards
+** Mark: Don't intend to do anything xilinx-specific on meta-openamp that would affect generic side of things
+* Nathalie: Push next call to 29th
+
 = 2022-05-25 =
 
 == Attended:  ==
