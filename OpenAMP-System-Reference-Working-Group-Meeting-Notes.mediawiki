@@ -1,3 +1,95 @@
+= 2022-07-13 =
+== Attended ==
+* Tammy, Tanmay, Dan, Bill, Nathalie, Arnaud
+== Agenda: ==
+* Meeting scheduling
+* Individual updates
+== Action items: ==
+* Nathalie: Cancel July 20 call
+== Notes: ==
+* Let's cancel July 20 & then resume on Aug 3.  
+** Let's NOT shift by a week because that would produce a recurring conflict on Dan's side
+* Tanmay update: Posted v9 driver & waiting for comments
+* Tammy: What are the current outstanding projects for this working group?
+** Dan's virtio work
+** CI work
+** Arnaud's work for enhancements to RPMsg w/ flow control
+** Tanmay working on driver upstreaming
+** Arnaud started on restructuring of remoteproc virtio driver
+* No other individual updates
+
+= 2022-06-29 =
+== Attended ==
+* Bill, Tammy, Tanmay, Arnaud, Nathalie
+== Agenda ==
+* OpenAMP integration in Zephyr
+* Individual updates
+* Next call: Keep, move, cancel?
+== Action items ==
+* Arnaud can try to modify his CI to try submodule, to see how easy to work with it
+* Bill will experiment Zephyr integration idea with West
+* Bill to post comments to mailing list on rpmsg low control, probably next week
+== Notes ==
+* OpenAMP integration in Zephyr
+** Marti Bolivar email
+** Libmetal has a lot of Zephyr specific stuff in it (Kumar had done previous integration)  
+*** Arnaud would like to avoid the same scenario in openamp. Would prefer if could re-work libmetal to be more independent.
+** Arnaud would like to avoid dirty copy
+** How to unblock CI?
+*** Bill will switch to virt_exp branch
+*** Will new things from main get merged into virt_exp, or is base frozen?
+**** Arnaud: There is sub-manifest in Zephyr to overwrite the West YAML.  Can add some new remote modules in it.  Not sure if can overwrite the existing.
+**** Bill: Think you can overwrite the existing.
+*** Bill: Maybe we can have the submodules & ignore them in new manifest for CI. Official releases could use the submodules & moving branches use different technique.
+*** Bill: Don't know if Zephyr will be OK with git submodules to avoid Zephyr subdir.  
+*** Arnaud can try to modify his CI to try submodule, to see how easy to work with it
+*** Arnaud would like a solution before next OpenAMP release
+*** Bill's proposal could be used without needing Zephyr to adopt it.  Similar to Arnaud's idea, but using mechanism in West instead of script
+*** Bill will experiment Zephyr integration idea with West
+*** What if we get adopted by many RTOSes?  Rather have many directories than repos.
+* Bill update
+** Talked to LAVA ppl at Linaro All-hands about integrating Xilinx platforms. Got concrete feedback.
+*** They prefer a methodology that isn't compatible w/ starter SOM.  Requires production SOM.  Got some push back on ZCU102.  Can discuss in Linaro/Xilinx call. 
+** ST MP1 platform is already in LAVA & they have a way to update all the SW on the platform via boot switches & JTAG
+** Conferences
+*** Caught Stefano & Bruce's session on System DT & Lopper.  Slides are posted.  Video soon.
+*** Want to catch up on Mark's ELC session.
+*** Dan presented at Zephyr dev summit in virtual.  In general, virtual sessions didn't get a lot of audience interaction at hybrid conference.  ~30ppl in the room.
+*** Zephyr dev summit outro interesting: survey result
+**** Showing Zephyr as the major player for usage or thinking of using
+**** NuttX was a serious 2nd place
+**** Mbed was a tiny sliver
+*** Arnaud: Zephyr previously more focused on platform, looking to support more on application
+*** Bill: Many of the platforms supporting Zephyr just support timer & UART.  Need to get a list where we can tell which are well supported.
+* Tanmay update
+** How to represent TCM in System DT:  Rob gave some suggestions & started working on that.  SRAM node for R5 subsystem.
+** For upstreaming, we are hard-coding address in driver.  Rob would like to see in driver & bindings.
+** Arnaud: DMA range usage - see post in Discord.  ST uses DMA range & translate in remoteproc driver, with some helpers in U-Boot. Use DMA range to be compatible w/ both U-Boot & Linux.  
+** Saw similar in TI, will work with Stefano to use range/dma range
+** Arnaud: Rob suggested bus to be able to use dma range b/c need parent device.
+** Tanmay: Ranges vs. DMA range?
+** Arnaud: Think range property is to concatenate non-continuous memory.  DMA range is specific to address translation for device memory (not DMA peripheral).
+** Will post v9 addressing Mathieu's comments
+* Arnaud update
+** Integrated Dan's first step of work in OpenAMP virtio_exp branch for libmetal & openamp
+** Said to Mathieu P. not to have deep look at rpmsg flow control b/c had discussion on improvement w/ Bill
+** Bill to post comments to mailing list on rpmsg low control, probably next week, so that Arnaud has some community feedback to move forward on
+** ST found RPMsg limitation last week: I2C virtualization to use Linux I2C driver - saw a lot of Linux drivers perform I2C access during driver probe phase (e.g. try to read device version).  RPMsg I2C device is co-processor - have to handle ACKs by interrupt, which is a big limitation.  Use RPMsg to mux lots of RPMsg services.  Virtio I2C has just 1 channel per virtqueue set, so no muxing.
+* Tammy:
+** Did anyone attend EW? No.
+** Worked on the demo that was at EW.  Jeff did a session on OpenAMP.
+*** AutoSAR offering + FlexOS
+*** Seat heater demo
+*** Linux was main, Vstar was 
+*** Multicore framework (OpenAMP)
+*** No lifecycle mgmt, just RPMsg
+*** Got really good response.  Hopefully will get ppl interested in OpenAMP.
+*** Using safety certified ISO26262
+*** Mixed safety criticality system
+** Tammy to share link/slides if available
+* Next meeting: Move 7/6 call to 7/13
+** Bill can't make 7/20
+
 = 2022-06-20 =
 ==  Attended:  ==
 * Tanmay, Tammy, Bill, Ben, Mark, Arnaud, Jaxson, Nathalie, Dan joined at half-past
