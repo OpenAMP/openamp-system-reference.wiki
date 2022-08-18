@@ -1,3 +1,117 @@
+= 2022-08-17 =
+== Attended: ==
+* Bill
+* Tanmay
+* Dan
+* Tammy
+* Arnaud
+* Nathalie
+
+== Agenda ==
+* Individual updates
+* Should we target a fall webinar?
+
+== Decisions/Conclusions ==
+* Early November seems reasonable to shoot for a demo webinar
+* Next call:
+** Let's discuss what demo will be shown at the webinar
+** What tasks need to get done prior to webinar?
+** Confirm it still makes sense to plan the webinar for November
+		
+== Action items ==
+* Arnaud: Check if ST has parts w/ hard-wired Ethernet.
+* Bill: ask if others in Linaro know more on Zephyr certification project status.
+* Nathalie: Send email to Board when we should meet again & put social channels on the agenda
+* Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
+		
+== Notes ==
+* Bill update
+** Working on CI, targeting to have results in 1-2 weeks
+* Dan update
+** Moving bits & pieces from Zephyr virtionet driver to OpenAMP
+** Need to figure out what kind of network stack to put on top
+** Today, depend on host OS network stack - future work to figure that out
+** Bill: Isn't goal to connect to host network stack?
+*** Dan: Want to make sure no host-specific API, or at least have a documented placeholder for it.  Still talking guests, not host w/ back-end.
+** Bill: Could it be interesting to look at vendor-specific __ for Ethernet?
+*** Dan: On to-do list
+** Arnaud: Zephyr-specific APIs?
+*** Dan: There are a couple Zephyr-specific function calls.  Driver needs to implement send API, which is Zephyr specific
+** Bill: Vendor HAL trying to target multiple RTOSes
+** Arnaud: Not sure if ST has an abstraction layer for ethernet
+** Bill: Are there ST parts w/ hard-wired ethernet?
+*** Arnaud: Check if ST has parts w/ hard-wired Ethernet.  
+* Tanmay update
+** Working w/ Yocto team to resolve problem in 2022.1 release w/ KV260 starter kit
+** Minimized manual modifications. Expecting in next update of 2022.1 (mid-August).  Then just 1 manual config to be done before building Yocto & OpenAMP should be available in Yocto.  Will have optimizations for ZCU102 & KV260 boards.
+** When that is available, will create new instructions for CI
+* Arnaud update
+** Next: to address OpenAMP & Linux upstream backlog
+** Saw in remoteproc openamp meeting notes that Ben Levinsky spoke about capability to be able to load FW from U-Boot & use RPMsg from U-Boot.  Not sure if this could be part of demo feature list?
+** On ST side, we can load FW w/ U-Boot but not sure if we can address on RPMsg side.  Baremetal system, so adding RPMsg tricky.
+** Bill: Told Ben similar.  Know several vendors have support for loading FW w/ U-Boot, think RPMsg not done previously.  Could do commands to send/receive messages for a given txn, like would do w/ IIC device, but then have background thread always listening for messages which U-Boot doesn't do well b/c network only running during given command.
+** Arnaud: Tricky to start RPMsg in U-Boot, using resource table to discover & then start Linux w/ RPMsg already started.  May have to start RPMsg for U-Boot, stop & restart RPMsg for Linux
+** Bill: U-boot doesn’t do git submodule.  Would probably require putting copy of openamp lib in U-Boot.
+** Arnaud: Xilinx multi-platform demo?
+** Tanmay: If we add this functionality to U-Boot, can someone from Linaro or OpenAMP help w/ review the code?
+*** Bill: Should sketch out the concept to make sure U-boot maintainers would accept before spending effort.  Remoteproc part has precedent, but RPMsg not.  Would not want to spend lot of effort if it can't get upstream.
+** Tanmay: FSBL for ZU+, but it's first stage
+** Bill: FSBL not scriptable.
+** Bill: Would be good to have Ben give motivation - what he's trying to accomplish by putting this in U-Boot?
+* Tammy update
+** Thanks for Arnaud's comments on PRs, will work to resolve this week
+** Have small side project to get familiar w/ Zephyr.  Saw safety cert work is going on, but not much info about where that is.  Does anyone know status?  Would like to experiment with that.
+** Bill: MISRA C rules got implemented a couple years ago.  Code base should slowly be conforming to those.
+** Tammy: Figured that was prep to make the code certifiable & which modules.  Didn't see anything past 2019 on it.
+** Bill: There is a sub-committee that is looking at this, but has changed leaders 3 times.  That may be reason for slow progress.  Only Platinum members can participate in discussion & they would get cert docs.  Have loosened that a bit to more open participation - probably still need to be a member.  Trying to keep tight rein on certification assets w/ membership.  Bill can ask if others in Linaro know more on Zephyr certification project status.
+** Tammy: Would OpenAMP get access, or Siemens have to get Platinum membership to get access?
+** Bill: OpenAMP not expected to get access to cert docs.  However, to make code base compliant, the documentation around the rules to follow would have to become public.  OpenAMP adopted Zephyr coding standards.
+* Does a fall demo webinar make sense to shoot for?
+** Bill: 
+*** ELCE Sept 12 is a good forum, but won't be ready by then
+*** Arm Dev Summit Oct 26-27, have chance to be ready by then, but not sure what it takes to get in & how much impact we could make there
+*** Linaro webinar could be done anytime we want.  Just need 1-2 months notice to book it.  December not a good time, but maybe November?
+*** Original scope: Here's the tech, here are demos on 2 boards + QEMU.  Look, it's doable & you can try it hands on.
+** Tanmay: Same demo on all boards?
+*** Bill: yes
+** Tammy: New demos? Target market?
+*** Bill: Arnaud did demos at end of Feb sprint.  Would like to integrate virtio demos.  Would like to be in state where we are ready for a big audience to kick tires.
+** Bill: Early November?
+*** Dan: Nov gives good amt of time to do cleanup & be really ready.  
+** Tammy: How to advertise to get out of our closed group?
+*** Bill: Linaro marketing channels: email, LinkedIn, Twitter.  Members could try to cross promote via their Marketing depts, but usually Marketing wants to see polished demo before scheduling.
+*** Tammy: Siemens might not market something like that b/c Zephyr-Linux & Linux-Linux isn't what we sell.
+*** Nathalie: We could share to our own networks
+*** Bill: e.g. we could re-tweet, re-share on LinkedIn
+** Bill: Do we have OpenAMP social media accounts?
+*** Nathalie: Think we don't
+*** Tammy: We could publicize the releases & share the papers
+*** Nathalie: Send email to Board when we should meet again & put social channels on the agenda
+** Tanmay: Before webinar, do we want to host the demos on OpenAMP system reference github?
+*** Bill: Yes, posting in OpenAMP Project GitHub would be part of getting ready for the demo, but not necessarily system reference repo
+*** Tanmay: Have to figure out how to compile for Xilinx platforms without Xilinx-specific tools
+*** Bill: CI flow isn't using Xilinx-specific tools.  Only build kernel & use Zephyr on R5.  So, don't need Xilinx tools to do those.
+* Bill: Another Linaro engineer in LITE team has been trying to get Zephyr running on R5 HW "hello world" via semi-hosting JTAG.  Trying to figure out how to get it on UART.  Had Zephyr on R5
+** Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
+** Bill: Once the LITE engineer gets it working, will try to reproduce
+** Tanmay: Can discuss internally if could eventually target for Xilinx SDK or wiki
+** Arnaud: There is alternative for Zephyr for UART.  ST uses RAM console, which can be redirected to remoteproc __.
+** Bill: Think we're close.  KV260 has multiple UARTs on the USB connector.  Tanmay's upstream work is only remoteproc, so having hello world run independently when you load could be a demo once Tanmay's patches are upstream.
+** Arnaud: RAM console in Zephyr only requires to declare in resource table w/ associated buffer.  No impact on Linux side.  
+** Bill: Who reads the RAM console?
+*** Arnaud: You read the buffer which Zephyr has written.
+*** Bill: No vendor-specific hooks?
+*** Arnaud: No, already upstreamed example for ST in lib openamp.  Uses generic resource table in Zephyr.
+** Bill: hello world on ram console, on rpmsg tty?
+*** Arnaud: Not rpmsg tty
+*** Bill: Could be interesting to demo all the ways we can get debug output
+* Next call:
+** Let's discuss what demo will be shown at the webinar
+** What tasks need to get done prior to webinar?
+** Confirm it still makes sense to plan the webinar for November
+
+
+
 = 2022-07-13 =
 == Attended ==
 * Tammy, Tanmay, Dan, Bill, Nathalie, Arnaud
