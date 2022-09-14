@@ -1,3 +1,33 @@
+= 2022-09-14 =
+
+== Attended ==
+* Tom Gall, Bill Mills, Dan Milea, Arnaud Pouliquen, Tanmay Shah, Tammy Leino, Nathalie Chan King Choy
+
+== Agenda ==
+* Should we have a sprint in preparation for the webinar?
+* Planning: Does anything else need to go in [https://docs.google.com/document/d/1aje8wThv7pKdJ5tvX0SNncJtK1YtigFgyXpxhvOr7qA/edit?usp=sharing the plan]?  (access limited, let Nathalie know if you need access)
+* Discuss work breakdown.  Flesh out the tasks & owners.
+
+== Decisions / conclusions ==
+* Insufficient team bandwidth for a focused sprint prior to the webinar.  Let's meet weekly to ensure momentum.
+
+== Action items ==
+* Nathalie: Update the meetings to weekly until Nov (Dan has conflict in 1st half hour in alternating weeks)
+* Tanmay: Set up a call with Bill, Tanmay, Bruce, Mark, Ben on System DT for Nov webinar
+* Tammy to do a quick survey of existing documentation & start email thread on what could go into read-the-docs format prior to November webinar
+
+== Notes ==
+* Should we have a sprint?
+** October 26 & 27 is Arm Dev Summit, we should sprint before then
+** October is time for OpenAMP 2022.10 release
+** Arnaud: Hard to commit 1 week.  Will be able to update previous sprint’s work (kernel version, etc.). No specific week preference
+** Dan: Can be available around juggling other things
+** Tanmay: TBD - Manager & System DT discussion
+** Tammy: In 2 other sprints, help would have to be bounded in scope to know if can commit.
+* State of virtio content for demo?
+** Dan: Have prototype. Would like to refine before sharing. Networking outstanding
+* Updated [https://docs.google.com/document/d/1aje8wThv7pKdJ5tvX0SNncJtK1YtigFgyXpxhvOr7qA/edit?usp=sharing the plan] with more details in work breakdown & scope
+
 = 2022-08-31 =
 == Attended:  ==
 * Tomas Evensen
