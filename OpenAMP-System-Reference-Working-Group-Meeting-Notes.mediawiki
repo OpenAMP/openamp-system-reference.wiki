@@ -1,3 +1,43 @@
+= 2022-09-21 = 
+== Attended ==
+* Tammy, Tanmay, Arnaud, Dan, Mark, Nathalie
+
+== Agenda ==
+* Discussions related to new task tracking sheet
+	
+== Action items ==
+* All: By next Tuesday: Please go through [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] and update your task status (e.g. what's In Progress) so that the burn-up chart can give us a sense of our trajectory to reach the finish line
+* Tammy: (added as a task to the sheet) Research if linking subdirs of another repo into doc repo could work in GitHub
+* Arnaud: (added as a task to the sheet) Connect openamp-system-reference repo to RP mailing list for automated notifications
+* Tanmay will write to mailing list about moving source code from meta-openamp layer to open-amp library repo
+* Tanmay write to mailing list about: Will the openamp-system-reference repo contain bitbake recipes and what else would live there?
+* Bill: Update [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] with any specific tasks for "Upstream builds & CI demo" category
+		
+== Notes:  ==
+* [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet]
+** Any other tasks/categories to add? Added a few
+** Assign owners to tasks with no owner: Discussed some TBDs which went to Bill & noted Arnaud to help
+** Status of tasks: Can update what's in progress offline.
+* How to organize the documentation?
+** Docs in each repo so you pull down the relevant documentation when you pull the repo?
+** If the document refers to multiple repos, then would make sense to have a top level repo
+** Is it possible to have a top level repo that links to the other repo-specific docs?
+** Purpose of this exercise is to consolidate the documentation that is scattered 
+*** Long-term for all OpenAMP, scope of this effort is just for this demo
+*** Open-amp is the unifying factor across all these, so maybe open-amp repo makes sense as the top level
+*** If can't link, maybe a script to pull regularly from other repos?
+*** Tammy: Research if the linking is possible
+* Tanmay will write to mailing list about moving source code from meta-openamp layer to open-amp library repo
+** https://github.com/OpenAMP/meta-openamp/tree/master/recipes-openamp/rpmsg-examples/rpmsg-echo-test
+** Not using open-amp but using Linux devices to interact w/ RPU FW
+** Meta-open-amp layer should only contain recipes, not sources
+*** Arnaud agrees
+* Tanmay: Will the system-reference repo contain bitbake recipes?
+** Arnaud: Your Linux example might live there.  Today, we only have documentation there.  This is a point we need to clarify with Bill.  This repo may be removed & replaced by something else.  You can propose e.g. adding a sub-folder for Linux examples with source code & README on how to build.  Then we can discuss on mailing list.
+* Nathalie: Add task for Arnaud: System-reference repo: Link it to the rp mailing list to send some discussion message automated email on PRs
+
+
+
 = 2022-09-14 =
 
 == Attended ==
