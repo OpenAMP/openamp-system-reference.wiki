@@ -1,3 +1,134 @@
+= 2022-09-28 =
+
+== Attended ==
+* Tom, Bill, Tomas, Dan, Arnaud, Nathalie, Tammy, Tanmay
+
+== Agenda ==
+* What was outcome of System DT discussion last week?
+* Let’s try to close on how the repos & docs should be organized so that the files can be moved into place.
+* [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Tracking sheet]
+** What you just finished
+** What you’re working on next
+** Any points needing discussion/clarification
+** Any blockers
+
+== Decisions/Conclusions ==
+* Can probably get mid-Nov webinar date from Linaro Events team. Fall-back is early Dec.
+* System DT demo is stretch goal unless Tomas can recruit more help for Tanmay
+* Docker image is stretch goal, which won't go into the tracking sheet until we decide to do it
+* Should add a top level documentation repo
+* License for openamp-system-reference repo should be same permissive license as OpenAMP library. Put top-level license file + SPDX in the files.
+* Dan's demo on HW is stretch goal. If going for it, should consider KV260 if Dan can get one.
+
+== Action items ==
+* Arnaud to add comments to Bill's [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing repos spreadsheet]
+* Bill to share the repos spreadsheet with Ed & ask him to provide comments
+* Tanmay will include license file in next pull request
+* Nathalie: Look at website to see what I did about the openamp.github.io
+* [DONE] Bill: Send examples of good, simple Sphinx-based projects
+* Bill to look for example of how to extend West manifest & send
+
+== Notes ==
+* Tanmay: System DT discussion
+** Discussed current status in Yocto: Still internal.  Steps not completely ready.
+** Demo: Show functionality of Lopper & System DT
+*** e.g. show memory region change from 4MB to 8MB or add more memory regions: How lopper will handle
+*** How generated DT can be used by remote processor & Linux kernel
+** Bill: The System DT demo is kind of a stretch goal.  Tanmay has a lot of other work.  Make go/no-go call on System DT in mid-Oct.
+** Tanmay: Agree
+** Tomas: Try to find out if can get some help for Tanmay (e.g. Mark, Bruce)
+** Bill: They were in the call last week & didn't volunteer
+** Bill: Found https://github.com/Xilinx/workflow-decoupling-docs, which describes a lot
+*** Tanmay: Still see that branch is experimental beta.  Could show this.
+*** Bill: The experimental stuff is public & was updated yesterday
+* Bill: Had talked about Docker image - stretch goal
+** Build it & see it 1 way
+** Tweak configuration, build it & have pre-built staging already configured to match that configuration
+** Docker-based playground
+*** Input DT
+*** Lopper
+*** Script you could run that would produce Linux DT & some header files, without whole OE
+** Nathalie: Should we add to task tracking, or wait?
+** Bill: Let's wait & see if it's likely to happen.  Then can go into more detail.
+* How the repos should be organized
+** Bill created [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing this spreadsheet] listing & categorizing repos + proposal
+*** Arnaud to add comments to Bill's [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing repos spreadsheet]
+*** Bill to share the repos spreadsheet with Ed & ask him to provide comments
+** RP call decided we would re-purpose openamp-system-reference repo for demo
+*** Tanmay's Linux-based demos
+** Tanmay: What license for openamp-system-reference?
+*** Bill: OpenAMP library is permissively licensed.  Should use same.
+** Tanmay: If we put license at top level, do we need to put in each demo?
+*** Bill: Put SPDX
+** Tanmay will include license file in next pull request
+** Arnaud: What if demo is based on code w/ existing license?
+*** Bill: At that point, we put GPLv2 in the root & SPDX to make it clear which license for which file
+** Bill: Have list of repos to deprecate, which would be nice to do before the demo so our project is cleaner
+*** Can mark as "deprecated" in GitHub UI so visitors have a hint that this is no longer maintained
+*** Nathalie: Look at website to see what I did about the openamp.github.io
+* How the docs should be organized
+** Bill: 
+*** Some docs aren't associated w/ 1 repo. e.g. can use OpenAMP without library.  So, need a top level docs repo.
+*** Can't move the doxygen generated docs from the library
+*** Docs specific to library can stay in library
+*** Should favor openamp-docs for documentation
+** Tammy: Had researched to see if we can link folder in another repos: Not possible. Can only link repos together, but not at folder level.
+** Bill: Being able to read doc live from repo is nice, but would like to be able to generate the whole set of documentation in read-the-docs.  Can use git sub-projects to 
+** Tammy: As long as remote repo structure doesn't change from what Sphinx is based on
+** Bill: Can use symbolic links to give some flexibility
+** Tammy: Just got started with Sphinx research
+** Tammy: Where does the current documentation live besides the repos? No one replied
+** Bill: Some stuff in wikis, library uses doxygen
+** Tammy: What is target?
+*** Generate PDF with usable table of contents
+*** Link all documentation that we can
+*** Convert some of the documentation & get it stored globally
+*** Presentations?
+** Bill: Presentations out of scope for Nov demo, unless something really needs to be pulled out
+** Bill: Send examples of good, simple Sphinx-based projects
+* Arnaud: Tanmay demo w/ rpmsg char device. We need something on the other side to answer. Remote part is in openamp lib but it only works on Xilinx platform.  May need something more generic.  What would be alternative?  Propose something on Zephyr? Baremetal-compatible?
+** Bill: Baremetal has build headache.  Prefer to lean on Zephyr.  Can have Zephyr-based demos that don't have to go upstream to Zephyr.  Should have some examples in Zephyr, but not all have to go up.  Can use West manifest that uses your repo as base.
+** Arnaud: So, we would have our own Zephyr repo?
+** Bill: You can have West manifest in your project: include your parts & pull rest from upstream Zephyr.
+** Arnaud: Reference co-processor Zephyr?
+** Bill: Let's start there
+** Nathalie: When is this applicable? Tanmay's demo?
+** Tanmay: Baremetal -> don't need West
+** Bill: If we try to reproduce Arnaud's demo on another platform, then West makes sense
+** Arnaud: Does Bill have example on how to extend West manifest?
+** Bill to look for example of how to extend West manifest & send
+** Arnaud: First step to get example in Zephyr, integrate into system reference, update to extend the features
+** This is part of Arnaud's task to get the demo out of his repo
+* Tanmay update:
+** Working on rpmsg demo not using library to openamp-system-reference repo. Arnaud has reviewed. Need to address & update the PR.
+* Bill update:
+** Don't have finalized date yet from Events team.  Events was OOO until recently.  They didn't reject our request, likely possible.  Fall-back plan would be early December.
+** KV260 LAVA integration weird problems
+*** Have workaround for 1st issue
+*** 2nd seems to be inherent in meta-trusted-substrate. May have to use FSBL instead.
+** CI build & CI testing
+** Would like to get what Arnaud has working on KV260
+** Will be OOO this week
+* Arnaud update
+** Not much bandwidth recently
+** Trying to review patches from Tanmay & Tammy
+** Plan to rebase Zephyr demo during next month.  When release OpenAMP library will use the demo to test the library.
+** Connected the openamp-system-reference to the RP mailing list
+* Dan update:
+** Almost there w/ network & entropy code w/ opeamp library
+** Need to figure out how to split the console. More entangled w/ Zephyr than expected. Lower priority.
+** Bill: Think not a lot of ppl have ZCU102 b/c they are $3K
+** Dan: Easier for me to get than a KV260
+** Bill: We already have Zephyr working on KV260. Have not tried on ZCU102.
+** Dan: Expect should be similar
+** Let's make ZCU102/KV260 a stretch goal
+* Tammy update:
+*** Update covered during docs discussion
+* Nathalie:
+** OOO: Will miss next week's call
+
+
+
 = 2022-09-21 = 
 == Attended ==
 * Tammy, Tanmay, Arnaud, Dan, Mark, Nathalie
