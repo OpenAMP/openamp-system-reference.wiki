@@ -1,3 +1,60 @@
+= 2022-10-12 = 
+== Attended ==
+* Tom Gall, Tomas Evensen, Tammy Leino, Arnaud Pouliquen, Dan Milea, Tanmay Shah, Bill Mills, Nathalie Chan King Choy
+
+== Agenda ==
+* Discuss December date proposal for webinar
+* Discuss milestones for webinar
+* Any feedback on first pass of converting OpenAMP docs to restructure text/Sphinx?
+
+== Decisions/conclusions ==
+* Targeting Tue Dec 13 
+* Let's get OpenAMP channels set up on Linaro Discord
+
+== Action items ==
+* Tom to set up Discord & send invitations
+* Bill to find out how far in advance the Events team wants the pre-recorded materials
+* Other actions tracked in the webinar tracking spreadsheet
+
+== Notes ==
+* December date proposal for webinar
+** Bill: 
+*** Discussed during RP call on Thur.  Risk of not being ready in Nov anyway.
+*** Event team OK with: Dec 13, 14, 15 or Dec 6, 7, 8
+*** LF has RISC-V summit on Dec 13-15, which may be a conflict for target audience
+*** Suggest start at 9am Pacific & go for 2-2.5hrs.  Will record to cover other time zones.  Then have live Q/A.
+** After considering time needed to dry run, record & edit, better to go with the later options.  Shoot for Dec 13.
+** Tom: Is there any public Slack or Discord that people could ask Qs on?  We have a Linaro Discord & could create an OpenAMP channel.
+*** Bill, Arnaud: OpenAMP does have an internal Discord.  Could be good to use the Linaro one.
+*** Bill: Could consider moving OpenAMP team channel on the Linaro server too
+** Bill: Advertising: Linaro events will advertise & then the project participants to re-tweet/re-share
+* Prelim webinar outline: 
+** Each topic will have some slides and a demo + have links for info about how attendees can try things on their own after the seminar.
+*** Upstream remoteproc / rpmsg & rpmsg tty shown on multiple vendor's SOC
+*** Hypervisor-less virtio
+*** System DeviceTree Example System  (Stretch goal, Xilinx may not make it in time)
+* Milestones
+** Bill: What do we target for 10/28?  No slides yet, focus on code first.  Let's focus on docs in Nov.
+** Dan's work is based on Zephyr from spring 2022.  Might be 2.7?  Can worry about updating to 3.2 closer to December.  For now, focus on completion with current Zephyr version.
+** Tammy: Do we want a deadline for outline & slides to make sure we're cohesive?
+*** Tomas: Good idea
+*** Bill: Shoot to have slides pretty done by 11/16
+* Docs
+** Bill: Previously, had GH Action that pushes to github.io.  Hoping to get that done by next week.
+** Tammy: Created docs in Sphinx from what was in wiki - first pass 
+*** https://github.com/tammyleino/openamp_docs
+*** Tried to stay true to the formatting except where it's not possible
+*** OpenAMP API links to OpenAMP repo, without any mods
+*** Next: Would like to pull in Doxygen.  RPMs interfaces seems to be missing some things & doesn't quite look right.  Missing doxy file config.
+*** Pulled in some samples & demos
+*** Can add webinars section. Structure can be defined by this team.
+** Bill: Suspect no one has build the doxygen in a few years
+** Tammy: May need some mods & pull request.  There will be some warnings when you build.
+* Presentation
+** Is there a slides template? 
+** Nathalie will send it out
+
+
 = 2022-09-28 =
 
 == Attended ==
