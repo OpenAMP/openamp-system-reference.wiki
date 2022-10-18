@@ -222,10 +222,10 @@ root@stm32mp15-disco-oss:~# ls /dev/ttyRPMSG*
 :  The zephyr is programmed to resent received messages with a prefixed "TTY 0: ", 0 is the instance of the tty link
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
-root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
-TTY 0:  hello Zephyr
-root@stm32mp15-disco-oss:~# echo " goodbye Zephyr" >/dev/ttyRPMSG0
-TTY 0:  goodbye Zephyr
+root@stm32mp15-disco-oss:~# echo "Hello Zephyr" >/dev/ttyRPMSG0
+TTY 0: Hello Zephyr
+root@stm32mp15-disco-oss:~# echo "Goodbye Zephyr" >/dev/ttyRPMSG0
+TTY 0: Goodbye Zephyr
 ```
 </blockquote>
 ==== Demo 3: dynamic creation/release of a rpmsg-tty device ====
@@ -283,7 +283,7 @@ root@stm32mp15-disco-oss:~# dmesg
 2- Play with /dev/ttyRPMSG0 and /dev/ttyRPMSG1
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
-root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
+root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG1 &
 root@stm32mp15-disco-oss:~# echo hello dev0 >/dev/ttyRPMSG0
 TTY 0: hello dev0
 root@stm32mp15-disco-oss:~# echo hello dev1 >/dev/ttyRPMSG1
