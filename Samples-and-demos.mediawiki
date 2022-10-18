@@ -242,8 +242,8 @@ TTY 0: Goodbye Zephyr
 :* Due to a limitation in the rpmsg protocol, the zephyr does not know the existence of the /dev/ttyRPMG0 until the Linux sends it a first message. Creating a new channel before this first one is well establish leads to bad endpoints association. To avoid this just send a message on /dev/ttyRPMSG0
 ```
 root@stm32mp15-disco-oss:~# cat /dev/ttyRPMSG0 &
-root@stm32mp15-disco-oss:~# echo " hello Zephyr" >/dev/ttyRPMSG0
-TTY 0:  hello Zephyr
+root@stm32mp15-disco-oss:~# echo "Hello Zephyr" >/dev/ttyRPMSG0
+TTY 0: Hello Zephyr
 ```
 :* Download [https://github.com/arnopo/rpmsgexport rpmsgexport tools] relying on the /dev/rpmsg_ctrl, and compile it in an arm environment unsing <code>make</code> instruction and install it on target
 
@@ -292,11 +292,11 @@ TTY 1: hello dev1
 
 3- Destroy RPMSG TTY devices
 
-* Destroy the /dev/ttyRPMSG0
+* Destroy the /dev/ttyRPMSG1
 ```
 root@stm32mp15-disco-oss:~# ./rpmsgexportdev /dev/rpmsg_ctrl0 -d rpmsg-tty 257 -1
 ```
-* Destroy the /dev/ttyRPMSG1
+* Destroy the /dev/ttyRPMSG0
 Get the source address
 ```
 root@stm32mp15-disco-oss:~# cat /sys/bus/rpmsg/devices/virtio0.rpmsg-tty.-1.*/src
