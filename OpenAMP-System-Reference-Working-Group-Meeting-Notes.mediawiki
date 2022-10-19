@@ -1,3 +1,93 @@
+= 2022-10-19 =
+== Attended ==
+* Tammy, Dan, Tomas, Tanmay, Nathalie, Bill, Arnaud, Bruce
+
+== Agenda ==
+* Convergence on 10/28 milestone items
+* Bruce will also be joining us to discuss System DT.  
+* Should I add Bruce to the meeting series?
+* Status of any required discussion with respective Marketing departments
+* Continue documentation discussion, which we ran out of time for last week
+* How to prepare presentation slides, coordination (push to after 28th)
+
+== Decisions/conclusions ==
+* Tanmay to make the pieces available to Bill.  Final image will come from Bill.
+* Tanmay can switch DT at boot
+* System DT scope will be for user to be able to quickly try updating the YAML file and see the result in the Linux DT & RTOS header files.  Defer working on Yocto instructions.
+* OK to not check in HTML documentation if Readthedocs will automatically render everything for the user
+
+== Action items ==
+* Bill to highlight to Tanmay: Dan's example in Discord where he delivers DTS Instead of DTB
+* Nathalie: Add Bruce to meeting series
+* Tanmay: Point Bruce to materials for getting started
+* Nathalie: Set up internal 1h call on what parts to bring into System DT demo mid-next week (Stefano, Ben, Bruce, Tomas, Tanmay, Arun)
+* Tammy: Commit the ugly stuff to the doc repo now so Bill can start looking at mechanics
+* Other actions captured as tasks in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing tracking sheet] (access limited)
+
+== Notes ==
+* Milestones for 28th
+** Updated statuses of tasks in the tracking sheet
+** Arnaud has delivered PR for implementing demo of Zephyr project
+** Duplicating hello - almost done
+** Almost done these ones. Working on the PRs. Development done, just bureaucratic part remains.
+*** Create OpenAMP library virtio MMIO drivers for network, entropy, console
+*** Define OS independent hooks for connecting to runtime (e.g. network packet ingress)
+* Tanmay: Will we do SCP on QEMU or board?  How to provide the binaries?
+** Bill: Make the pieces available to Bill.  Final image will come from Bill.  Have to figure out where to publish the artifacts (e.g. GitHub? Linaro file server?)
+* Tanmay: Device tree will switch at runtime?
+** Bill: Can just switch at boot.  Prefer if you check in a DTS instead of delivering DTB & can create with DTC, similar to Dan's example (Bill will highlight in Discord)
+* System DT
+** Bruce might have some time to get engaged
+** Tomas: What do we hope to be able to demo for System DT?
+** Bill:
+*** Setup (e.g. Docker image) where you start with System DT & deployment files.  You build it 1 way & then you change the deployment & you build it again.  You can see Linux DT changed & RTOS header files also got updated.
+**** How? Update the YAML file => build => new outputs that reflect the change
+*** Make the image available for ppl to try
+*** Docker image doesn't need to be able to build the whole thing
+** Tomas: Yocto build?
+*** Bill: Would like user to be able to try out without big time/network/storage investment.  Could also provide instructions on how they could do the Yocto flow if they have more time & interest.
+*** Tomas: Punt on Yocto instructions
+** Demo sharing page for RPMsg or Virtio?
+*** Bill: Already in there w/ reserved memory sections
+*** Tomas: Think so for standalone
+*** Bill: e.g. ZCU102 model w/ UART assigned differently via YAML file
+** Bruce: Makes sense
+** Tomas: We have all of that working, just need to make example?
+*** Bill: Example & readme needs to make sense and have no pitfalls
+*** Bruce: I can do that
+** Tomas: Once we get this working, then we can worry about if it works in Yocto environment
+** Tomas: Would be nice if could get Stefano's team involved to show how it generates stuff from Xen b/c was super hard before.  Tomas to ask Stefano.  Let's note it as stretch.
+** Bruce: Do we have chicken scratch notes, blessed binaries to get started with?
+*** Tanmay: Point Bruce to materials for getting started
+** Nathalie: Set up internal 1h call on what parts to bring into System DT demo mid-next week (Stefano, Ben, Bruce, Tomas, Tanmay, Arun)
+** Nathalie: Add Bruce to the meeting series
+* Bill: We have 3 topics & 2 hours.  Max 20 minutes of slides per topic (i.e. max 10 slides).
+* Status of any required discussion with respective Marketing departments (e.g. if some need to give blessing)
+** Arnaud: Loic hasn't had a chance to sync up.  Will need webinar skeleton to present to Marketing.
+** Bill's brief write-up to Linaro Events team:
+*** We have 3 topics we want to talk about
+**** Upstream remoteproc / rpmsg & rpmsg tty shown on multiple vendor's SOC
+**** Hypervisor-less virtio
+**** System DeviceTree Example System  (Stretch goal, Xilinx may not make it in time)
+*** Each topic will have some slides and a demo
+*** Each topic should have links for info about how attendees can try things on their own after the seminar.
+* Documentation
+** Bill: 
+*** Readthedocs doesn't need GitHub actions - you can just point it at the repo and it will take care of building & publishing everything.  Can look at rendered version of any branch/tag, so do we need to check in HTML?
+**** Tammy: That sounds fine if user doesn't have to build the HTML themselves
+*** Bill may need to put something in the repo to make it work with Doxygen.  Not sure what else is required to make that work.  Build VM may need some configuration, but should be straightforward.
+**** Tammy: Didn't check in the Doxygen stuff yet.  May need to update dependencies. Holding off until can fix formatting.
+**** Bill: OK to check in ugly version so we can work on the mechanics.
+**** Tammy: Will have to fix formatting in OpenAMP repo 
+*** Assuming index & module index will update when we get doxygen content
+*** Python module index shouldn't be there?  Red herring?
+** Tammy: Commit the ugly stuff to the doc repo now so Bill can start looking at mechanics
+** Arnaud: openamp doc is in markdown, libmetal is doxygen. What's status for libmetal docs?
+*** Tammy: Haven't looked at libmetal yet.  TBD if want all in 1 document.
+*** Arnaud: TBD if want to make documentation generation consistent between the 2.
+
+
+
 = 2022-10-12 = 
 == Attended ==
 * Tom Gall, Tomas Evensen, Tammy Leino, Arnaud Pouliquen, Dan Milea, Tanmay Shah, Bill Mills, Nathalie Chan King Choy
