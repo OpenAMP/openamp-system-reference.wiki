@@ -1,3 +1,139 @@
+= 2022-10-26 =
+== Attended ==
+* Bill, Dan, Tomas, Arnaud, Tammy, Tanmay, Tom, Nathalie, Bruce
+		
+== Agenda ==
+* Webinar blurb
+* Merging pull requests
+* Individual updates
+		
+== Decisions/conclusions ==
+* We will go with 6.0 kernel unless we decide otherwise
+* How to decide on merging PRs for System Reference?  
+** Can have reviewer ack patch or indicate they don't have time to review
+** You can ask Arnaud or Bill to add other reviewers to the group if your desired reviewer is missing
+* Let's keep demo small for upstream.  For Dan's we'll have QEMU.  Dan's stuff on HW: nice-to-have rather than POR.
+* Felipe's stuff similar to Dan's.  TBD next week if Felipe's stuff is in or stretch goal.
+* Let's work on final blog post next week
+		
+== Action items ==
+* [DONE] Bill: Have been experimenting on Zephyr sample.  Will send suggestions later today.
+* [DONE] Bill: Will look at RPMsg util PR today
+* Arnaud to resend GitHub group invitation to Tammy
+* Arnaud: Have documentation from sprint for demo. Can update.  Demo is on 6.1 RC1 today.
+* Arnaud will send ST patch that's needed for demo
+* Bill: Will push to repo what Tammy already has
+* Dan to add bit more info on hypervisorless PR to help Arnaud's understanding
+* Tammy to look out for GitHub group invitation & join
+* Tammy will schedule a call to scrub the docs
+* All: Connect to Bill or Nathalie & Join the LinkedIn group
+		
+== Notes ==
+* Nathalie: Does Bill want to mention the webinar blurb?
+** Bill: Blurb is for Linaro newsletter, not the real announcement.  We can modify it for blog post for seminar
+* Arnaud: Pull request for system reference: Should we start to merge, or anyone else wants to look at them?
+** Bill: Have been experimenting on Zephyr sample.  Will send suggestions later today.
+** Arnaud: 
+*** RPMsg echo test from Tanmay approved by Arnaud & Ed - candidate for merge
+*** RPMsg in kernel space is not ready - some comments to address
+*** Zephyr example
+*** RPMsg util binary approved by Tanmay & Ed - candidate for merge
+** Tanmay: Tested yesterday with 6.0 kernel & RPMsg echo test.   Need to make some modifications.
+** Arnaud: Who should decide to merge for system reference?  e.g. 2 approvals? everyone approve?
+*** Bill: We can have a rule now & a rule going forward. 
+*** Arnaud: Can have reviewer ack patch or indicate they don't have time to review
+*** You can ask Arnaud or Bill to add other reviewers to the group if your desired reviewer is missing
+** Bill: Will look at RPMsg util PR today
+** Arnaud to resend GitHub group invitation to Tammy
+** Tammy to look out for GitHub group invitation & join
+* Arnaud updates:
+** Pushed on system reference the RPMsg utils - tools for Linux to be able to access the RPMsg char device.  Has been forked from __.
+** Able to on STM31 to load Zephyr fw to Linux from u-Boot.  Can show capability to attach, which Mathieu added a couple yrs a go to kernel.
+*** Nathalie: Include in scope or stretch goal?
+*** Arnaud: It's simple.  Take ELF for my demo, put in boot FS & just get to U-Boot console & load it.
+*** Bill: We can include this in ST demo.  Not sure if Xilinx config has this.
+*** Arnaud: Shows capability from Linux to attach to running firmware.
+*** Tanmay: Look at if the config is available
+*** Bill: U-boot has rproc subsystem that can be configured in
+*** Arnaud; You need driver enabled
+*** Bill: Some versions of Xilinx U-boot have it, but don’t' know if today have it
+*** Tanmay: We don't test in U-boot, just in kernel. Even if there, think it's not maintained.
+*** Bill: Not sure if Michal might test it for upstream.  Let's leave it out for Xilinx fw.
+*** Nathalie: Sounds like technical side for ST is working.  Additional task is to have it documented.
+*** Arnaud: Have documentation from sprint for demo. Can update.  Demo is on 6.1 RC1 today.
+*** Bill: Would 6.0 work? Xilinx is on 6.0
+*** Arnaud: Just added patch to fix something in Linux.  Can also be solved by RPMsg control, so put on hold.  Need it for demo.  Today, Linux can't bind both endpoints together. Small patch 3-4 lines.
+*** Bill: that patch could apply on 6.0 or 6.1 RC?
+*** Arnaud: Applied on ST Yocto layer on 6.1 RC1.  It's not upstream yet.
+*** Bill: Was going to carry Tanmay's patches. Could also carry Arnaud's patch. Would be nice to build same kernel version.  6.0 or 6.1 RC?
+*** Arnaud: 6.1 RC contains beginning of rework of remoteproc virtio.  Both OK for me.  Don't need this rework for demo.
+*** Arnaud will send ST patch that's needed for demo
+** We will go with 6.0 unless we decide otherwise
+* Bill updates
+** Finalized webinar date.  Need video Dec 5, or maybe Dec 6.
+*** Nathalie: OK to target Dec 5.
+** Found some Zephyr-specific issues when duplicating Dan's stuff.  Zephyr assumptions a little fragile. Only using 64K of memory, so can run out & don't get warning.
+** Tanmay: Think can update DT to expand it to 256K
+** Dan: Doc states can use 128K for A TCM or 128K for B TCM, not sure if can lump all . If you link your binary properly, you can use DRAM like regular system memory.  MPU setting in Zephyr is 1 think.  Address map is something else.  R5 cores can access system memory, so it is up to you to link & deply ELF file accordingly.
+** Bill: Flash defined for R5 use already. Currently, how we build program we don't use it.  Prefer to expand into DDR than constrain to always be in lockstep.
+** Tanmay: Agree, in split will divide mem again.
+** Dan: Quick hack is to move the data to DRAM. If you move text section or something more serious, hit issues (e.g. interrupt handler mapping).  
+** Bill: Even in split, have 64K it's in 2 chunks. Could put code in 1 in data in the other.  Would make it less fragile.  If in lockstep, then have double of each of those.  Eventually, we need to solve code in DDR issue.
+** Bill will try out one of the quick fixes.  We can demo without it if we just do hello world.
+** Is Dan going to do demo on real HW?
+** Dan: Not sure, gave back the ZCU102 b/c decided that platform didn't make sense, so some hoops to get it on desk.
+** Let's keep demo small for upstream.  For Dan's we'll have QEMU.  If Dan also has on HW that's great.
+** Felipe's stuff similar to Dan's.  TBD next week if Felipe's stuff is in or stretch goal.
+** Pushing things to OpenAMP repo
+*** Want to get into best shape as possible by end of this week & then push.  Can adjust after it's there.
+**** Docs
+**** CI builds
+**** Linux staging
+*** Need to figure out where to put the pre-built binaries.  Aiming for end of week.  Have several candidates.
+** LinkedIn group & organization are different and we have both
+*** Created a group, which is useful for having a badge on your profile to say who's a member.  Only group members see the post.
+*** For general parties following, need an organization.  Yocto & Zephyr have both group & organization.  They are like companies that can be tagged & followed.  Set that up too.
+*** Would like everyone involved here to become a member of the group
+*** The organization is where we will but the blog post
+*** All: Connect to Bill or Nathalie & Join the LinkedIn group
+** Let's work on final blog post next week
+* Bruce updates
+** Trying to get a build to work with the instructions
+* Dan updates
+** Going through Arnaud's comments
+** Hypervisorless PR will come after 1st one done for regular virtio
+** Arnaud: The PR for the virtio device commit is pretty nice. Can merge it.  Commit for hypervisorless, need more documentation to help understand what you are doing.
+** Dan: Similar to demo before.  Still requires physical machine monitor. Doesn't work on its own.  e.g. need A53 on PetaLinux.
+** Dan to add bit more info on hypervisorless PR to help Arnaud's understanding
+** Update to Zephyr 3.2 is ongoing
+** New commits with OS-specific stubs to align work with openamp library
+* Nathalie updates
+** Sent the template for the slides & shared access with this group.  Let Nathalie know if you have any access issues.
+* Tammy updates
+** Doxygen
+*** Would like to come up with consistent template
+*** If we just want to publish what we have, Doxygen can couptu as HTML, XML, or LaTeX.  Sphinx can't take any of those 3 formats.  Must convert to either markdown or RST.
+*** Breathe program can convert Doxygen XML to Markdown. It looks like it requires a lot of hand-mods to the generated XML.  It's a lot of XML, which we don't want to do every time we regenerate.
+*** To integrate the current version of Doxygen, would have to host the HTML someplace & link to it
+*** Also looked into Exhale 
+** https://rgoswami.me/posts/doc-cpp-dox-sph-exhale/
+** Bill: Agree, don’t want manual steps. 
+** Tammy: Doxygen is optimized for C++.  XML files that get generated are not what a human would write, so finding where to do the hand-mods is hard & would need restructuring.
+** Bill: Surprised no one has a python parser
+** Tammy: Or doxygen outputting MD or RST
+** Arnaud: Zephyr also has this problem.  Wonder if they have a solution.
+** Tammy: Some other projects use both together, but haven't found their configuration files for Doxygen.  There are a lot of options.
+** Tammy/Arnaud: Zephyr also just link to doxygen HTML. https://docs.zephyrproject.org/latest/doxygen/html/index.html
+** Bill: Will push to repo what Tammy already has
+** Tammy will schedule a call to scrub the docs
+** Zephyr actions to generate doxygen documentation:
+*** https://github.com/zephyrproject-rtos/zephyr/tree/main/.github/workflows
+*** there are some doc files which seems to generate and publish documentation.
+* Tanmay updates
+** Posted System DT on openamp system ref, haven't created PR yet
+** Have Xilinx driver ported on 6.0 kernel. Made some fixes yesterday & will post patches for demo
+
+
 = 2022-10-19 =
 == Attended ==
 * Tammy, Dan, Tomas, Tanmay, Nathalie, Bill, Arnaud, Bruce
