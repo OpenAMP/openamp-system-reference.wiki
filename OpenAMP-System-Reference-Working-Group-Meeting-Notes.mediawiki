@@ -1,3 +1,122 @@
+= 2022-11-02 =
+== Attended: ==
+* Tammy, Dan, Tanmay, Bill, Tomas, Bruce, Nathalie
+	
+== Agenda: ==
+* Planning for next week's call
+* Schedule recording date(s) – Nov 28 or 29?
+* Did everything targeting 10/28 milestone complete?
+* Value of keeping System DT standalone example, even if Yocto build is possible
+* Who are the speakers?
+* Start planning for slides & assigning convergence tasks to owners
+* Individual updates
+* [https://docs.google.com/document/d/1fXzaT-OXwy5y29uKBjQEvsmtFrtgh62bPWfFvG3n5DY/edit?usp=sharing LinkedIn post draft]
+	
+== Decisions/conclusions: ==
+* Let's keep next week's call & Tanmay/Bruce will give updates at the beginning before dropping to All-hands
+* KV260 will use same rootfs as QEMU
+* System DT demo needs more discussion: Yocto and/or standalone?
+* Nov 29 is the preferred recording date
+* Individuals will prepare slides & we'll refine by committee
+* Speakers
+** Bill, Arnaud, Tanmay, Dan
+** Mathieu for Q/A, not slides or demo
+** Bruce TBD - Xilinx to discuss in meeting Thur morning
+	
+== Action items: ==
+* Bill will provide kernel config to Tanmay today
+* Arnaud: Send Bill your work title that should be in the speaker credits
+* Tanmay: Send Bill your work title that should be in the speaker credits
+* Dan: Send Bill your work title that should be in the speaker credits
+* Bruce (if decision is to have as speaker): Send Bill your work title that should be in the speaker credits
+* Tanmay can help Bruce change vrings size or location for System DT demo
+* Tammy: Send Bill instructions for doxygen.
+* Nathalie: Send calendar invitation for recording day
+* Nathalie: Send guidelines for recording (e.g. Audio) - DONE it's in the calendar invitation
+* Bruce/Tanmay to discuss tomorrow who will present System DT & Lopper and notify Bill ASAP
+		
+== Notes: ==
+* Next week's call
+** Potential conflict with All-hands on 11/9 for Tanmay & Bruce: Suggest to keep System Reference call slot & Tanmay+Bruce give update at the beginning before jumping to all-hands?
+** Tanmay & Bruce: OK
+* Bill will provide kernel config to Tanmay today
+* Did everything targeting 10/28 milestone complete?
+* Tanmay's demos are tested on Xilinx QEMU
+** Default kernel was 5.15. Replaced kernel image w/ 6.0.  
+** Ref directory has script, which was tested.
+** Modules are being built in the kernel image
+** Tanmay should try to use Xilinx QEMU in Zephyr SDK, but not wait on docker image b/c docker image will come last
+* KV260 will use same rootfs as QEMU
+** QSPI image comes from Xilinx
+** SD card image (includes kernel & file system) comes from OpenAMP
+** Bill will re-test when we have the images
+* Tanmay
+** DT source for lockstep & split comes from upstream Yocto.  
+** Firmware images for R5 getting built by default in Yocto build for lockstep.
+** For Split mode have downstream binaries
+** Printing messages from console, RPMsg is not there.
+* Arnaud OOO so review of Dan's last item is pending
+* Bill: System DT simple version (no Yocto)
+** Appealing b/c can download image in 30s and play with it in 2 min & doesn't require any knowledge of Open Embedded
+** Yocto will either be long build time or big docker image
+* Bruce: 
+** Was able to build with Yocto off Xilinx GitHub & boot. Haven't tried the OpenAMP demo yet.
+** Think OK to have just the System DT part as well
+* Bill: For whole Yocto flow, is this "decoupled flow" model?
+** Bruce: Yes
+* Bill: What's the plan for the hands-on demo in webinar? Sstate?
+** Bruce: Was trying to build & boot. Haven't thought about that yet.
+** Tomas: 
+*** Outside of Yocto, could be something you download & try out.  
+*** Or, you could show, how in OE/Yocto world, you can run and build everything. We can speed up the build process or do cooking show click over in editing.
+*** Then how to have ppl replicate?
+*** Good to be able to do everything in Yocto, so you can do the new flow.
+** Bill: Concern - the message may get lost in the noise.  Yocto does a bunch of magic stuff, which the casual observer may not understand.
+** Tomas: Suggested demo sequence:
+*** Here's how DT looks for Linux & here's how RTOS config file looks.
+*** Edit YAML & do build/Lopper.
+*** Won't put any emphasis on the build 
+*** Either way, the message still works.
+*** Have value in Yocto, so it's real thing
+*** Valid point to have standalone option. Can discuss more.
+** Bill: Will tweak YAML live & then how does the edit & rebuild work in Yocto flow?
+** Tomas: System DT & YAML file are input to Yocto build
+** Bruce: Local.conf points to it
+* Bruce: Do we edit the file & show it do something different, or just show the output files?
+** Bill: Original config can be pre-built & show output files.  Then change YAML & see the difference.
+** Bruce: Don't know what are valid edits
+*** Bill: Can change amt of memory to R5
+*** Tanmay can help Bruce change vrings size or location for System DT demo
+* Tammy: Sent a link to Bill for Doxygen config so he could reproduce
+** Bill: Think we can focus on Markdown for demo
+** Tammy: Easy once installed.  
+** Tammy: Send Bill instructions for doxygen.
+* Scheduling the recording date
+** Tanmay travels on 28th. 29th works better.
+** 11/29 is Yocto summit, which is over at 1pm Eastern/10am Pacific.
+** Dan: 29th Should be OK
+** Arnaud joined meeting later (NA/Europe daylight savings change mismatch): 29th Should be OK
+** Nathalie: Send calendar invitation for recording day
+** Nathalie: Send guidelines for recording (e.g. Audio) - DONE it's in the calendar invitation
+* Who are the speakers? Full name & title & company as you want it to be listed.
+** Bill: Intro: 
+*** Progress over the last few years/months.
+** Bill or Arnaud: Upstream RPMsg slides
+*** Arnaud: ST platform demo - will need a couple slides on what you will see
+*** Tanmay: Xilinx platforms demo - will need a couple slides on what you will see
+** Matthieu listed for Q/A but not have to present any slides
+** Dan: Hypervisorless virtio
+** Bruce/Tanmay to discuss tomorrow who will present System DT & Lopper and notify Bill ASAP
+** Tanmay: OpenAMP demo on Xilinx platforms
+** Docs can be mentioned at the end for reference, in "try this at home" section.  Docs won't be a section of the presentation.
+* Need to still scrub the docs
+** Arnaud back in office tomorrow - maybe we can scrub next week?
+** Bill: Next week, let's put together rough slides & how to documentation.  Then can collectively polish it up in week of Nov 14.
+** Slides to be done by individuals & we clean up by committee
+* [https://docs.google.com/document/d/1fXzaT-OXwy5y29uKBjQEvsmtFrtgh62bPWfFvG3n5DY/edit?usp=sharing Blog post draft] is missing info from Events team on how audience should either sign-up or join the webinar + the speaker names & titles
+
+
+
 = 2022-10-26 =
 == Attended ==
 * Bill, Dan, Tomas, Arnaud, Tammy, Tanmay, Tom, Nathalie, Bruce
