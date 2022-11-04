@@ -41,22 +41,22 @@ cd stm32mp1_distrib_oss
 mkdir -p layers/meta-st
 git clone https://github.com/openembedded/openembedded-core.git layers/openembedded-core
 cd layers/openembedded-core
-git checkout -b WORKING origin/dunfell
+git checkout -b WORKING origin/kirkstone
 cd -
 
 git clone https://github.com/openembedded/bitbake.git layers/openembedded-core/bitbake
 cd layers/openembedded-core/bitbake
-git checkout -b WORKING  origin/1.46
+git checkout -b WORKING  origin/2.0
 cd -
 
-git clone git://github.com/openembedded/meta-openembedded.git layers/meta-openembedded
+git clone https://github.com/openembedded/meta-openembedded.git layers/meta-openembedded
 cd layers/meta-openembedded
-git checkout -b WORKING origin/dunfell
+git checkout -b WORKING origin/kirkstone
 cd -
 
 git clone https://github.com/arnopo/meta-st-stm32mp-oss.git layers/meta-st/meta-st-stm32mp-oss
 cd layers/meta-st/meta-st-stm32mp-oss
-git checkout -b WORKING origin/dunfell
+git checkout -b WORKING origin/kirkstone
 cd -
 ```
 ==== Initialize the OpenEmbedded build environment====
