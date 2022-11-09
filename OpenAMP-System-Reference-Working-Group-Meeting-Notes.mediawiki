@@ -1,3 +1,115 @@
+= 2022-11-09 =
+== Attended:  ==
+* Ben, Tanmay, Arnaud, Tammy, Bill, Nathalie
+** Ben & Tanmay had to drop for a conflict
+		
+== Agenda ==
+* Bruce & Tanmay updates so they can drop for the AMD all-hands
+* Rest of individual updates
+* Go over [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit?usp=sharing purposed outline]
+* Discuss recording (our webinar slot is 2 hours and we only have a 2
+* hour recording window)
+* RFC [https://docs.google.com/document/d/1r2oOOOJo-X1rgDitxRaDOVY5jTClLYW9zRFNM3_9IjE/edit?usp=sharing docker demo prototype]
+* Slides
+* Assigning convergence tasks to owners
+* Advertising
+		
+== Decisions/conclusions ==
+* Deadlines:
+** 14 November EOD: Submit pull requests for documentation
+** 18 November EOD: Slides draft deadline + draft demo walkthrough (in text form)
+** 22 November EOD: Give feedback on slides
+** 28 Nov at 8am Pacific Time: Each presenter should record their presentation & demo on their own & send to Nathalie.
+** 29 Nov 10am Pacific Time: Nathalie will mock-up the combined video so we know what needs discussion/re-do during 29 Nov recording session
+* Last slide that is on during Q/A should point to the resources, in case viewers don't stick around for end of Q/A
+		
+== Action items ==
+* Bill: schedule meeting for Bruce/Tanmay/Ben on Lopper demo
+* Bill: schedule meeting with Dan on virtio demo
+* Tanmay: Will provide slide to Bill to explain the Xilinx platform & another slide that explains the demos
+* Nathalie: Confirm that Bruce will also present the demo for System DT in addition to the slides
+* Nathalie: Put on next week's agenda: Let's have questions prepared in case no Q/A from audience (Nathalie/Tomas can ask)
+* Nathalie: Check with Tomas if he can help look through the questions in chat or if he wants to be a speaker?
+* Bill: Find out if we would we be able to answer chat Q/A while the webinar video is playing
+* Bill, Arnaud, Dan, Tanmay, Bruce/Tomas: Send out draft slides + text of demo walkthrough by 18 November
+* All: Give feedback on slides by 22 November
+* Bill, Arnaud, Dan, Tanmay, Bruce: Send Nathalie the recording of your part by 8am Pacific on 28 November
+* All: Try  [https://docs.google.com/document/d/1r2oOOOJo-X1rgDitxRaDOVY5jTClLYW9zRFNM3_9IjE/edit?usp=sharing docker demo prototype] (should be able to try in 10 min if you already have Docker installed on your system)  Let Bill know if anything is not clear.  
+* Bill, Arnaud, Tanmay, Dan, Bruce, Tammy, Mathieu: Send to Bill & Nathalie the photo that you would like in the speaker slide, unless you are OK with us using your LinkedIn photo
+* Nathalie & Bill to coordinate offline about LinkedIn post for Monday.
+* Arnaud: Post questions to Dan about PR & see if need a live sync
+* All: send pull requests to OpenAMP docs by EOD Monday 11/14
+* All: review the PRs on docs before Wednesday's call 11/16
+* Nathalie: Add 30 min prior to next week's call for doc scrub
+		
+== Notes ==
+* Tanmay update
+** Addressed most of Arnaud's comments.  Few minor ones remaining to address today.  Then can get into system reference repo.
+** Ed & Arnaud reviewed. Bill to review also.
+** Could do Zephyr + Latest kernel on QEMU
+** Tried Bill's docker image, will work with Bill on getting items into the image
+** Tanmay: Will provide slide to Bill to explain the Xilinx platform & another slide that explains the demos
+* Bill: Has Tanmay been able to test 6.0 on KV260?
+** Tanmay: 
+*** Need to update firmware, but board has some issues. Recovery tool not working.  May try to revert patch & try new kernel.
+*** Unable to do tftpboot on KV260. Will have to replace image on SD card or other hack like putting 6.0 kernel on WIC
+** Bill will try testing with KV260 + Prod SOM (able to update FW a bit easier)
+** Bill cherry picked Michal's patch & put on top of Tanmay's & Arnaud's patches on top of 6.0.0 -> Could run on ZCU102
+** Bill wants to rebase branch to 6.0.7 which has fix in it, then only will have 2 patches on top
+* Tanmay: Bruce is able to boot System DT flow 
+** RPMsg in user space
+** Not sure about kernel space
+** Able to run demo
+* Bill will schedule time with Tanmay & Bruce & Ben
+* Bill: Would like to build off a tag
+** Arnaud: Last tag not integrated into Zephyr.  Need to upstream.  How to integrate openamp & libmetal in Zephyr?  Maybe postpone to next release & do legacy way.  Can try to send Pull Request to Zephyr tomorrow.
+** Bill: Need custom West manifest anyway
+** Arnaud: 3-4 patches in Zephyr
+* Bill update:
+** Tested 6.0 images on ZCU102 HW
+** Was testing with Zephyr SDK version of Xilinx QEMU. Made wrapper script to make it easier to run.  Put into a Docker image - goal is to use this as the "take home".
+** Would like the Docker image to contain all the demos from the webinar & rebuild Zephyr example and get it to run in Xilinx QEMU
+** Put together outline
+*** Dan thinks he doesn't need 30 min
+*** Remoteproc & RPMsg will be tight in 30 min, so can use Dan's extra time
+*** Nathalie: Confirm that Bruce will also present the demo for System DT in addition to the slides
+*** Nathalie: Put on next week's agenda: Let's have questions prepared in case no Q/A from audience (Nathalie/Tomas can ask)
+** Webinar Q/A at the end
+*** We're in Zoom & can chat to each other in Zoom chat
+*** It's going to be cast to YouTube livestream.  Participants will submit questions to YouTube chat & moderator will read them out.  
+*** Nathalie to read the questions to the panelists from the chat
+*** Bill: Would be good to have 2 ppl looking at questions
+*** Nathalie: Check with Tomas if he can help look through the questions in chat or if he wants to be a speaker?
+*** Bill: Find out if we would we be able to answer chat Q/A while the webinar video is playing
+* We have a webinar 2hr slot - 2hr recording window
+** Could we each record on our own & send to Nathalie?  Should be able to merge them together
+** Arnaud: Demos often don't work the first time
+** Let's submit recordings by AM on 28th & Nathalie try to mock up before 29th
+** 29th can be discussion & cleanup
+* Slides
+** Bill: Last 3 yrs have done a lot of work to get things upstream.  Why did we choose Zephyr as an example?
+** Arnaud: Also cover what's next
+** Slides draft deadline + draft demo walkthrough (in text form) 11/18
+** Give feedback on slides by 11/22 EOD
+* Docker
+** Would like everyone to try & think should be able to try in 10 min if you already have Docker installed on your system.  Let Bill know if anything is not clear.  
+** Additional improvements planned but it is usable now
+* Q/A: Could we have photos of the panelists who will be answering questions?
+* Last slide: Where to get the stuff & show it when we start Q&A
+* Advertising
+** Let's aim to push to OpenAMP linked in on Monday. Nathalie & Bill to coordinate offline about LinkedIn post for Monday.
+** Notify everyone to re-share to their networks.
+** Linaro made a [https://www.linaro.org/events/linaro-tech-webinar-training-openamp-hpp/ blog post]
+* Arnaud
+** Dan's PR: Merge or discuss more to understand what he's trying to do?  Prefer to wait before integrating.  Do we need to integrate it for the webinar & demo?
+** Bill: It's on experimental branch.
+** Arnaud: Post questions to Dan about PR & see if need a live sync
+* Doc scrub
+** All: send pull requests to OpenAMP docs by EOD Monday 11/14
+** All: review the PRs on docs before Wednesday's call 11/16
+** Nathalie: Add 30 min prior to next week's call for doc scrub
+
+
 = 2022-11-02 =
 == Attended: ==
 * Tammy, Dan, Tanmay, Bill, Tomas, Bruce, Nathalie
