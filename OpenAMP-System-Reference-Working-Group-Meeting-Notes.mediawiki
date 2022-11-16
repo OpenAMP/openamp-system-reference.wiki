@@ -1,3 +1,72 @@
+= 2022-11-16 regular syncup =
+
+== Attended: ==
+* Tammy, Arnaud, Dan, Tomas, Tanmay, Nathalie, Bill
+
+== Agenda ==
+* Catch everyone up on the new plan for recording (since webinar is 2h but our 29th Nov slot is only 2h), as several presenters couldn’t join when we discussed last week
+* Add elevator pitch/key takeaway for each section of [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] to make sure that it comes out clearly in each presentation.
+* Slides creation
+* Webinar promotion
+* Individual updates
+
+== Decisions/conclusions ==
+* Let's use Google Slides.  16:9
+* Each person creates their own deck, then can merge after the recording for posting.
+
+== Action items ==
+* Nathalie: Look into making a section separator
+* Arnaud: Check that the pulled doc is accurate for ST & create Sphinx page that could be pulled in
+
+== Notes ==
+* Catch everyone up on recording plan
+** Because of 2hr webinar & 2hr recording slot
+** Deadline: 28 Nov at 8am Pacific Time: Each presenter should record their presentation & demo on their own & send to Nathalie.
+** What tool? Can use Zoom or others
+** Will the faces be part of the webinar?  Faces.  Nathalie added a keep-out on the slides template for where the face will go.
+* How to organize slides?
+** Each person can create own deck
+** Can merge after recording for posting
+** Let's all use Google Slides
+** Nathalie: Look into making a section separator
+* Tomas update
+** Tomas & Bruce had 1:1 yesterday & started to put things together for presentation
+* Arnaud update
+** Started to create slides for ST & slides to propose for Bill
+** Started to update the demos documentation in system reference wiki & modify README of Zephyr sample, so demo will be in 2 parts
+*** How to build ST image
+*** How to load FW, RPMsg demo in Zephyr
+** So there will be wiki page & README .RST file
+** Tammy: STM demo doc is being copied from wiki manually
+** Arnaud: Check that the pulled doc is accurate for ST & create Sphinx page that could be pulled in
+** https://openamp.readthedocs.io/en/latest/demos/system_reference.html#multi-rpmsg-services-demo
+** https://openamp.readthedocs.io/en/latest/demos/system_reference.html# should match content from https://github.com/OpenAMP/openamp-system-reference/wiki/Samples-and-demos
+* Bill update
+** Pulling together Docker images for demo
+** Working on Yocto build infrastructure
+** Met with Dan on how to get things into Docker container
+** Met with Bruce & Tanmay on System DT stuff & will meet again today
+** Struggling to get upstream kernel to work reliably on Xilinx QEMU.  Works ~80% of the time…
+*** Tanmay has been helping & have got 6.0 kernel working on QEMU & KV260. Have not tried on ZCU102 board.  Building Linux OpenAMP staging branch from Bill's defconfig.  Including the drivers so don't have to install modules.  Not doing Xilinx config.
+*** We haven't officially tried 6.0 kernel at Xilinx.
+*** Michal might be a person to reach out to for Linux & OpenAMP would be Ben.  
+*** Tanmay can test images.
+*** Next: Will back out of 6.07 + cherry pick patch on top of 6.00
+** Working on Mark's meta-open-amp PR
+* Dan
+** Looking into aligning demo with structure Bill uses for his. Not sure how big the container images will get.  ETA end of week.
+** Status of PR for hypervisorless virtio is a bit fuzzy.  Found breakage in validation scripts for OpenAMP pull requests.  Arnaud will have to fix.
+** For demo, will use the virtio-exp branch in our Zephyr fork with a clone of Dan's OpenAMP fork b/c not sure when the latest PR will get merged.
+* Tanmay
+** Have been testing Bill's docker images. Working fine.  QEMU working fine.
+** Haven't tried latest. Will try latest. 
+** 6.0 kernel up & running on KV260. Haven't tried Bill's rootfs, just what Yocto is building (Xilinx Petalinux).
+** Have prepared slides.  Split up lockstep & split into 2 slides & we can get rid of 3rd slide explaining the demos.
+* Tammy
+** Will everyone post their instructions to our docs?
+** Bill: That is the plan.  We have time after recording day
+
+
 = 2022-11-16 Documentation Scrub =
 
 == Attended ==
