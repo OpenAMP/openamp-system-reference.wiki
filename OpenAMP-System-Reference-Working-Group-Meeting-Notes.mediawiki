@@ -1,3 +1,63 @@
+= 2022-11-16 Documentation Scrub =
+
+== Attended ==
+* Tammy, Bill, Tanmay, Arnaud, Nathalie
+
+== Decisions/conclusions ==
+* Because Doxygen doesn't convert well to markdown or RST, we will generate an HTML snapshot, host it somewhere & hard-code the link.
+* It's OK if ppl submit PRs for docs, we don't have to discuss beforehand
+
+== Action items ==
+* Tammy: Hide any items that need to be hidden from the Sphinx file
+* Tammy: Generate HTML tarball for OpenAMP & libmetal doxygen
+* Bill: Post the HTML & notify of the URL
+* Bill will create initial spreadsheet w/ TOC with hide/not hide & owners
+* Tanmay to review the Xilinx demos & advise which to hide
+
+== Notes ==
+* Bill's feedback
+** See email that he sent just before this meeting
+** Would be good to have the libmetal API
+** Tammy: Hide items from the Sphinx file
+* OpenAMP API comes from link to OpenAMP repo markdown, which isn't including Doxygen
+** Doxygen format doesn't convert well to markdown or RST
+** Bill: What's in there now is a good start.  If could do same for libmetal, that would be great.  If markdown doesn't exist for libmetal though…
+** Tammy: No equivalent markdown in libmetal to what we have in OpenAMP
+** Arnaud: 
+*** Perhaps simpler to maintain: Generate Doxygen for API b/c it's inline in the code
+*** Downside is need to have a GitHub action to generate each time & updater/maintainer needs to remember
+** Arnaud: What about having a dated snapshot & disclaimer to check code for latest?
+** Bill: What was issue w/ Doxygen
+** Tammy: 
+*** Did get it built, but can't just include HTML with Sphinx.  It has to come from Markdown or RST.  
+*** Investigated a tool, but it generated XML that wasn't clean & needed hand-mods, which doesn’t fit into automation flow.
+*** Had looked at tool Bill suggested, but nothing promising.
+** Bill: 
+*** Suggest to have a placeholder for libmetal API & put "coming soon"
+*** Could generate HTML once & put in a link to the HTML somewhere (maybe github.io?) & automate it later.  Can look into automating after the webinar.
+*** Zephyr was generating HTML.  They run their own readthedocs server, so could have a mix of Sphinx & HTML.
+** Tammy:
+*** Minimum would be "coming soon"
+*** Could put instructions for how to generate doxygen from your local branch
+** Bill: That could go in the readme of the doc.  
+** Decision: Generate the HTML that we host somewhere & hard-code the link.  Discuss offline
+*** Tammy: Generate HTML tarball for OpenAMP & libmetal doxygen
+*** Bill: Post the HTML & notify of the URL
+* Tammy: OK if ppl just submit PRs, don't have to discuss everything beforehand.
+* Arnaud: Skeleton as first step & then fill in part by part
+* Bill: Rather show smaller set of stuff that ppl should be paying attention to now as a first-time user (don't need to worry about how the group is organized).  Rather have quality before more content.
+* Need to enumerate the samples & demos
+** This will result in more owners to scrub
+** Some of the demos won't be part of the demo - can choose to hide those
+** Tanmay: Let's hide the demos that aren't part of demo b/c not tested
+** Tammy: Hide all the items that we agree upon
+* Bill will create initial spreadsheet w/ TOC with hide/not hide & owners
+* Tanmay to review the Xilinx demos & advise which to hide
+* Scrub owners:
+** Project overview: Bill
+** Docker images: Bill
+
+
 = 2022-11-09 =
 == Attended:  ==
 * Ben, Tanmay, Arnaud, Tammy, Bill, Nathalie
