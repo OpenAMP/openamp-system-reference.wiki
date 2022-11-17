@@ -32,7 +32,7 @@ stm32mp15-demo
 ```
 
 === Generate the stm32mp15 image ===
-==== Install stm32mp1_distrib_oss dunfell ====
+==== Install stm32mp1_distrib_oss kirkstone ====
 From the <code>stm32mp15-demo</code> directory
 
 ```
