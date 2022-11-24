@@ -1,3 +1,78 @@
+= 2022-11-23 = 
+== Attended: ==
+* Tammy, Dan, Tomas, Bruce, Nathalie, Arnaud, Bill, Tom
+	
+== Agenda: ==
+* Discuss template
+* Logistics for Review demo steps
+* Finalize how we want to incorporate key takeaways summary -> Due 11/28 or record 11/29?
+* Individual updates
+* Convergence
+	
+== Decisions/Conclusions ==
+* We'll keep the red for the takeaway line in the template, for now
+* Let's have faces on the demo part, where possible
+* Material for attendees will be at one landing page in read-the-docs
+	
+== Action items ==
+* (DONE) Bill will post the wrap up slides & share.  Add something about CI
+* (DONE) Tomas: Leave out the specific URL in the System DT slides & we'll punt where to find instructions to the wrap-up
+* (DONE?) Tomas & Bruce come up with What's next bullets for System DT
+* All: 
+** Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
+** Put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
+* Bruce to hand off content to Bill to put in the main demo Docker container
+* Bill to accept Arnaud's doc PR
+* Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
+* Bill: OpenAMP DockerHub needs to get upgraded to $8/mo version from free version
+* Bill will look into: Is there a way to allow other ppl to log into that account?
+* Nathalie: Consolidate the decks once final & send to Linaro on 12/13. Make sure to include the live slides.  Check w/ them if they need a version before the presentation.  Delete the face rectangles. 
+* Nathalie: Check w/ webinar team about how we make sure the live parts get included in the posted recording
+		
+== Notes ==
+* Template:
+** Red for key messages -> Does it imply issue?  Should we choose different?  Matches logo.
+** Cyan for emphasis?
+* Recording:
+** Let's have faces on the demo part, where possible
+* Introduction section:
+** Bill shared [https://docs.google.com/presentation/d/1Dt0zRmfJm8Tz668SQBVjTpDMmXJF8d5t9krr8p2N1dM/edit?usp=sharing Introduction slides]
+** 2015 was OpenAMPproject start.  Multi-core association press release was 2016
+* "Wrap up" section:
+** (DONE) Bill will post the wrap up slides & share.  Add something about CI
+** All: Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
+** What's next should go in this section. May need 2 slides to fit everything
+*** Dan: Virtio part looks good
+** Tag lines
+** How to try on your own
+** Live slide to leave up during Q/A
+*** Pictures, names & roles of everyone in the Q/A (due 12/13)
+* Directing attendees to supporting materials
+** Bill proposes that we have 1 landing page on read-the-docs
+** (DONE) Tomas: Leave out the specific URL in the System DT slides & we'll punt where to find instructions to the wrap-up
+** (DONE?) Tomas & Bruce come up with What's next bullets for System DT
+* Recording plan
+** Bill is recording on Friday, so can take feedback prior to then
+*** Arnaud will review Bill's slides tomorrow
+** Tomas will probably record on Sunday
+** We adjusted the times in the plan
+** How to try it on your own will be live
+** Nathalie: Check w/ webinar team about how we make sure the live parts get included in the posted recording
+* Arnaud update
+** Docs done
+*** Bill to accept Arnaud's doc PR
+** Bruce to hand off content to Bill to put in the main demo Docker container
+* Bill update
+** Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
+* Bill: OpenAMP DockerHub needs to get upgraded to $8/mo version from free version
+** Bill will look into: Is there a way to allow other ppl to log into that account?
+* Slides
+** Nathalie: Consolidate the decks once final & send to Linaro on 12/13. Make sure to include the live slides.  Check w/ them if they need a version before the presentation.  Delete the face rectangles. 
+** All: put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
+
+
+
+
 = 2022-11-16 regular syncup =
 
 == Attended: ==
