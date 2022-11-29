@@ -1,3 +1,87 @@
+= 2022-11-29 = 
+== Attended ==
+* Tomas, Bruce, Bill, Tammy, Arnaud, Dan, Tanmay, Nathalie
+		
+== Agenda ==
+* Is KV260 supposed to be part of webinar demo?
+* Do we need to record transitions?
+* Any issues found in video reviews?
+* Does Tanmay's section look OK resized to 1080p from 720p?
+* Resize Arnaud's slides to full screen?
+* NXP
+* Do we need to shorten the "dead air" sections of demo?
+* Confirm Discord channel on Linaro's Discord
+		
+== Decisions/conclusions ==
+* KV260 not part of webinar demo. Stretch goal to provide image.
+* The sections flow well, don't need to record transitions.
+* No issues found in video reviews
+* Tanmay's section looks OK resized
+* Arnaud re-recorded with slides as full-screen
+* Keep NXP on the slides
+* Shorten the dead air sections
+* We will post link to #openamp-community channel on Linaro's Discord so that ppl can ask questions when they try stuff out
+* These will finalize by Dec 7: Docker image, Wrap-up slide, Docs
+* Let's use 1 word for devicetree
+* Can cancel Wednesday sync
+		
+== Action items ==
+* Tomas will try to get hold of Rob from NXP to ask about their membership in OpenAMP 
+* Bill: Add to live slides: slide to mention all the mailing lists (OpenAMP, Linux RP?), Discord link
+* All: Send Nathalie your head shot or add it to the wrap-up slide
+* Nathalie: Add employers to Q/A slide
+* Bruce will send Bill the branch on Lopper GitHub repo
+* (DONE) Bill: Let Nathalie know which slide deck & slide # to fix in editing of video
+		
+== Notes ==
+* KV260 platform
+** Don't need to put it into the recording
+** Stretch goal to provide image for ppl to try on KV260 for 13th.  OK if we don't get there.
+*** Should not be too hard to get there.
+*** Can use same image as QEMU, build it & put it in boot partition.  Just need to adjust boot source to pull from FAT filesystem instead of TFTP.
+*** Need RPU FW binaries for KV260 b/c different serial port (Tanmay has provided).  Can build on host to have unified CPIO to use on board.
+* Recording transitions between section
+** Bill introduces Arnaud
+** Arnaud & Tanmay introduce themselves
+** Dan: They work together as-is, b/c either ppl are introduced or introduce themselves
+* Issues
+** None really, besides value of pi ;)
+* Timing: 93 min is good, plenty of time for Q/A
+* Should we keep NXP in the slides?
+** Previous NXP reps in OpenAMP left NXP. Have been having difficulty to reach someone to participate.
+** Tomas will try to get hold of Rob from NXP to ask about their participation in OpenAMP
+** Meanwhile, let's err on inclusivity & keep them in the slides.
+* Let's shorten some of the dead air spaces & can annotate the screen with 2x or something for transparency
+** Typing
+** System boot
+* Bill: Add to live slides: slide to mention all the mailing lists (OpenAMP, Linux RP?), Discord link
+* Dan uploaded hflip video
+* Channel in Linaro Discord
+** Bill sent invitation link to us
+** Can we later revoke an unlimited invite?  Yes.  Also, can always kick-off malicious actors.
+** Arnaud: 
+*** Who can be moderator?  
+*** GitHub discussions may be an alternate method.  1 channel per project repo.  More latency, but nice to have trace of the discussion.
+*** Discord is not great for history
+** Bill: Discord may be good for hands-on demo support.  Similar expectations as with IRC, user can try mailing list if they don't get a reply.
+* Bill upgraded our Docker Hub account
+** Free version was 100 pulls in 6 hours. Upgraded is many more per day, so should be OK if everyone from webinar tries demo at the same time.
+** Can add 1 more person as a collaborator, possibly even with free tier.  Level that allows formal team on DockerHub costs $300/yr.  Can discuss later if that's needed.
+** Might be OK to go back to non-paid tier after a while
+* Do we still want Wednesday sync up? Can cancel.
+* All: Send Nathalie your head shot or add it to the wrap-up slide
+* Nathalie: Add employers to Q/A slide
+* Bruce's demo
+** Bruce will send Bill the branch on Lopper GitHub repo
+* These will finalize by Dec 7: Docker image, Wrap-up slide, Docs
+* Let's use 1 word for devicetree.  Devicetree.org is not consistent either >_<
+** Let's edit the slides for PDF to 1 word, no capital T
+** Bill's recording is 2 words w/ capital T
+** Bill: Let Nathalie know which slide deck & slide # to fix in editing of video
+* Trying to explain in webinar has been valuable pipecleaning exercise 
+
+
+
 = 2022-11-23 = 
 == Attended: ==
 * Tammy, Dan, Tomas, Bruce, Nathalie, Arnaud, Bill, Tom
