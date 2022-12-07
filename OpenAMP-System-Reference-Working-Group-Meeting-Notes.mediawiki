@@ -1,3 +1,62 @@
+= 2022-12-07 =
+== Attended ==
+* Tammy, Bill, Tomas, Dan, Nathalie, Arnaud, Tanmay, Bruce, Ben
+== Agenda ==
+* We've still got a few open items in the tracking sheet to discuss: https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing (I added the to do items from Bill's email)
+* Brainstorm some backup questions if Q/A is quiet
+* YouTube channel that would be appropriate to moderate questions from
+* Webinar dry run Thur 16:00 GMT with Events team?
+* Any specific topic requests?
+== Decisions/conclusions ==
+* OK to update OpenAMP website blog when the webinar materials are finally posted
+* Aim to finalize documentation locations/links & "try it on your own" slides by end of this week, so we can send the PDF to Sabrina on Monday
+* Currently, the doxygen HTML is going to the openamp.github.io because of the GitHub automation. We realize that is the dead website repo, but the functionality is handy.
+== Action items ==
+* Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
+* Dan to try out demo4 shortcut in demo-lite
+* Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo
+* Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
+* Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
+* All: Try things out today or tomorrow & let Bill know feedback
+* Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/5
+== Notes ==
+* OpenAMP repo PR for doxygen to build into HTML file
+* Tammy disabled the warnings
+* Arnaud prefers not to duplicate documentation folder for .md or doxygen.  Prefer to combine.
+* Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
+* Bill can publish HTML for Sphinx to link to, as long as it's not too many times
+* Whenever we merge, it rebuilds everything. Then we have to push the HTML manually.  Is there a way to automate?
+* Bill: Future work.  Would require to change how old website stuff publishes to github.io
+* Using github.io b/c of GitHub automation
+* Could spin up another server at docs.openampproject.org, like Zephyr does, but can think about that later
+* Just want 1 version to be published by webinar & will be manual, so will use github.io for simplicity
+* Docs to pull in the demos for webinar
+* Tanmay pushed README to openamp-system-reference that shows how to execute demo.  It's linked by linking, not in Sphinx table of contents.
+* Arnaud made his documentation appear in the Sphinx documentation
+* User can also go directly to system reference to look at demo instructions & be in the Sphinx TOC. Just requires a PR in both.  Need to add to sphinx file in index.rst
+* Bill would like to see each demo as a separate page, instead of all in one page (demo/index.rst & link to the README, which is already pulled in)
+* Dan has instructions in his hypervisorless virtio build environment repo for building.  Also includes instructions on how to run the demo in demo-lite setup.
+** Dan to try out demo4 shortcut in demo-lite
+** Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo
+* Bruce has README in demo branch 
+** Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
+* Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
+* Bill update 
+* Integrating Bruce's stuff into the Docker container today
+* Dan's demo is integrated
+* Split demo has been fixed
+* Crashing fixed
+* Known issue: No support for Arm Macbooks.  Won't be fixed by webinar day.  Future work. 
+** Can work around by X86 emulation 
+* All: Try things out today or tomorrow & let Bill know feedback
+* Brainstorm questions?
+* If we have ~100 attendees, we probably don't have to.  How many registrants?
+* We can check w/ Events team tomorrow
+* Nathalie to merge slides, but need Try it on your own finalized. Shoot for end of week.
+* Check w/ Sabrina who will present the live slides.
+* Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/5
+
+
 = 2022-11-29 = 
 == Attended ==
 * Tomas, Bruce, Bill, Tammy, Arnaud, Dan, Tanmay, Nathalie
