@@ -13,12 +13,17 @@
 * Currently, the doxygen HTML is going to the openamp.github.io because of the GitHub automation. We realize that is the dead website repo, but the functionality is handy.
 == Action items ==
 * Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
+** https://github.com/OpenAMP/open-amp/pull/452
 * Dan to try out demo4 shortcut in demo-lite
-* Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo
+* (DONE) Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo.  
+** https://github.com/OpenAMP/openamp-docs/pull/10
 * Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
-* Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
+** https://github.com/devicetree-org/lopper/pull/136 (merged)
+** https://github.com/OpenAMP/openamp-docs/pull/4 (pending Ed's review)
+* (DONE) Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
+** https://github.com/OpenAMP/openamp-docs/pull/3
 * All: Try things out today or tomorrow & let Bill know feedback
-* Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/5
+* (DONE) Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/5
 == Notes ==
 * OpenAMP repo PR for doxygen to build into HTML file
 * Tammy disabled the warnings
@@ -84,12 +89,13 @@
 * Let's use 1 word for devicetree
 * Can cancel Wednesday sync
 		
-== Action items ==
-* Tomas will try to get hold of Rob from NXP to ask about their membership in OpenAMP 
-* Bill: Add to live slides: slide to mention all the mailing lists (OpenAMP, Linux RP?), Discord link
-* All: Send Nathalie your head shot or add it to the wrap-up slide
-* Nathalie: Add employers to Q/A slide
-* Bruce will send Bill the branch on Lopper GitHub repo
+== Actions ==
+* (DONE) Tomas will try to get hold of Rob from NXP to ask about their membership in OpenAMP 
+** Rep from NXP has set up a call w/ Tomas
+* (DONE) Bill: Add to live slides: slide to mention all the mailing lists (OpenAMP, Linux RP?), Discord link
+* (DONE)  All: Send Nathalie your head shot or add it to the wrap-up slide
+* (DONE) Nathalie: Add employers to Q/A slide
+* (DONE) Bruce will send Bill the branch on Lopper GitHub repo
 * (DONE) Bill: Let Nathalie know which slide deck & slide # to fix in editing of video
 		
 == Notes ==
@@ -162,15 +168,16 @@
 * (DONE) Tomas: Leave out the specific URL in the System DT slides & we'll punt where to find instructions to the wrap-up
 * (DONE?) Tomas & Bruce come up with What's next bullets for System DT
 * All: 
-** Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
+** (DONE) Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
 ** Put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
-* Bruce to hand off content to Bill to put in the main demo Docker container
+* (DONE) Bruce to hand off content to Bill to put in the main demo Docker container
 * Bill to accept Arnaud's doc PR
-* Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
-* Bill: OpenAMP DockerHub needs to get upgraded to $8/mo version from free version
+* (DONE) Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
+* (DONE) Bill: OpenAMP DockerHub needs to get upgraded to $8/mo version from free version
 * Bill will look into: Is there a way to allow other ppl to log into that account?
-* Nathalie: Consolidate the decks once final & send to Linaro on 12/13. Make sure to include the live slides.  Check w/ them if they need a version before the presentation.  Delete the face rectangles. 
-* Nathalie: Check w/ webinar team about how we make sure the live parts get included in the posted recording
+* (DONE) Nathalie: Consolidate the decks once final. Make sure to include the live slides.  Check w/ them if they need a version before the presentation.  Delete the face rectangles. 
+* (DONE) Nathalie: Check w/ webinar team about how we make sure the live parts get included in the posted recording
+** They will post the Zoom recording of the whole thing (editing, if needed)
 		
 == Notes ==
 * Template:
@@ -233,7 +240,7 @@
 * Each person creates their own deck, then can merge after the recording for posting.
 
 == Action items ==
-* Nathalie: Look into making a section separator
+* (DONE) Nathalie: Look into making a section separator
 * Arnaud: Check that the pulled doc is accurate for ST & create Sphinx page that could be pulled in
 
 == Notes ==
@@ -295,11 +302,12 @@
 * It's OK if ppl submit PRs for docs, we don't have to discuss beforehand
 
 == Action items ==
-* Tammy: Hide any items that need to be hidden from the Sphinx file
-* Tammy: Generate HTML tarball for OpenAMP & libmetal doxygen
-* Bill: Post the HTML & notify of the URL
-* Bill will create initial spreadsheet w/ TOC with hide/not hide & owners
-* Tanmay to review the Xilinx demos & advise which to hide
+* (DONE) Tammy: Hide any items that need to be hidden from the Sphinx file
+** https://github.com/OpenAMP/openamp-docs/pull/2
+* (OBSOLETE) Tammy: Generate HTML tarball for OpenAMP & libmetal doxygen
+* (DONE) Bill: Post the HTML & notify of the URL
+* (OBSOLETE) Bill will create initial spreadsheet w/ TOC with hide/not hide & owners
+* (DONE) Tanmay to review the Xilinx demos & advise which to hide
 
 == Notes ==
 * Bill's feedback
@@ -370,24 +378,27 @@
 ** 29 Nov 10am Pacific Time: Nathalie will mock-up the combined video so we know what needs discussion/re-do during 29 Nov recording session
 * Last slide that is on during Q/A should point to the resources, in case viewers don't stick around for end of Q/A
 		
-== Action items ==
-* Bill: schedule meeting for Bruce/Tanmay/Ben on Lopper demo
-* Bill: schedule meeting with Dan on virtio demo
-* Tanmay: Will provide slide to Bill to explain the Xilinx platform & another slide that explains the demos
-* Nathalie: Confirm that Bruce will also present the demo for System DT in addition to the slides
-* Nathalie: Put on next week's agenda: Let's have questions prepared in case no Q/A from audience (Nathalie/Tomas can ask)
-* Nathalie: Check with Tomas if he can help look through the questions in chat or if he wants to be a speaker?
-* Bill: Find out if we would we be able to answer chat Q/A while the webinar video is playing
-* Bill, Arnaud, Dan, Tanmay, Bruce/Tomas: Send out draft slides + text of demo walkthrough by 18 November
-* All: Give feedback on slides by 22 November
-* Bill, Arnaud, Dan, Tanmay, Bruce: Send Nathalie the recording of your part by 8am Pacific on 28 November
-* All: Try  [https://docs.google.com/document/d/1r2oOOOJo-X1rgDitxRaDOVY5jTClLYW9zRFNM3_9IjE/edit?usp=sharing docker demo prototype] (should be able to try in 10 min if you already have Docker installed on your system)  Let Bill know if anything is not clear.  
-* Bill, Arnaud, Tanmay, Dan, Bruce, Tammy, Mathieu: Send to Bill & Nathalie the photo that you would like in the speaker slide, unless you are OK with us using your LinkedIn photo
-* Nathalie & Bill to coordinate offline about LinkedIn post for Monday.
-* Arnaud: Post questions to Dan about PR & see if need a live sync
-* All: send pull requests to OpenAMP docs by EOD Monday 11/14
-* All: review the PRs on docs before Wednesday's call 11/16
-* Nathalie: Add 30 min prior to next week's call for doc scrub
+== Actions ==
+* (DONE) Bill: schedule meeting for Bruce/Tanmay/Ben on Lopper demo
+* (DONE) Bill: schedule meeting with Dan on virtio demo
+* (DONE) Tanmay: Will provide slide to Bill to explain the Xilinx platform & another slide that explains the demos
+* (DONE) Nathalie: Confirm that Bruce will also present the demo for System DT in addition to the slides
+* (OBSOLETE) Nathalie: Put on next week's agenda: Let's have questions prepared in case no Q/A from audience (Nathalie/Tomas can ask)
+** We have a good qty of registrants, so should be OK on questions
+* (DONE) Nathalie: Check with Tomas if he can help look through the questions in chat or if he wants to be a speaker?
+** Tomas will be a speaker
+* (DONE) Bill: Find out if we would we be able to answer chat Q/A while the webinar video is playing
+** We can answer questions while the webinar is playing
+* (DONE) Bill, Arnaud, Dan, Tanmay, Bruce/Tomas: Send out draft slides + text of demo walkthrough by 18 November
+* (DONE) All: Give feedback on slides by 22 November
+* (DONE) Bill, Arnaud, Dan, Tanmay, Bruce: Send Nathalie the recording of your part by 8am Pacific on 28 November
+* (DONE) All: Try  [https://docs.google.com/document/d/1r2oOOOJo-X1rgDitxRaDOVY5jTClLYW9zRFNM3_9IjE/edit?usp=sharing docker demo prototype] (should be able to try in 10 min if you already have Docker installed on your system)  Let Bill know if anything is not clear.  
+* (DONE) Bill, Arnaud, Tanmay, Dan, Bruce, Tammy, Mathieu: Send to Bill & Nathalie the photo that you would like in the speaker slide, unless you are OK with us using your LinkedIn photo
+* (DONE) Nathalie & Bill to coordinate offline about LinkedIn post for Monday.
+* (DONE) Arnaud: Post questions to Dan about PR & see if need a live sync
+* (DONE) All: send pull requests to OpenAMP docs by EOD Monday 11/14
+* (DONE) All: review the PRs on docs before Wednesday's call 11/16
+* (DONE) Nathalie: Add 30 min prior to next week's call for doc scrub
 		
 == Notes ==
 * Tanmay update
@@ -482,17 +493,17 @@
 ** Mathieu for Q/A, not slides or demo
 ** Bruce TBD - Xilinx to discuss in meeting Thur morning
 	
-== Action items: ==
-* Bill will provide kernel config to Tanmay today
-* Arnaud: Send Bill your work title that should be in the speaker credits
-* Tanmay: Send Bill your work title that should be in the speaker credits
-* Dan: Send Bill your work title that should be in the speaker credits
-* Bruce (if decision is to have as speaker): Send Bill your work title that should be in the speaker credits
-* Tanmay can help Bruce change vrings size or location for System DT demo
-* Tammy: Send Bill instructions for doxygen.
-* Nathalie: Send calendar invitation for recording day
-* Nathalie: Send guidelines for recording (e.g. Audio) - DONE it's in the calendar invitation
-* Bruce/Tanmay to discuss tomorrow who will present System DT & Lopper and notify Bill ASAP
+== Actions: ==
+* (DONE) Bill will provide kernel config to Tanmay today
+* (DONE) Arnaud: Send Bill your work title that should be in the speaker credits
+* (DONE) Tanmay: Send Bill your work title that should be in the speaker credits
+* (DONE) Dan: Send Bill your work title that should be in the speaker credits
+* (DONE) Bruce (if decision is to have as speaker): Send Bill your work title that should be in the speaker credits
+* (DONE) Tanmay can help Bruce change vrings size or location for System DT demo
+* (DONE) Tammy: Send Bill instructions for doxygen.
+* (DONE) Nathalie: Send calendar invitation for recording day
+* (DONE) Nathalie: Send guidelines for recording (e.g. Audio) - DONE it's in the calendar invitation
+* (DONE) Bruce/Tanmay to discuss tomorrow who will present System DT & Lopper and notify Bill ASAP
 		
 == Notes: ==
 * Next week's call
@@ -595,16 +606,16 @@
 * Let's work on final blog post next week
 		
 == Action items ==
-* [DONE] Bill: Have been experimenting on Zephyr sample.  Will send suggestions later today.
-* [DONE] Bill: Will look at RPMsg util PR today
+* (DONE) Bill: Have been experimenting on Zephyr sample.  Will send suggestions later today.
+* (DONE) Bill: Will look at RPMsg util PR today
 * Arnaud to resend GitHub group invitation to Tammy
-* Arnaud: Have documentation from sprint for demo. Can update.  Demo is on 6.1 RC1 today.
-* Arnaud will send ST patch that's needed for demo
-* Bill: Will push to repo what Tammy already has
-* Dan to add bit more info on hypervisorless PR to help Arnaud's understanding
+* (DONE) Arnaud: Have documentation from sprint for demo. Can update.  Demo is on 6.1 RC1 today.
+* (DONE) Arnaud will send ST patch that's needed for demo
+* (DONE) Bill: Will push to repo what Tammy already has
+* (DONE) Dan to add bit more info on hypervisorless PR to help Arnaud's understanding
 * Tammy to look out for GitHub group invitation & join
-* Tammy will schedule a call to scrub the docs
-* All: Connect to Bill or Nathalie & Join the LinkedIn group
+* (DONE) Tammy will schedule a call to scrub the docs
+* (DONE) All: Connect to Bill or Nathalie & Join the LinkedIn group
 		
 == Notes ==
 * Nathalie: Does Bill want to mention the webinar blurb?
@@ -730,12 +741,12 @@
 * System DT scope will be for user to be able to quickly try updating the YAML file and see the result in the Linux DT & RTOS header files.  Defer working on Yocto instructions.
 * OK to not check in HTML documentation if Readthedocs will automatically render everything for the user
 
-== Action items ==
-* Bill to highlight to Tanmay: Dan's example in Discord where he delivers DTS Instead of DTB
-* Nathalie: Add Bruce to meeting series
-* Tanmay: Point Bruce to materials for getting started
-* Nathalie: Set up internal 1h call on what parts to bring into System DT demo mid-next week (Stefano, Ben, Bruce, Tomas, Tanmay, Arun)
-* Tammy: Commit the ugly stuff to the doc repo now so Bill can start looking at mechanics
+== Actions ==
+* (DONE) Bill to highlight to Tanmay: Dan's example in Discord where he delivers DTS Instead of DTB
+* (DONE) Nathalie: Add Bruce to meeting series
+* (DONE) Tanmay: Point Bruce to materials for getting started
+* (DONE) Nathalie: Set up internal 1h call on what parts to bring into System DT demo mid-next week (Stefano, Ben, Bruce, Tomas, Tanmay, Arun)
+* (DONE) Tammy: Commit the ugly stuff to the doc repo now so Bill can start looking at mechanics
 * Other actions captured as tasks in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing tracking sheet] (access limited)
 
 == Notes ==
@@ -815,9 +826,9 @@
 * Targeting Tue Dec 13 
 * Let's get OpenAMP channels set up on Linaro Discord
 
-== Action items ==
-* Tom to set up Discord & send invitations
-* Bill to find out how far in advance the Events team wants the pre-recorded materials
+== Actions ==
+* (DONE) Tom to set up Discord & send invitations
+* (DONE) Bill to find out how far in advance the Events team wants the pre-recorded materials
 * Other actions tracked in the webinar tracking spreadsheet
 
 == Notes ==
@@ -884,10 +895,10 @@
 == Action items ==
 * Arnaud to add comments to Bill's [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing repos spreadsheet]
 * Bill to share the repos spreadsheet with Ed & ask him to provide comments
-* Tanmay will include license file in next pull request
-* Nathalie: Look at website to see what I did about the openamp.github.io
-* [DONE] Bill: Send examples of good, simple Sphinx-based projects
-* Bill to look for example of how to extend West manifest & send
+* (DONE) Tanmay will include license file in next pull request
+* (DONE) Nathalie: Look at website to see what I did about the openamp.github.io
+* (DONE) Bill: Send examples of good, simple Sphinx-based projects
+* (DONE) Bill to look for example of how to extend West manifest & send
 
 == Notes ==
 * Tanmay: System DT discussion
@@ -998,12 +1009,12 @@
 * Discussions related to new task tracking sheet
 	
 == Action items ==
-* All: By next Tuesday: Please go through [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] and update your task status (e.g. what's In Progress) so that the burn-up chart can give us a sense of our trajectory to reach the finish line
-* Tammy: (added as a task to the sheet) Research if linking subdirs of another repo into doc repo could work in GitHub
-* Arnaud: (added as a task to the sheet) Connect openamp-system-reference repo to RP mailing list for automated notifications
+* (DONE) All: By next Tuesday: Please go through [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] and update your task status (e.g. what's In Progress) so that the burn-up chart can give us a sense of our trajectory to reach the finish line
+* (DONE) Tammy: (added as a task to the sheet) Research if linking subdirs of another repo into doc repo could work in GitHub
+* (DONE) Arnaud: (added as a task to the sheet) Connect openamp-system-reference repo to RP mailing list for automated notifications
 * Tanmay will write to mailing list about moving source code from meta-openamp layer to open-amp library repo
 * Tanmay write to mailing list about: Will the openamp-system-reference repo contain bitbake recipes and what else would live there?
-* Bill: Update [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] with any specific tasks for "Upstream builds & CI demo" category
+* (OBSOLETE) Bill: Update [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] with any specific tasks for "Upstream builds & CI demo" category
 		
 == Notes:  ==
 * [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet]
@@ -1043,10 +1054,10 @@
 == Decisions / conclusions ==
 * Insufficient team bandwidth for a focused sprint prior to the webinar.  Let's meet weekly to ensure momentum.
 
-== Action items ==
-* Nathalie: Update the meetings to weekly until Nov (Dan has conflict in 1st half hour in alternating weeks)
-* Tanmay: Set up a call with Bill, Tanmay, Bruce, Mark, Ben on System DT for Nov webinar
-* Tammy to do a quick survey of existing documentation & start email thread on what could go into read-the-docs format prior to November webinar
+== Actions ==
+* (DONE) Nathalie: Update the meetings to weekly until Nov (Dan has conflict in 1st half hour in alternating weeks)
+* (DONE) Tanmay: Set up a call with Bill, Tanmay, Bruce, Mark, Ben on System DT for Nov webinar
+* (DONE) Tammy to do a quick survey of existing documentation & start email thread on what could go into read-the-docs format prior to November webinar
 
 == Notes ==
 * Should we have a sprint?
@@ -1176,7 +1187,7 @@
 == Action items ==
 * Arnaud: Check if ST has parts w/ hard-wired Ethernet.
 * Bill: ask if others in Linaro know more on Zephyr certification project status.
-* Nathalie: Send email to Board when we should meet again & put social channels on the agenda
+* (DONE) Nathalie: Send email to Board when we should meet again & put social channels on the agenda
 * Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
 		
 == Notes ==
@@ -1273,8 +1284,8 @@
 == Agenda: ==
 * Meeting scheduling
 * Individual updates
-== Action items: ==
-* Nathalie: Cancel July 20 call
+== Actions: ==
+* (DONE) Nathalie: Cancel July 20 call
 == Notes: ==
 * Let's cancel July 20 & then resume on Aug 3.  
 ** Let's NOT shift by a week because that would produce a recurring conflict on Dan's side
@@ -1297,7 +1308,7 @@
 == Action items ==
 * Arnaud can try to modify his CI to try submodule, to see how easy to work with it
 * Bill will experiment Zephyr integration idea with West
-* Bill to post comments to mailing list on rpmsg low control, probably next week
+* Bill to post comments to mailing list on rpmsg flow control, probably next week
 == Notes ==
 * OpenAMP integration in Zephyr
 ** Marti Bolivar email
@@ -1365,11 +1376,11 @@
 ==  Decisions ==
 * If Arnaud, Dan, Bill & Jaxson want to meet to discuss virtio, they can set up a topic-specific call that is more friendly to China time zone & omit the Pacific time zone folks
 ==  Action items ==
-* Nathalie: Need to check lead time for expedite on KR260
-* Nathalie: Check w/ Michal about if ZCU102 vs. KR260 makes more sense
+* (DONE) Nathalie: Need to check lead time for expedite on KR260
+* (DONE) Nathalie: Check w/ Michal about if ZCU102 vs. KR260 makes more sense
 * Jaxson: Check w/ manager if have bandwidth to work on block device.
 * Bill to start an email thread w/ Jaxson & Arm folks, and Jaxson will drive discussion on Arm side
-* Nathalie: Push next call to 29th
+* (DONE) Nathalie: Push next call to 29th
 ==  Notes ==
 * Meta-openamp
 ** Mark looked at it quickly -  no obvious problems.  Hopefully next week between ELC sessions to look in more detail. Otherwise after ELC.  Stretch goal: Friday
@@ -1636,7 +1647,7 @@
 * (DONE) Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
 * (DONE) Bill: Publish updates to repo (just got ST part working today)
 * Tanmay: Write up which layers are included & which machine name & target
-* (In progress) Arnaud: Look at Bill's repo w/ different manifests.
+* (DONE) Arnaud: Look at Bill's repo w/ different manifests.
 * (DONE) Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
 ==  Notes ==
 * Updates
@@ -3580,14 +3591,14 @@ Individual updates
 * Which tag/SHA for Xilinx QEMU? v2021.1 tag
 * OK to diverge initially so everyone gets to initial echo demo. Then can look at how to try to converge quickly.
 		
-==  Action items ==
+==  Actions ==
 * (DONE) Nathalie: File request to get openamp-system-reference mailing list created
 * (DONE) Arnaud: Create GitHub repo openamp-system-reference
 * (DONE) Arnaud: Send Nathalie email account for accessing Google for work
 * (DONE) Nathalie: Use Tanmay's Linaro email to share the Google Drive folder with him
 * (DONE) Etsam, Kumar, Bill: to come up with what they would like to work on & what their dependencies are & timeframe of availability
-* Kumar: Creating Ubuntu 20.04 Docker image
-* Tanmay to find out if we can point Kumar to pre-builts to integrate into Docker repo
+* (DONE) Bill: Creating Ubuntu 20.04 Docker image
+* (DONE) Tanmay to find out if we can point to pre-builts to integrate into Docker repo
 * (DONE) Tanmay: Look at what Xilinx has wrt RPMsg char & discuss w/ Wendy - Tanmay discussed w/ Ben & Sergei: Xilinx is using RPMSG char driver and Ben and Sergei will see how Arnaud’s upstream patches affects Xilinx use cases.
 * (DONE) Bill: To be an "OpenAMP implementation" what are you supposed to support? - ask Bill to bring up in openamp-rp group (as part of which way of doing RPMsg discussion) - this is in brainstorm checklist
 	
