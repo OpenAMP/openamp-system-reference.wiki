@@ -1,3 +1,65 @@
+= 2022-12-14 =
+== Attended  ==
+* Tammy, Tomas, Arnaud, Tanmay, Nathalie, Dan
+== Agenda ==
+* Key learnings / retrospective on Tuesday’s webinar
+* Next steps for System Reference WG
+* Call frequency going forward for System Reference WG
+== Decisions/Conclusions ==
+* Webinar outcome positive & lays a good foundation to seek more involvement
+== Action items ==
+* Nathalie: Ask Linaro Events what attendee info is possible to share with us, if we are interested in making contact
+* (DONE) Nathalie, Tanmay: Check if YouTube comments are enabled for [https://www.youtube.com/watch?v=bKhZIAt4DkI our webinar video]
+** Yes, they are enabled
+* Tammy: ask Marketing manager to see what he thinks about Nucleus binary download for demo
+* Dan: ask WR about binary SDK support for smaller target like R5 on ZCU102
+* (DONE) Nathalie: Compile brainstorm ideas for next steps into a Google Doc and share for adding to it & discussing in January
+** [https://docs.google.com/document/d/19Bpss2PHw8xavpviWZ1vu45hxrIbBG8mSSgKhrE-ZLM/edit?usp=sharing Doc is here] (access limited to WG members)
+== Notes ==
+* Retrospective: What went well? 
+** Nathalie: Good attendee turnout & interest.
+** Dan:
+*** Editing: Flowed & was easy to watch
+*** Questions: Good that we were able to steer towards OpenAMP, instead of niche technical deep dive
+** Tomas: Can we find out more about the ppl who were engaged & asked lots of Qs?
+*** Nathalie: Can ask Linaro Events what is possible to share with us to make contact. GDPR may limit.
+*** Tomas: One did join mailing list
+*** Nathalie: Some joined Discord
+*** Arnaud: Someone also looked at docs & gave some feedback.  Expect will see some more feedback over next few weeks.
+** Tanmay: Do we keep the YouTube comments enabled/disabled?
+*** Had received no questions/comments in the YouTube livestream chat
+** Tanmay: Thanks to Tammy. Docs really well indexed, easy to list everything in a standardized way
+*** Arnaud: Agree. Thanks to Tammy. 
+* Retrospective: What could have gone better?
+** For a couple of us: remembering to turn on camera
+** Destination of messages in Zoom chat sometimes got mixed up (DM vs. everyone)
+* Tanmay: What is the cadence of presentations?
+** Nathalie: Have targeted Linaro Connects before, this year we had a one-off b/c no event.
+** Arnaud: Should ask Bill if he has any HPP objectives in Linaro for presenting
+* Next steps for System Reference WG
+** Tomas: Device Trees: Bruce discovered ways we can use it better in Yocto.  There's some cleanup to do around that to make it more usable for non-Xilinx folks.
+** Tanmay: Would like to provide steps to run on KV260.  The images are tested on KV260, but not documented.  Not sure where the images should be provided - can discuss when Bill is available.
+** Tomas: How much have we done with Zephyr on R5 on Xilinx boards?
+** Tanmay: Zephyr basic demo hello world is working.  RPMsg not there.  Internal to Xilinx, we just have FreeRTOS & bare metal.  Remoteproc part of driver is upstream.  Once RPMsg part of driver is upstream, that will provide standardized way for us to port to Zephyr.
+** Tomas: Would be powerful to be able to demo same on ST & Xilinx boards.  If we can get renewed engagement by NXP, maybe their HW.
+** Arnaud: No blocking point to have my system reference demo on ST, Xilinx & NXP.  Just need to implement machine part in Zephyr.  Can advise on how to achieve.
+** Dan: Infrastructure for notifications on ZCU102 is in hypervisorless virtio setup in Zephyr.  Had to support some functionality of mailbox IPI controller.  Part of that is reusable & in our fork of Zephyr.
+** Tomas: Would be cool to show it's not just for OSS, but also VxWorks & Nucleus.  VxWorks has open download.  Does Nucleus have open download?
+** Tammy: We don't have a binary download, just an evaluation via sales channel.  Could ask Marketing manager to see what he thinks.
+** Tomas: Even if it was binary for a couple boards & binaries for libraries, then with open source 
+** Tammy: We do use our own tools in the packaging of ELF & DT, so might require distributing the tool.
+** Dan: VxWorks has binary SDK.  Could try to talk them into supporting a smaller target (e.g. R5 in ZCU102 board) and make part of similar setup that Bill showed with PetaLinux on A53, that could be showed on its own on ZCU102 board or QEMU.  Could pitch it to them.
+** Tomas: Think it could be good PR for both OpenAMP & the respective operating systems
+** Tomas: When is a good time to get a Xen example?  Think this can also help us uncover issues on the big cores.
+** Tanmay: Demo to confirm someone has ported OpenAMP to their platform correctly.  Same sources, except for platform-specific info.
+** Nathalie: Create a Google doc & share
+* Call frequency going forward for System Reference WG
+** Cancel next week
+** Let's pick up on 18th - single meeting & we can discuss the series at that time
+* Congrats on a productive several months, really great work!
+
+
+
 = 2022-12-07 =
 == Attended ==
 * Tammy, Bill, Tomas, Dan, Nathalie, Arnaud, Tanmay, Bruce, Ben
