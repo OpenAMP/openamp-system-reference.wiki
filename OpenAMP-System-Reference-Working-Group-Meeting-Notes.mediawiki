@@ -1,3 +1,41 @@
+= 2023-01-18 =
+== Attended ==
+* Arnaud, Nathalie, Tanmay, Dan
+
+== Agenda ==
+* Nathalie: Scheduling 2023 meeting series
+* All: Discuss [https://docs.google.com/document/d/19Bpss2PHw8xavpviWZ1vu45hxrIbBG8mSSgKhrE-ZLM/edit?usp=sharing brainstorm list] on what makes sense to work on next
+
+== Decisions/conclusions ==
+* Let's start the meeting series next week, 1hr slot at the usual time
+
+== Action items ==
+* [DONE] Dan to send Tanmay link about mailbox 
+* Tanmay to share link to Xilinx GitHub for FreeRTOS on R5 example
+
+== Notes ==
+* Scheduling 2023 meeting series
+** Dan's conflict: If we start next week & go on 2 week cadence, it should be fine
+** Works for Arnaud & Tanmay
+* Discuss [https://docs.google.com/document/d/19Bpss2PHw8xavpviWZ1vu45hxrIbBG8mSSgKhrE-ZLM/edit?usp=sharing brainstorm list] on what makes sense to work on next
+** Added Tanmay's goal to the brainstorm list Google Doc for making Zephyr demo work on AMD Xilinx platform
+*** Dan: 
+**** https://github.com/OpenAMP/zephyr-openamp-staging/blob/virtio-exp/samples/virtio/hvl_net_rng_reloc/src/xlnx_ipi.c
+**** https://github.com/danmilea/hypervisorless_virtio_zcu102/tree/main/zephyr_r5
+** Arnaud mentioned the virtio convergence proposal.  Dan would like to see demo on HW instead of QEMU.  Also added notes on this to the brainstorm list Google Doc.
+* Bill presented slides created with ST & AMD Xilinx to Linaro TSC about creating blueline of convergence of virtio remoteproc implementation & virtio generic implementation for virtual machine
+** Related to the work that Dan started, to have something generic that works for both cases
+** Would like virtio working for both
+** With transport layer, Virtio MMIO
+** Also virtio client
+** Specification to add RPMsg
+** Linaro will discuss and get back to us
+** Likely will influence work in System Reference working group
+** Dan: Would like to provide demos that work on HW instead of QEMU
+** Arnaud will have an intern for 6 months to help on this work in March (communication between Linux & Zephyr)
+* Dan: Are there any other options for open source OS to run on R5 instead of Zephyr?
+** Tanmay: FreeRTOS is supported on R5.  Provide examples in PetaLinux that builds & runs with FreeRTOS.  Available on Xilinx GitHub.  Also bare metal, which is in OpenAMP repo.
+
 = 2022-12-14 =
 == Attended  ==
 * Tammy, Tomas, Arnaud, Tanmay, Nathalie, Dan
