@@ -1,3 +1,79 @@
+= 2023-02-08 =
+== Attended ==
+* Bill, Tomas, Hari, Dan, Tammy, Tanmay, Nathalie
+
+== Agenda ==
+* Linaro Connect CFP is March 1, so we should sketch BOF / demo proposal outline this call & finalize in our next call
+* Does the date for next TSC make sense?  Reasoning was to be able to discuss Virtio proposal after Linaro had a chance to discuss internally.  Also, Arnaud OOO on that date (but then Loic not available later in the poll, so would have to push out several weeks)
+* Tanmay: zephyr ipm driver for zynqmp platform. First draft is here: https://github.com/TanmayShah-xilinx/zephyr-openamp-staging/commit/064807297f332f9cd9f9dfb7b5a795c7170ea66a
+* Individual updates
+
+== Decisions/conclusions ==
+* Let's keep the TSC meeting date as-is
+* Tanmay can create the pull request and further discussion can happen there
+* Let's try to make an ongoing roadmap - quarter by quarter targets
+
+== Action items ==
+* Everyone: For next call: What does everyone want to get done in the next quarter?  Can refer to [https://docs.google.com/presentation/d/1QE0zyCxm54KoTDuWKS0Xh-mml3SneQjecDgQ1SWslJo/edit?usp=sharing Dec webinar future work slides] to seed your thinking.
+* Bill will start a BOF proposal slide deck w/ title & exec summary and send out for review later this week
+* Bill will send an email to the board list asking for any objections for the expenditure for Docker, readthedocs, and GitHub upgrade
+* Nathalie: Invite Stefano to TSC give an update on System DT, Bruce as back-up
+* Tanmay: Create pull request RFC for Zephyr IPM driver for ZynqMP with overlay for default UART change
+
+== Notes ==
+* Linaro Connect CFP BOF
+** Title & Description should be pretty easy
+** There is a place to drop slides - maybe PDF outline of what we're planning
+** List of co-presenters: Not huge list, but a couple names: Tomas, Bill, Arnaud?, Dan?
+** Bill will start a BOF proposal slide deck w/ title & exec summary and send out for review later this week
+* TSC date
+** Some internal discussions at Linaro have happened
+** Bill updated the presentation to v1.1 w/ more automotive context
+** Don't think resourcing will sort out in Feb
+** Mathieu can commit some time to review, would like to do more but not sure if that would be possible
+** RTOS execution resource in Zephyr context needs to be worked out
+** While Arnaud is not available, Loic is the voting member from ST and he responded as available on that date
+** Let's go ahead with the TSC date
+** Nathalie: Invite Stefano to TSC give an update on System DT, Bruce as back-up
+* Tanmay: Zephyr ipm driver
+** Trying to get system reference ZynqMP platform example
+** Found this driver was missing. Created basic version
+** Showed demo running
+** Printing physical data buffer directly
+** App code: Works fine when compiled for RPU0.  When compile for RPU1, firmware on RPU1 is crashing when call into Zephyr library.  Think some special linking is needed for RPU1 b/c code should not be accessing same memory region, need to figure out.
+** Will create pull request for code as-is to openamp-staging. Do we need to wait for RPU1 issue to be resolved?
+** Bill: Suggest to create the pull request so it's easy to find the work, mark as RFC.
+** Dan: Check the MPU if you can access that memory.  I had to move some of my text sections somewhere else & enlarge size of area that RPU able to access.  Default is 64MB & rest is protected.  Not sure what RPU1 address is…
+*** Dan: Do you have timer support, k_sleep?
+*** Tanmay: Yes
+*** Dan: Test if k_sleep works.  Could try busy wait version.
+*** Tanmay: Tried replacing w/ busy loop.  Still didn't get ipm_callback - doesn't seem to be registered w/ driver.  RPU can ping APU but callback not working for RPU1.
+*** Dan: Gut feeling is that it doesn't seem like memory access issue 
+*** Hari: In same cluster?
+*** Tanmay: Yes. Saw K3 R5. Is there Zephyr?
+*** Hari: There is interest, but not supported w/ RPMsg yet.
+*** Tanmay: Think this will work for Dan b/c have callback for RPU0
+** Tanmay: Where to create PR against?  
+*** Dan: Main of Zephyr, ideally upstream Zephyr.
+** Bill: Can't change the default UART for upstream Zephyr. Would have to create overlay.
+*** Tanmay: Create overlay for default UART change.
+** Tanmay: Should be OK for lockstep mode b/c don't use 2 RPUs
+** Bill: Linaro has an engineer working to create memory map for R5, which will help this a lot.  Think the IPI stuff here is good.
+** Tanmay: Made change in DTS for zynqmp-ipi, based on Linux DT bindings - not sure if should have these or leave it out of this patch.  Ideally this would be generated from System DT.
+*** Bill: System DT won't be upstream in near term, so need a solution before then.
+*** Tanmay: to create the pull request & we can discuss there
+* Bill update: Fixed the openamp GitHub billing ($5/mo). Looking to get Docker & readthedocs more official status
+** Bill will send an email to the board list asking for any objections for the expenditure for Docker, readthedocs, and GitHub upgrade
+* Tomas: December demo had some work that was rushed to make it work (e.g. DT + Yocto).  Do we have plan for next step for demo & list of what to fix up?
+** Bill:
+*** Not yet.  Good idea to start doing that.
+*** Presentation has next steps, so we can continue along those lines.
+*** Would be great to get TI & NXP in the next demo.
+** Tomas: Sometimes good to set a date and get ppl to sign up to shoot for that, so we have a roadmap that we can try to resource.
+** Bill: Instead of big bang demo, let's shoot for continuous roadmap.  Even goals per quarter would be appropriate.
+** For next call: What does everyone want to get done in the next quarter?  Can refer to [https://docs.google.com/presentation/d/1QE0zyCxm54KoTDuWKS0Xh-mml3SneQjecDgQ1SWslJo/edit?usp=sharing Dec webinar future work slides] to seed your thinking.
+
+
 = 2023-01-25 =
 == Attended ==
 * Dan, Tanmay, Tammy, Nathalie, Hari, Arnaud, Bill
