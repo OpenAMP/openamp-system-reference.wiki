@@ -1,3 +1,60 @@
+= 2023-02-22 =
+== Attended ==
+* Bruce, Tanmay, Dan, Nishanth, Nathalie, Tomas, Tammy, Bill, Hari
+== Agenda ==
+* What to work on by end of Q2?
+== Decisions/conclusions ==
+* Would be good to sync release of doc & lib for 2023.04.
+* Can discuss Google Summer of Code 2024 at end of this year
+== Action items ==
+* Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
+* Nathalie to reach out to NXP to figure out which calls they want to participate in
+* Nathalie: Put in calendar reminders for Google Summer of Code consideration
+== Notes ==
+* Remoteproc & RPMsg
+** Tanmay working on ZynqMP upstreaming.  Think this will complete in the next quarter.  There is the turnaround time to get Mathieu's feedback & then address it.
+*** Once RPMsg part is upstream, Tanmay can start upstreaming Zephyr part
+** Linaro is putting someone on Zephyr for these topics & they will start looking at ZynqMP
+** Multi Virtio devices is staged for this year 
+** RPMSg flow control: if someone gets motivated to tackle, then it may happen. Otherwise not prioritizing.
+* Other VirtIO devices
+** Linaro putting an additional engineer on implementing Virtio in OpenAMP libraries.  Need to figure out how to coordinate that w/ Dan's work, so that it doesn't all fall to Dan.  
+*** Let's align on specifics (e.g. what types of devices to go after)
+** Bill is working on description of work items for the virtio unification project
+*** Someone working on openamp libraries, testing it in Zephyr
+*** Include back-end implementation
+** In-kernel support would be a different resource, if it gets resourced.  TBD.
+* System DT
+** System DT used for OpenAMP parts of Yocto
+** System DT used for splitting things between Zephyr, baremetal, Linux, etc.  Some parts here could be simplified.
+*** Bruce: Simplification & make it more useful in not too distant future.  Likely to complete by end of Q2
+** DT comparison & verification will be used to test the further Yocto integration
+*** Currently adding functionality to map the address ranges, which is framework to get all that info & then it can be used for comparisons & verification
+*** Think building blocks will be there & put into sample assists
+*** TBD what interest will drive specific implementations
+* CI
+** Want something up & operational by end of Q2
+** Test coverage TBD, will evolve
+* Documentation
+** Before we make April release, Bill hopes to work on automation.  
+** Would be good to sync release of doc & lib for 2023.04.
+** Markup in some of the docs was not ideal.  Could fix it up to be more consistent, then the API reference guide could be more accurate.  Would like to see this happen for April release.
+*** Will require touching a lot of files in OpenAMP directory & decide on style on where to place (e.g. only in header files) -> The maintainers will have to decide when they want to accept it. 
+*** Tammy will see if can get some time before April to work on docs
+*** Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
+* Nishanth: Hari & I looking at Beagle AI64.  TBD if there is an intersection point.  A72, C7, C6, R5 heterogeneous system.  Considering another low-cost board that is simpler.
+** Bill: R5 are easiest target for demo.  Bringing in DSPs pulls in proprietary toolchain & RTOS support.
+** Nishanth: Looking at Zephyr for R5.  Bit early from demo perspective to step in.
+** Bill: Some of the demos just need R5, GICv2, GICv3, UART, which basic support is there for.
+* Nathalie to reach out to NXP to figure out which calls they want to participate in
+* Nishanth: Are we involved in any Google Summer of Code projects?  Starting conversation wrt Beagle.
+** Bill: Getting Zephyr ported to AI64 on R5 might be too small.  Maybe need some stretch goals.
+** Nishanth: Looking at some other heterogeneous type projects.
+** Bill: We haven't done that before, but can consider for 2024.
+** Nishanth: We started planning for it in January.  Early Feb is deadline for foundations to present their proposals.  Then project acceptance deadline is coming up in a few weeks.
+** Nathalie: Put in calendar reminders for Google Summer of Code consideration
+
+
 = 2023-02-08 =
 == Attended ==
 * Bill, Tomas, Hari, Dan, Tammy, Tanmay, Nathalie
