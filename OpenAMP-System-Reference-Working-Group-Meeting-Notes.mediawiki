@@ -1,3 +1,68 @@
+= 2023-03-08 = 
+== Attended ==
+* Bill, Dan, Nathalie, Arnaud, Hari, Tammy
+== Agenda ==
+* Should we break out the virtio discussion to another call w/ the new Linaro virtio resource?
+* Linaro Connect: 
+** Who submitted for the CFP & what topics?
+*** Bill: OpenAMP BOF (Birds Of a Feather)
+*** Arnaud: management of the coprocessor firmware in OP-TEE
+** Any updates on who is able to attend Connect?
+** Should we plan F2F or sprint?
+* Individual updates on OpenAMP System Reference-related work
+== Decisions/conclusions ==
+* No official "demo day"/"demo hours" at Connect, so may end up joining a demo room during hacking time
+* Split virtio technical discussion into a separate call (but hold off on inviting Arnaud's intern for now)
+== Action items ==
+* Hari to check with Nishanth if TI is approved for Linaro Connect
+* Nathalie: Start thread on email regarding OpenAMP F2F at Linaro Connect
+* Nathalie: Reach out to NXP OpenAMP folks to see if they are attending Linaro Connect
+== Notes ==
+* Virtio breakout w/ new Linaro resource?
+** Dan: Interested, let's use another slot. Cadence should be based on how much updates. Let's start w/ kick-off w/ intro & plans.  Free next week at 8:30PT (due to daylight async w/ Europe)
+** Arnaud intersted & available next week
+** Bill will schedule for 9:30am PT next Wed
+* Linaro connect submissions
+** BOF: Open discussion session
+*** Requested longer slot (40min)
+*** 15min: Short intro about what HPP & OpenAMP, point ppl to the Dec webinar materials + Status update of where we are at
+*** 25min: Open discussion
+*** Official presenters: Can list those who know we're attending
+*** Android team will have BOF in hacking room instead of official slot.  This is an option for us if we get rejected.
+** No official demo time at connect - grass roots session being organized during hacking time (see the high-level schedule of time blocks on the [https://www.linaro.org/connect/ Connect page])
+** Dan will be attending
+** Hari to check with Nishanth if TI is approved for Linaro Connect
+** Tammy's request did not get approved
+** Arnaud's session: ST work to capability to authenticate coprocessor FW w/ OP-TEE
+*** Plan to start the upstreaming of this work
+*** Trying to do in a generic way & would like to get feedback
+*** Linux & OP-TEE maintainer can get some intro, so will need to synchronize both
+** Detailed schedule publish 3/15. Rough outline schedule
+** F2F:
+*** Bill & Arnaud available Tue
+*** Or session during hacking time
+*** Nathalie: Start thread on email regarding OpenAMP F2F at Linaro Connect
+*** Nathalie: Reach out to NXP OpenAMP folks to see if they are attending Linaro Connect
+* Bill update
+** Refreshing the demos. Trying to make the container work on Arm-based Mac (Arm native, Double emulation does work)
+** Looking at builds
+** Linaro working on Jailhouse & running Zephyr in Jailhouse on QEMU and KV260.  Had started the work when NXP was asking for it.  Will look at doing same thing for Xen.  
+** Goal: OpenAMP working for Linux in a Xen guest as base. Also useful for the virtio work.
+* Arnaud update:
+** Have an intern starting on virtio MMIO: Address virtio IIC with virtio MMIO between main & co-processor.  Looking at using virtio MMIO in remote processor context.
+** Bill: Should we invite ST intern to virtio call?
+** Arnaud: Not yet as just started.
+** Bill:
+*** Trying to write up the work we foresee doing as an SOW
+*** Will share w/ Arnaud & Dan & Stefano once it is drafted
+*** Will try to do before next Wed call
+** Arnaud: Virtio to be addressed in automotive group?
+** Bill: 2 projects
+*** Virtio unification in HPP: Got resourcing. Will decouple from automotive b/c not a high priority for automotive.
+*** Orka (Alex Benee from QEMU group): improve virtio for Xen using QEMU & Rust.  Not specifically looking at AMP
+
+
+
 = 2023-02-22 =
 == Attended ==
 * Bruce, Tanmay, Dan, Nishanth, Nathalie, Tomas, Tammy, Bill, Hari
