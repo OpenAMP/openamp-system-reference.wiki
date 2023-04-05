@@ -1,3 +1,98 @@
+= 2023-04-05 =
+
+== Attended ==
+* Bill, Tammy, Dan, Nathalie, Nishanth, Bruce, Hari, Arnaud, Tanmay, 
+
+== Agenda ==
+* TI Platform
+* Arnaud, Tammy: April release topics (e.g. doc update)
+* Bill, Nathalie: OpenAMP BOF deck
+* Nathalie: Should we update OpenAMP governance page to reflect what we’ve established by the work the System Reference group has done (e.g. docs, CI)
+* Nathalie: Are there any tasks we want to track as a group (e.g. where there are interdependencies between devs) for Q2 work?  Any work from our webinar tracking sheet that we should continue tracking?
+* All: Individual updates
+
+== Decisions/conclusions ==
+* Let's track April - August tasks for now
+
+== Action items ==
+* Arnaud: Tammy can start with a couple files Pull Request & we can discuss on that concrete example
+* Bill can schedule a remote working session over Zoom for next week with Tammy, Arnaud, (Ed optional) 
+* Bill will polish up the deck & submit to Connect organizers so that it can be included in the schedule blurb
+* Nathalie, Bill, Arnaud to update [https://www.openampproject.org/governance/ OpenAMP Governance page] at Connect to reflect latest project status & practices
+* (DONE) Nathalie start a new System Reference tracking sheet til end of August & Nishanth to add a milestone for TI platform
+** [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing System Reference 2023 April to August Tracking Sheet]
+* Bill to share Jailhouse notes with Dan
+
+== Notes ==
+* TI platform
+** BeagleBone AI-64 or BeaglePlay
+*** AI-64 has many micro controllers, so would likely be the most interesting
+**** Google summer of code student
+**** Could generate video encode, decode, camera pipeline & would show lots of interesting communication w/ OpenAMP
+** Nishanth looking at AM62 platform w/ Rust
+*** M4 can showcase basic communication works
+*** Gets interesting from BeaglePlay perspective
+**** BP goes from within to outside the SOC for sensors.  To investigate if it adds value.
+**** BP has 1352 sensor & sensor gateway
+*** Shows that OpenAMP isn't just tied to C or Linux
+** To investigate: Can OpenAMP go beyond SoC?  Beagle guys have done their custom protocol on top of grey bus
+** Bill: Could be in scope for OpenAMP organization & project. Some discussion if RPMsg over mailbox could be in scope.
+** Bill: Was trying to push grey bus inside Linaro for convergence of Virtio IIC & GPIO, but they decided to go with Virtio IIC to keep it simple.  We're extending Virtio OpenAMP libs, so Virtio IIC would come into play as testcase.  Would be interesting to contrast w/ what Beagle is doing w/ grey bus.
+** Nishanth: Looks like lot of duplication, would be good to compare notes.
+* Docs update
+** Tammy needs input on ticket [https://github.com/OpenAMP/open-amp/issues/477 #477] from Ed & Bill wrt API 
+*** Bill: Looks like most of this effort is in OpenAMP library?
+*** Tammy: Correct, haven't looked at Libmetal yet
+*** Arnaud: Tammy can start with a couple files Pull Request & we can discuss on that concrete example
+*** Bill can schedule a remote working session over Zoom for next week with Tammy, Arnaud, (Ed optional) 
+*** Code freeze is 4/15, but documentation can be accepted later
+** Bill: Looked into GitHub Action & Readthedocs automation & Breathe.  
+*** Think you can add Breathe annotations, but the only required are the ones for TOC, which wouldn't be too much work
+*** Will give Breathe another shot.
+*** If that doesn't work, will back up to seeing if Readthedocs can build it
+*** If that doesn't work, will back up to GitHub Action
+*** Tammy: Tried Breathe, but wasn't successful.
+*** Bill: Breathe is already integrated on Readthedocs servers.  Think if we put it in the config, it will run for us & convert into XML that could be consumed by Sphinx.  TBD If will change the formatting.
+*** Tammy: OK if it changes the formatting
+*** Bill: Targeting to have something working in automation by end of next week
+* [https://docs.google.com/presentation/d/1dKGGgLGFWYTeS_pJ4HBqPB1fwq2070-KzoSjCEfECPQ/edit?usp=share_link OpenAMP BOF slides]
+** Bill will polish up the deck & submit to Connect organizers so that it can be included in the schedule blurb
+* Nathalie, Bill, Arnaud to update [https://www.openampproject.org/governance/ OpenAMP Governance page] at Connect to reflect latest project status & practices
+* Nathalie start a new System Reference tracking sheet til end of August & Nishanth to add a milestone for TI platform
+* Individual updates
+** Bill: 
+*** We have jailhouse working on ZCU102. GIC demo runs & Zephyr on A53 runs. 
+*** Thinking about adding that when re-spin OpenAMP Docker image.
+*** Jailhouse has a lot of things that weren't upstream 5yrs ago & still not upstream yet :(
+*** Nishanth: Had upstreamed GIC code to Jailhouse master on TI boards 
+*** Bill: They are still using 5.10 for CI. Found their 5.15 kernel
+*** Bill to share Jailhouse notes with Dan
+** Arnaud: 
+*** Preparing presentation for Connect & will have a board that could demo with during BOF
+*** Bill: Let's encourage folks to join the first hour, including the demo.  2nd hour will be an OpenAMP F2F meeting.  Timing is flexible.
+*** Intern working on Virtio MMIO: Started to modify some code to add mgmt of mailbox for notification to allocate some space for IPC.  Can start FW on coprocessor & probe the Virtio IIC on Linux.  Next, have to try Dan's work to extend for Virtio IIC.
+*** Bill: Hardcoding the features & queue sizes?
+*** Arnaud: Added shared memory space for virtio MMIO & put address in Linux DT & fill the virtio MMIO when we load the FW. Then virtio MMIO can detect that it's on Virtio IIC & probe the driver.  In remoteproc we parse the child node to find virtio MMIO.  He should start to work on OpenAMP part this month.  For now, wrap everything in Zephyr to enable part of the protocol.
+*** Can give more details in dedicated virtio call next week
+** Tanmay
+*** Debugging Zephyr
+*** Xilinx RPMsg driver is upstream now. Patch is accepted for next branch & likely in next release.
+*** Need to work on attach/detach feature & will upstream later.
+*** Remoteproc is working & RPMsg is working
+*** Bill: Marked the story for RPMsg in Jira as done & will close the epic when the 6.4 kernel is released with that support.  We can open a new card for attach/detach.
+** Nishanth
+*** Trying to get Rust working. Looked at libmetal in Rust. Is anyone interested in formalizing it?  Someone had worked on it 2 yrs back & abandoned it.  Should it go into Rust or OpenAMP repo?
+*** Full Rust implementation of libmetal. Not sure if that will lead to OpenAMP library as well.
+*** Bill: Expect the libs will evolve a lot over next 2 years. Understand desire for a pure Rust, but it will be playing catch-up for next 2 years. Have you considered wrapping?
+*** Nishanth: Can shim, but could probably done in pure Rust implementation.  Can see how it goes.  Is anyone else looking at it?
+*** Bill: No one has
+** Tammy: Update given during docs topic
+** Dan: Plan to resurrect VxWorks on R5 cores on ZCU102 w/ OpenAMP support w/ goal to release binary SDK to run VxWorks instead of Zephyr in hypervisorless virtio setup
+** Hari: Trying to refactor R5 driver
+** TI coming to Connect? John will represent & will touch base w/ OpenAMP
+
+
+
 = 2023-03-22 =
 == Attended  ==
 * Bruce, Tomas, Bill, Dan, Arnaud, Tammy, Tanmay, Nathalie
