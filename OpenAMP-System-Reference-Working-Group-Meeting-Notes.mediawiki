@@ -15,7 +15,7 @@
 * (DONE) Nathalie, Tanmay: Check if YouTube comments are enabled for [https://www.youtube.com/watch?v=bKhZIAt4DkI our webinar video]
 ** Yes, they are enabled
 * Tammy: ask Marketing manager to see what he thinks about Nucleus binary download for demo
-* Dan: ask WR about binary SDK support for smaller target like R5 on ZCU102
+* (IN PROGRESS) Dan: ask WR about binary SDK support for smaller target like R5 on ZCU102
 * (DONE) Nathalie: Compile brainstorm ideas for next steps into a Google Doc and share for adding to it & discussing in January
 ** [https://docs.google.com/document/d/19Bpss2PHw8xavpviWZ1vu45hxrIbBG8mSSgKhrE-ZLM/edit?usp=sharing Doc is here] (access limited to WG members)
 == Notes ==
@@ -79,7 +79,7 @@
 == Action items ==
 * Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
 ** https://github.com/OpenAMP/open-amp/pull/452
-* Dan to try out demo4 shortcut in demo-lite
+* (DONE) Dan to try out demo4 shortcut in demo-lite
 * (DONE) Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo.  
 ** https://github.com/OpenAMP/openamp-docs/pull/10
 * Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
@@ -1253,7 +1253,7 @@
 * Arnaud: Check if ST has parts w/ hard-wired Ethernet.
 * Bill: ask if others in Linaro know more on Zephyr certification project status.
 * (DONE) Nathalie: Send email to Board when we should meet again & put social channels on the agenda
-* Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
+* (DONE) Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
 		
 == Notes ==
 * Bill update
@@ -1957,8 +1957,8 @@ Individual updates
 * Dan's Zephyr dev talk would be early June, if accepted & WR agrees to send him
 * Nathalie OOO next Wed, team will still meet.  Tomas & Tanmay are alternate hosts.
 
-==  Action Items ==
-* Dan: Ask WR if can change license from Apache to BSD to match OpenAMP
+==  Actions ==
+* (DONE) Dan: Ask WR if can change license from Apache to BSD to match OpenAMP
 * (DONE) Bill will summarize the plan for OpenAMP TSC
 
 ==  Notes ==
