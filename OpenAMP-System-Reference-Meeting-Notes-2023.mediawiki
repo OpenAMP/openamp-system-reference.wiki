@@ -23,8 +23,8 @@
 * Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR?
 * Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
 * Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build
-* Bill, Dan & Arnaud to coordinate for Tue on Discord
-* Nathalie: Cancel May 3 call
+* (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
+* (DONE) Nathalie: Cancel May 3 call
 * Tammy to review & comment on checkpatch PR
 * Arnaud to discuss w/ intern if should add him to the OpenAMP Discord
 	
@@ -604,7 +604,7 @@
 * Let's start the meeting series next week, 1hr slot at the usual time
 
 == Action items ==
-* [DONE] Dan to send Tanmay link about mailbox 
+* (DONE) Dan to send Tanmay link about mailbox 
 * Tanmay to share link to Xilinx GitHub for FreeRTOS on R5 example
 
 == Notes ==
