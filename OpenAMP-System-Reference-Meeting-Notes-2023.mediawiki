@@ -1,3 +1,52 @@
+= 2023-05-17 =
+
+== Attended ==
+* Tammy, Tanmay, Tomas, Nathalie, Dan, Hari
+
+== Agenda ==
+* Recap from Linaro Connect
+* OpenAMP April release: Anything to discuss about post-release System Reference items?
+* Individual updates
+* Update task tracking: https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing
+
+== Notes ==
+* Recap from Linaro Connect
+** BOF: Not big quantity (the after lunch slot :P), but high quality attendance
+*** Good engagement from Arm & TI 
+** Tomas: 
+*** Lot more focus on automotive & embedded than previous years
+*** OpenAMP being mentioned left & right in Blueprints, so we have more visibility now
+*** Linaro Connect was sold out, so that was good.
+*** Good to be back.  Valuable F2F discussions.
+** Dan:
+*** Like the engagement from the non-OpenAMP ppl who are now interested in OpenAMP
+*** Discussed plans w/ Bill & Arnaud for enhancing virtio support in libopenamp
+**** Have both back-end & front-end support in libopenamp
+**** Touched on possibility of rewriting libmetal in Rust.  Would be a stretch goal.
+** Tomas:
+*** Arm group didn't know about a lot of the stuff we are doing & very interested in OpenAMP work.
+** Nathalie:
+*** I will be reaching out this week to 1 of them who will be participating in our calls, to get him on the mailing lists.
+* Individual updates
+** Tanmay: Porting Arnaud's demo to Xilinx platform is still work in progress.
+** Dan: Working on a plan to merge the virtio-exp branch into main.  Most comments are related to source layout.  WIP.
+** Tammy: No update.
+** Hari: No update.  Had to work on internal issues.
+* Task tracking updated
+** Tanmay is working on RPMsg in U-Boot, so has not had a chance to continue on 10
+** Tammy has updated the headers for 12
+** Dan has no status changes
+* Tammy: Is Rust a new idea for OpenAMP?
+** Dan: It keeps being brought up.
+** Tammy: Know Rust is supported by Zephyr.  Is it gaining popularity in multicore, or just in general?
+** Dan: Rust is very popular among Linaro engineers, visible on Linaro Connect agenda.  Think everyone will eventually have to learn it.  Currently not big fan.
+** Tomas: 
+*** Linux took a decision that they are starting to accept Rust drivers into kernel, so that was a big boost for Rust language.  
+*** Linaro also has a Rust training for Linaro members.  They have some projects around virtio where they are implementing w/ Rust VMM.  
+*** Rust is definitely a safer language.  Concern about Rust adding too many modern concepts - maybe OK for a language, but not ideal for safe language.  
+*** Interesting, but not big fan after prelim reading.
+		
+
 = 2023-04-19 =
 
 == Attended ==
