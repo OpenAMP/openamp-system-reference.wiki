@@ -1,3 +1,73 @@
+= 2023-05-31 =
+== Attended ==
+* Tammy, Bill, Dan, Tomas, Arnaud, Nathalie, Tanmay
+
+== Agenda ==
+* Post-OpenAMP April release: Anything to discuss about post-release System Reference items?
+* We have various efforts happening in parallel in the [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing task tracking].  Is there a milestone we want to try to converge to, like the October OpenAMP release or maybe another webinar in Q4?
+* Individual updates
+
+== Decisions/conclusions ==
+* Let's revisit in September if we should have a webinar at the end of the year
+* April OpenAMP release outstanding items:
+** Docs targeting June
+** Meta-openamp to build - need someone who can work on it
+* Tasks for next milestones have been added to the [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing task tracking]
+
+== Action items ==
+* Nathalie: Look at previous conversation w/ NXP and see what discussions we can get started wrt System Reference
+* Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
+* Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
+* Bill to add Tanmay to the Virtio system reference call to sync about Zephyr ZynqMP development
+
+== Notes ==
+* Converging parallel efforts towards a milestone
+** Nathalie: What does it make sense to target for Oct release or maybe another Q4 webinar?
+** Bill: Would like Oct release & EOY milestone, whether or not we have another webinar. Would also like an earlier milestone than Oct.
+** Arnaud: No strong opinion. Would like to have something for virtio in Oct release.  Maybe can decide in ~September if we should have another webinar.
+** Bill: Think we should plan for a roll-up demo, whether or not we have a webinar, to put together everything we accomplished in the year.
+** Tomas: Agree we should have a roll-up & virtio demo is a great idea.  Will depend on what can be done up to that point.
+** Bill: Some important tasks missing from the tracking sheet.  We have Linaro Jira for a lot of things, so don't want to duplicate too much.  
+*** Think we should have a milestone for NXP platform
+** Arnaud: Can aim to present work on Virtio MMIO feasible w/ co-processor -> tracked in Linaro Jira
+** Bill: Took a first swag at a roadmap before Connect: 
+*** https://linaro.atlassian.net/wiki/spaces/HPP/overview#Roadmap
+*** Would like Virtio demo in Oct release tracked in the sheet -> added some tasks for Bill
+*** Ivshmem = IV Shared Memory
+* Getting NXP involved w/ system reference
+** Nathalie: This call time is very late for China participants.  Would probably have to figure out a subset call that is either China-Europe-EastCoastNA or China-North America.
+** Bill: 1 NXP person has been joining RP call consistently, which is 1 hr earlier (11pm for them).  System Reference would be midnight, which is harder.
+** Nathalie can look at previous conversation w/ NXP and see what we can get started wrt System Reference
+* Post-OpenAMP April release topics
+** Arnaud: What is target for 1st docs release?
+*** Bill will produce a version of the docs based on April tags, once his automation PR goes in (ETA June)
+** Bill: There's still meta-openamp work to define the recipes the build the 04 released version.  Not able to commit to doing that right now.  
+*** Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
+* Bill update
+** Will do the doc change later this week
+** Working w/ Felipe on dual QEMU IV shared mem w/ Zephyr on both sides & IV shared mem to connect the 2, Get the infra hooked up & run RPMsg to prove they work.
+*** Tackling RTOS-RTOS first
+*** Same setup can be used for Linux-RTOS
+*** Felipe will target OpenAMP System Reference repo.  Believe he won't need to change Zephyr repo.
+** Next: AMP Virtio, which will require changes.  
+** Would like Felipe to reproduce ST work on ST MP1 platform once he's done this task
+** Arnaud: Would be good to have [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board] that can measure things like temperature, pressure, to have a few devices on IIC bus. 
+** Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
+* Tanmay update
+** Working on U-Boot. Almost done. Will present at tomorrow's OpenAMP RP call. Mostly in U-Boot.  For openamp library changes, targeting Aug/Sept.
+** Arnaud: RPMsg configuration to be able to optimize the size of the buffer?  Xiaomi had proposed to add to RPMsg protocol to negotiate size of RPMsg buffers.
+*** Tanmay: May not happen as quickly, but it is in plan.
+*** Arnaud: October?
+*** Tanmay: Can't commit for October
+** Will continue working on Zephyr from this week
+** Bill: Felipe was able to add a rudimentary PR into current release for Zephyr to add platform support for KV260.  Should probably coordinate on Zephyr ZynqMP stuff.
+*** Bill to add Tanmay to the Virtio system reference call to sync about Zephyr ZynqMP development
+* Arnaud update
+** Started to upstream OP-TEE remoteproc
+** Intern continues to work on virtio MMIO
+
+
+
 = 2023-05-17 =
 
 == Attended ==
