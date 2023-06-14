@@ -236,7 +236,7 @@
 ** (DONE) Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
 ** Put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
 * (DONE) Bruce to hand off content to Bill to put in the main demo Docker container
-* Bill to accept Arnaud's doc PR
+* (DONE) Bill to accept Arnaud's doc PR
 * (DONE) Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
 * (DONE) Bill: OpenAMP DockerHub needs to get upgraded to $8/mo version from free version
 * Bill will look into: Is there a way to allow other ppl to log into that account?
