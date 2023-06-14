@@ -16,9 +16,9 @@
 
 == Action items ==
 * Nathalie: Look at previous conversation w/ NXP and see what discussions we can get started wrt System Reference
-* Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
-* Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
-* Bill to add Tanmay to the Virtio system reference call to sync about Zephyr ZynqMP development
+* (OBSOLETE) Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
+* (DONE) Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
+* (DONE) Bill to add Tanmay to the Virtio system reference call to sync about Zephyr ZynqMP development
 
 == Notes ==
 * Converging parallel efforts towards a milestone
@@ -140,7 +140,7 @@
 	
 == Action items ==
 * Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR?
-* Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
+* (OBSOLETE) Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
 * Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build
 * (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
 * (DONE) Nathalie: Cancel May 3 call
@@ -246,9 +246,9 @@
 
 == Action items ==
 * Arnaud: Tammy can start with a couple files Pull Request & we can discuss on that concrete example
-* Bill can schedule a remote working session over Zoom for next week with Tammy, Arnaud, (Ed optional) 
-* Bill will polish up the deck & submit to Connect organizers so that it can be included in the schedule blurb
-* Nathalie, Bill, Arnaud to update [https://www.openampproject.org/governance/ OpenAMP Governance page] at Connect to reflect latest project status & practices
+* (DONE) Bill can schedule a remote working session over Zoom for next week with Tammy, Arnaud, (Ed optional) 
+* (DONE) Bill will polish up the deck & submit to Connect organizers so that it can be included in the schedule blurb
+* (DONE) Nathalie, Bill, Arnaud to update [https://www.openampproject.org/governance/ OpenAMP Governance page] at Connect to reflect latest project status & practices
 * (DONE) Nathalie start a new System Reference tracking sheet til end of August & Nishanth to add a milestone for TI platform
 ** [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing System Reference 2023 April to August Tracking Sheet]
 * Bill to share Jailhouse notes with Dan
@@ -335,9 +335,9 @@
 * Goal is ~5 slides for 10 min of presentation as intro at BOF
 * Decision: Document only within header file
 == Action items ==
-* Bill will publish the notes & share the recording from the Virtio spin-off call
-* Bill to discuss w/ Mathieu about joining the AMP BOF
-* Bill & Arnaud to reply on doc data structures thread from Tammy
+* (DONE) Bill will publish the notes & share the recording from the Virtio spin-off call
+* (DONE) Bill to discuss w/ Mathieu about joining the AMP BOF
+* (DONE) Bill & Arnaud to reply on doc data structures thread from Tammy
 * Arnaud will look at Zephyr for what could be leveraged for automatic checking of pull requests for Doxygen-compatible comments
 * Nathalie: Make a copy of Dec deck & share to rest of group as editors
 ** [https://docs.google.com/presentation/d/1dKGGgLGFWYTeS_pJ4HBqPB1fwq2070-KzoSjCEfECPQ/edit?usp=share_link Here is the BOF deck working document]
@@ -519,7 +519,7 @@
 * Would be good to sync release of doc & lib for 2023.04.
 * Can discuss Google Summer of Code 2024 at end of this year
 == Action items ==
-* Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
+* (DONE) Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
 * Nathalie to reach out to NXP to figure out which calls they want to participate in
 * Nathalie: Put in calendar reminders for Google Summer of Code consideration
 == Notes ==
@@ -584,7 +584,7 @@
 
 == Action items ==
 * Everyone: For next call: What does everyone want to get done in the next quarter?  Can refer to [https://docs.google.com/presentation/d/1QE0zyCxm54KoTDuWKS0Xh-mml3SneQjecDgQ1SWslJo/edit?usp=sharing Dec webinar future work slides] to seed your thinking.
-* Bill will start a BOF proposal slide deck w/ title & exec summary and send out for review later this week
+* (DONE) Bill will start a BOF proposal slide deck w/ title & exec summary and send out for review later this week
 * Bill will send an email to the board list asking for any objections for the expenditure for Docker, readthedocs, and GitHub upgrade
 * Nathalie: Invite Stefano to TSC give an update on System DT, Bruce as back-up
 * Tanmay: Create pull request RFC for Zephyr IPM driver for ZynqMP with overlay for default UART change
@@ -660,9 +660,9 @@
 * Move over to Linaro server OpenAMP community Discord
 
 == Action items ==
-* Hari will check with Praneeth if could get travel budget
-* Bill will ask Linaro Events if the static link will generate stats or if we only track users landing on the resource page
-* Bill will ask Linaro Events if they will allow us to post the video on OpenAMP YouTube channel so that we can add a TOC
+* (OBSOLETE) Hari will check with Praneeth if could get travel budget
+* (DONE) Bill will ask Linaro Events if the static link will generate stats or if we only track users landing on the resource page
+* (DONE) Bill will ask Linaro Events if they will allow us to post the video on OpenAMP YouTube channel so that we can add a TOC
 * Nathalie to check the membership contract to see if assignees are required to attend Linaro Connect.
 * Nathalie to increase text that is hyperlinked to make it easier to see & explain how to download the slides from the resource page
 
