@@ -1,4 +1,5 @@
 = 2023 notes =
+To avoid breaking 2022 links & going past max page length:
 [[OpenAMP-System-Reference-Meeting-Notes-2023|OpenAMP System Reference Meeting Notes 2023]]
 
 = 2022-12-14 =
