@@ -1,3 +1,83 @@
+= 2023-06-14 =
+== Attended ==
+* Arnaud, Tanmay, Dan, Tammy, Nathalie, Bill, Tomas, Hari, Bruce
+== Agenda ==
+* With the bi-weekly System Reference Virtio calls, do we want to keep the 2-week cadence for the main System Reference call, or move to 4-week cadence?
+* Virtio update
+* Documentation status
+* NXP i.MX93? 2 Cortex-A55 and 1 CM33 
+* OpenAMP LinkedIn follower stats: Dec webinar vs. BOF
+* Q2/Q3 task tracking status
+* Individual updates
+== Decisions/conclusions ==
+* Keep this meeting series going
+* Webinars are better for recruiting new users of OpenAMP than BOF
+== Action items ==
+* Nathalie: Update the bi-weekly meeting series to 30 min
+* Nathalie: Check with NXP about upstream support of i.MX93
+* Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
+* Arnaud will ask intern to create branch without rpmsg part
+== Notes ==
+* With the bi-weekly System Reference Virtio calls, do we want to keep the 2-week cadence for the main System Reference call, or move to 4-week cadence?
+** Bill: Either way is OK.  There is work happening aside from Virtio.
+** Tomas: Could shorten to 30 min.  
+** Tanmay: 30 min good.
+** Dan can make the first 30 min
+** Arnaud: Can also cancel if nothing on agenda
+** Nathalie: Update the bi-weekly meeting series to 30 min
+* Bill: Virtio work update
+** 3 things going on:
+*** Dan is taking native virtio & isolating it & creating PRs.  This is the non-controversial part.  Others on OpenAMP PRs who are doing similar work.  Good way to pipecliean virtio in openamp library.
+*** Arnaud + intern are working on demo that have M4 as device being exposed to Linux (reverse of Dan's demo)
+*** Felipe from Linaro is taking 2 QEMU instances running A53 running Zephyr w/ IV shared memory between them.  Both sides of a virtio connection.  Getting the infrastructure up.  There are public slides: https://drive.google.com/file/d/1mFCiHxItcJzgWLNRfa37jBLitbu4Nvew/view
+** Arnaud: Xiaomi also has their own implementation.  Probably on NuttX OS.  They are involved in Dan's PR review.  
+* Bill: Documentation
+** Cleaned up & squashed commits for old PR before Connect & added README that Tammy suggested
+*** Tested in a clean Docker to verify it works
+*** Merged the PR
+*** Any issues can be addressed in another PR
+** GitHub Action that automatically bumps the submodule revisions (e.g. openamp library accepts something into main branch -> revision will get updated)
+** Opened an issue in doc repo as to do: Would be good if the OpenAMP PRs can generate reviewable docs
+** Want to put tag on: v2023.04.0 version
+*** If we get v2023.04.1 then can tag that & un-publish the .0 doc
+*** Process of publishing the tag is manual.  Might not be worth the effort to automate.
+* NXP i.MX93? 2 Cortex-A55 and 1 CM33 
+** Bill: The concerns would be price & upstream status.  $600 is not too high.  iMX.8 is about $500.
+** Nathalie: Check with NXP about upstream support of i.MX93
+* OpenAMP LinkedIn follower stats: Dec webinar vs. BOF
+** 24 of our 55 followers joined in Dec 2022
+** 3 in Apr/May and 2 of those are people already involved with the project
+** BOF also has a different connotation (ppl already involved). Webinar is more aimed at newbies.
+** Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
+** Webinar better for recruit
+** Arnaud: No spike in [https://star-history.com/#openamp/open-amp&openamp/libmetal&Date star history] with webinar, but seeing consistent increase in interest.  Libmetal has less interest than openamp library.
+* Tanmay: 
+** Had success in porting.  Arnaud's work has 3 demo parts.  Can run rpmessage plan sample.  Yet to test the other 2 - will do this week.  With new Zephyr R5 diver that I have written in a fork from Zephyr in openamp staging.  Should be able to upstream once driver is done b/c have solid example.  Currently in own repo.  Will create PR when all the demos are tested on QEMU.
+** Do we want to open a Linaro ticket for this work?
+** Bill: Yes.  Felipe & Kevin T. also want working on KV260 HW, but QEMU is 1st step.  They each have a KV260.
+** Tanmay: Will also test on KV260.
+* Bill: Does Hari know if Nishanth prefers AI64 vs BeaglePlay?
+** Hari: Intern trying on AI64 but not sure which way he leans.
+** Hari: Trying to get OpenAMP Libmetal working on AI64 & will be helping her on that.
+* Arnaud:
+** Provided code in GitHub for Bill & Felipe.  Should update w/ split between Zephyr & OpenAMP.  Need to check on intern's progress.
+** Bill: When 6.4 kernel comes out, would be good to rebase on top of that.  What do you think of doing a clean rebase?  What do you think of having a clean branch without rpmsg TTY?
+** Arnaud: Could split, but Virtio part is not clean enough yet.  Need to make usable in more generic way.  Was using 2 implementations to compare if rpmsg iic is working.
+** Arnaud will ask intern to create branch without rpmsg part
+* Bill: 
+** Rpmsg is working better this week.  Should be in shape for review this Friday.
+** Virtio serial is the next thing to do.  Due in July.
+*** device & driver both in Zephyr both on A53, communicating in AMP fashion
+* Dan
+** No updates on tracking sheet
+** Will reply to Arnaud's comments on PR by end of week. Will figure out how to use the other PR referenced there w/ reference for transports.
+** Arnaud: The split of the files for virtio mmio driver is OK for me.  Forgot to mention in the PR.
+* Tammy: No update
+* Bruce: No update
+* Bill: OpenAMP Sphinx docs now points to the System DT stuff
+
+
+
 = 2023-05-31 =
 == Attended ==
 * Tammy, Bill, Dan, Tomas, Arnaud, Nathalie, Tanmay
