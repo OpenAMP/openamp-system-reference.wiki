@@ -12,7 +12,7 @@ To avoid breaking 2022 links & going past max page length:
 == Decisions/Conclusions ==
 * Webinar outcome positive & lays a good foundation to seek more involvement
 == Action items ==
-* Nathalie: Ask Linaro Events what attendee info is possible to share with us, if we are interested in making contact
+* (OBSOLETE) Nathalie: Ask Linaro Events what attendee info is possible to share with us, if we are interested in making contact
 * (DONE) Nathalie, Tanmay: Check if YouTube comments are enabled for [https://www.youtube.com/watch?v=bKhZIAt4DkI our webinar video]
 ** Yes, they are enabled
 * Tammy: ask Marketing manager to see what he thinks about Nucleus binary download for demo
@@ -88,7 +88,7 @@ To avoid breaking 2022 links & going past max page length:
 ** https://github.com/OpenAMP/openamp-docs/pull/4 (pending Ed's review)
 * (DONE) Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
 ** https://github.com/OpenAMP/openamp-docs/pull/3
-* All: Try things out today or tomorrow & let Bill know feedback
+* (DONE) All: Try things out today or tomorrow & let Bill know feedback
 * (DONE) Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/5
 == Notes ==
 * OpenAMP repo PR for doxygen to build into HTML file
@@ -235,7 +235,7 @@ To avoid breaking 2022 links & going past max page length:
 * (DONE?) Tomas & Bruce come up with What's next bullets for System DT
 * All: 
 ** (DONE) Fine tune your key takeaway message in the 1st col of the [https://docs.google.com/document/d/1R-uUgavNI2GCcM133YfgCY5SMLanGT_-DN1nu6Ru-wI/edit webinar plan] before Friday (when Bill will record)
-** Put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
+** (DONE) Put the documents from personal Google Drive areas & Google Slides version of our final presentation in the [https://drive.google.com/drive/folders/1dJByUkTNPOczMwB5uNUSKSf1mzQbAjQt?usp=sharing OpenAMP System Reference Google Drive folder] so that we can re-use the content for future presentations
 * (DONE) Bruce to hand off content to Bill to put in the main demo Docker container
 * (DONE) Bill to accept Arnaud's doc PR
 * (DONE) Bill to provide the additional tasks either in the [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task Tracking sheet] or send to Nathalie
@@ -367,7 +367,7 @@ To avoid breaking 2022 links & going past max page length:
 * Because Doxygen doesn't convert well to markdown or RST, we will generate an HTML snapshot, host it somewhere & hard-code the link.
 * It's OK if ppl submit PRs for docs, we don't have to discuss beforehand
 
-== Action items ==
+== Actions ==
 * (DONE) Tammy: Hide any items that need to be hidden from the Sphinx file
 ** https://github.com/OpenAMP/openamp-docs/pull/2
 * (OBSOLETE) Tammy: Generate HTML tarball for OpenAMP & libmetal doxygen
@@ -671,15 +671,15 @@ To avoid breaking 2022 links & going past max page length:
 * Felipe's stuff similar to Dan's.  TBD next week if Felipe's stuff is in or stretch goal.
 * Let's work on final blog post next week
 		
-== Action items ==
+== Actions ==
 * (DONE) Bill: Have been experimenting on Zephyr sample.  Will send suggestions later today.
 * (DONE) Bill: Will look at RPMsg util PR today
-* Arnaud to resend GitHub group invitation to Tammy
+* (DONE) Arnaud to resend GitHub group invitation to Tammy
 * (DONE) Arnaud: Have documentation from sprint for demo. Can update.  Demo is on 6.1 RC1 today.
 * (DONE) Arnaud will send ST patch that's needed for demo
 * (DONE) Bill: Will push to repo what Tammy already has
 * (DONE) Dan to add bit more info on hypervisorless PR to help Arnaud's understanding
-* Tammy to look out for GitHub group invitation & join
+* (DONE) Tammy to look out for GitHub group invitation & join
 * (DONE) Tammy will schedule a call to scrub the docs
 * (DONE) All: Connect to Bill or Nathalie & Join the LinkedIn group
 		
