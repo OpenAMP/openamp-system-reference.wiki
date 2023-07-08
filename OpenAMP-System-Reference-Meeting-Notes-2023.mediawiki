@@ -13,9 +13,9 @@
 * Keep this meeting series going
 * Webinars are better for recruiting new users of OpenAMP than BOF
 == Action items ==
-* Nathalie: Update the bi-weekly meeting series to 30 min
+* (OBSOLETE) Nathalie: Update the bi-weekly meeting series to 30 min
 * Nathalie: Check with NXP about upstream support of i.MX93
-* Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
+* (OBSOLETE) Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
 * Arnaud will ask intern to create branch without rpmsg part
 == Notes ==
 * With the bi-weekly System Reference Virtio calls, do we want to keep the 2-week cadence for the main System Reference call, or move to 4-week cadence?
@@ -95,7 +95,7 @@
 * Tasks for next milestones have been added to the [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing task tracking]
 
 == Action items ==
-* Nathalie: Look at previous conversation w/ NXP and see what discussions we can get started wrt System Reference
+* (DONE) Nathalie: Look at previous conversation w/ NXP and see what discussions we can get started wrt System Reference
 * (OBSOLETE) Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
 * (DONE) Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
 * (DONE) Bill to add Tanmay to the Virtio system reference call to sync about Zephyr ZynqMP development
@@ -419,9 +419,9 @@
 * (DONE) Bill to discuss w/ Mathieu about joining the AMP BOF
 * (DONE) Bill & Arnaud to reply on doc data structures thread from Tammy
 * Arnaud will look at Zephyr for what could be leveraged for automatic checking of pull requests for Doxygen-compatible comments
-* Nathalie: Make a copy of Dec deck & share to rest of group as editors
+* (DONE) Nathalie: Make a copy of Dec deck & share to rest of group as editors
 ** [https://docs.google.com/presentation/d/1dKGGgLGFWYTeS_pJ4HBqPB1fwq2070-KzoSjCEfECPQ/edit?usp=share_link Here is the BOF deck working document]
-* Nathalie: Find out call-in capability for Session Room 1
+* (DONE) Nathalie: Find out call-in capability for Session Room 1
 * Tammy will submit a pull request for the input parameters mods (Separate commits for libs & apps & tests. OK to submit in same pull request)
 == Notes ==
 * Bill, Arnaud, Dan: Quick summary of last week’s Virtio spin-off call
@@ -540,10 +540,10 @@
 == Decisions/conclusions ==
 * No official "demo day"/"demo hours" at Connect, so may end up joining a demo room during hacking time
 * Split virtio technical discussion into a separate call (but hold off on inviting Arnaud's intern for now)
-== Action items ==
-* Hari to check with Nishanth if TI is approved for Linaro Connect
-* Nathalie: Start thread on email regarding OpenAMP F2F at Linaro Connect
-* Nathalie: Reach out to NXP OpenAMP folks to see if they are attending Linaro Connect
+== Actions ==
+* (DONE) Hari to check with Nishanth if TI is approved for Linaro Connect
+* (DONE) Nathalie: Start thread on email regarding OpenAMP F2F at Linaro Connect
+* (DONE) Nathalie: Reach out to NXP OpenAMP folks to see if they are attending Linaro Connect
 == Notes ==
 * Virtio breakout w/ new Linaro resource?
 ** Dan: Interested, let's use another slot. Cadence should be based on how much updates. Let's start w/ kick-off w/ intro & plans.  Free next week at 8:30PT (due to daylight async w/ Europe)
@@ -600,7 +600,7 @@
 * Can discuss Google Summer of Code 2024 at end of this year
 == Action items ==
 * (DONE) Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
-* Nathalie to reach out to NXP to figure out which calls they want to participate in
+* (DONE) Nathalie to reach out to NXP to figure out which calls they want to participate in
 * Nathalie: Put in calendar reminders for Google Summer of Code consideration
 == Notes ==
 * Remoteproc & RPMsg
@@ -743,8 +743,8 @@
 * (OBSOLETE) Hari will check with Praneeth if could get travel budget
 * (DONE) Bill will ask Linaro Events if the static link will generate stats or if we only track users landing on the resource page
 * (DONE) Bill will ask Linaro Events if they will allow us to post the video on OpenAMP YouTube channel so that we can add a TOC
-* Nathalie to check the membership contract to see if assignees are required to attend Linaro Connect.
-* Nathalie to increase text that is hyperlinked to make it easier to see & explain how to download the slides from the resource page
+* (OBSOLETE) Nathalie to check the membership contract to see if assignees are required to attend Linaro Connect.
+* (DONE) Nathalie to increase text that is hyperlinked to make it easier to see & explain how to download the slides from the resource page
 
 == Notes ==
 * Welcome Hari
