@@ -305,9 +305,9 @@ To avoid breaking 2022 links & going past max page length:
 * Let's use Google Slides.  16:9
 * Each person creates their own deck, then can merge after the recording for posting.
 
-== Action items ==
+== Actions ==
 * (DONE) Nathalie: Look into making a section separator
-* Arnaud: Check that the pulled doc is accurate for ST & create Sphinx page that could be pulled in
+* (DONE) Arnaud: Check that the pulled doc is accurate for ST & create Sphinx page that could be pulled in
 
 == Notes ==
 * Catch everyone up on recording plan
@@ -958,9 +958,9 @@ To avoid breaking 2022 links & going past max page length:
 * License for openamp-system-reference repo should be same permissive license as OpenAMP library. Put top-level license file + SPDX in the files.
 * Dan's demo on HW is stretch goal. If going for it, should consider KV260 if Dan can get one.
 
-== Action items ==
-* Arnaud to add comments to Bill's [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing repos spreadsheet]
-* Bill to share the repos spreadsheet with Ed & ask him to provide comments
+== Actions ==
+* (DONE) Arnaud to add comments to Bill's [https://docs.google.com/spreadsheets/d/17vhZWsS9BwUSx9nVkkDFgLsnSNVzcON8_ywmrFLCvSc/edit?usp=sharing repos spreadsheet]
+* (OBSOLETE) Bill to share the repos spreadsheet with Ed & ask him to provide comments
 * (DONE) Tanmay will include license file in next pull request
 * (DONE) Nathalie: Look at website to see what I did about the openamp.github.io
 * (DONE) Bill: Send examples of good, simple Sphinx-based projects
@@ -1251,7 +1251,7 @@ To avoid breaking 2022 links & going past max page length:
 ** Confirm it still makes sense to plan the webinar for November
 		
 == Action items ==
-* Arnaud: Check if ST has parts w/ hard-wired Ethernet.
+* (DONE) Arnaud: Check if ST has parts w/ hard-wired Ethernet. -> Yes, it's available.  But don't think it's possible to have co-processor manage.  The ethernet is managed by Linux.
 * Bill: ask if others in Linaro know more on Zephyr certification project status.
 * (DONE) Nathalie: Send email to Board when we should meet again & put social channels on the agenda
 * (DONE) Dan: The required mods to use UART for R5 are in one of our Zephyr repos.  In a DT overlay somewhere.  Can check & share.
@@ -1632,7 +1632,7 @@ To avoid breaking 2022 links & going past max page length:
 
 ==  Action items ==
 * Bill prototyped implementation similar to MCU boot for Zephyr & if it works, will send PR to virtio-experiment branch at openamp & libmetal
-* Arnaud: Set up call with Bill, Dan & Xiaomi when Dan is back in office about virtio work
+* (DONE) Arnaud: Set up call with Bill, Dan & Xiaomi when Dan is back in office about virtio work -> Discussed via OpenAMP GitHub issue
 * Bill: Need to figure out where to put DTSI stuff in CI. 
 * Bill: Suggest to call submission openamp-ci-builds & mark the other CI stuff obsolete.  Will propose in email to TSC.
 * Bill to post a link to the Google Doc into https://github.com/OpenAMP/open-amp/issues/390
@@ -2727,7 +2727,7 @@ Individual updates
 
 ==  Action items ==
 * (DONE) Bill: Milestones draft.
-* Arnaud: Cross check on loading of remoteproc before kernel
+* (DONE) Arnaud: Cross check on loading of remoteproc before kernel
 * (In progress) Tanmay: Focus on remoteproc & RPMsg driver development.
 * (DONE) Etsam: Start on RTOS-RTOS communication on RPU cluster
 * (DONE) Tomas: Follow up on PMU ROM ELF approvals by VP during 1:1 this week
