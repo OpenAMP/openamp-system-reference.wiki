@@ -1,7 +1,7 @@
 = Echo test =
 == ST Echo Test Example ==
 Instruction to install the yocto environment, build and load an image, run the echo example is available here:
-[https://github.com/arnopo/oe-manifest/blob/OpenAMP/README.md]
+[https://github.com/OpenAMP/openamp-docs/blob/main/demos/system_reference-ST.rst]
 
 For more information and help on the stm32mp15 platform and environment, please refer to [https://wiki.st.com/stm32mpu/wiki/Main_Page stm32mpu wiki].
 
