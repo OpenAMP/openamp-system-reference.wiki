@@ -16,7 +16,7 @@
 * (OBSOLETE) Nathalie: Update the bi-weekly meeting series to 30 min
 * Nathalie: Check with NXP about upstream support of i.MX93
 * (OBSOLETE) Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
-* Arnaud will ask intern to create branch without rpmsg part
+* (DONE) Arnaud will ask intern to create branch without rpmsg part
 == Notes ==
 * With the bi-weekly System Reference Virtio calls, do we want to keep the 2-week cadence for the main System Reference call, or move to 4-week cadence?
 ** Bill: Either way is OK.  There is work happening aside from Virtio.
@@ -219,13 +219,13 @@
 * Use mailing list for discussion of intern's code?  Yes.
 	
 == Action items ==
-* Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR?
+* Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR? 
 * (OBSOLETE) Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
 * Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build
 * (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
 * (DONE) Nathalie: Cancel May 3 call
 * Tammy to review & comment on checkpatch PR
-* Arnaud to discuss w/ intern if should add him to the OpenAMP Discord
+* (DONE) Arnaud to discuss w/ intern if should add him to the OpenAMP Discord -> Intern will not join the Discord.
 	
 == Notes ==
 * Tomas: ChatGPT & testing
@@ -325,7 +325,7 @@
 * Let's track April - August tasks for now
 
 == Action items ==
-* Arnaud: Tammy can start with a couple files Pull Request & we can discuss on that concrete example
+* (DONE) Arnaud: Tammy can start with a couple files Pull Request & we can discuss on that concrete example
 * (DONE) Bill can schedule a remote working session over Zoom for next week with Tammy, Arnaud, (Ed optional) 
 * (DONE) Bill will polish up the deck & submit to Connect organizers so that it can be included in the schedule blurb
 * (DONE) Nathalie, Bill, Arnaud to update [https://www.openampproject.org/governance/ OpenAMP Governance page] at Connect to reflect latest project status & practices
@@ -739,7 +739,7 @@
 == Decisions/conclusions ==
 * Move over to Linaro server OpenAMP community Discord
 
-== Action items ==
+== Actions ==
 * (OBSOLETE) Hari will check with Praneeth if could get travel budget
 * (DONE) Bill will ask Linaro Events if the static link will generate stats or if we only track users landing on the resource page
 * (DONE) Bill will ask Linaro Events if they will allow us to post the video on OpenAMP YouTube channel so that we can add a TOC
