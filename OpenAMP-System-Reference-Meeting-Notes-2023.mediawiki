@@ -94,7 +94,7 @@
 ** Meta-openamp to build - need someone who can work on it
 * Tasks for next milestones have been added to the [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing task tracking]
 
-== Action items ==
+== Actions ==
 * (DONE) Nathalie: Look at previous conversation w/ NXP and see what discussions we can get started wrt System Reference
 * (OBSOLETE) Bill to email Ben to find out if he can work on meta-openamp to define the recipes to build the April 2023 OpenAMP release.  CC System Reference list.
 * (DONE) Bill & Arnaud to discuss [https://www.st.com/en/ecosystems/x-nucleo-iks01a2.html Nucleo board]further in Discord
@@ -221,7 +221,7 @@
 == Action items ==
 * Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR? 
 * (OBSOLETE) Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
-* Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build
+* (DONE) Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build -> It will affect. Will have to plan to change the recipes first before moving the demos.
 * (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
 * (DONE) Nathalie: Cancel May 3 call
 * Tammy to review & comment on checkpatch PR
@@ -602,6 +602,7 @@
 * (DONE) Bill to put on agenda for RP call in 2 weeks to discuss fixing up of API reference guide (requires touching a lot of files)
 * (DONE) Nathalie to reach out to NXP to figure out which calls they want to participate in
 * Nathalie: Put in calendar reminders for Google Summer of Code consideration
+
 == Notes ==
 * Remoteproc & RPMsg
 ** Tanmay working on ZynqMP upstreaming.  Think this will complete in the next quarter.  There is the turnaround time to get Mathieu's feedback & then address it.
@@ -667,7 +668,7 @@
 * (DONE) Bill will start a BOF proposal slide deck w/ title & exec summary and send out for review later this week
 * Bill will send an email to the board list asking for any objections for the expenditure for Docker, readthedocs, and GitHub upgrade
 * Nathalie: Invite Stefano to TSC give an update on System DT, Bruce as back-up
-* Tanmay: Create pull request RFC for Zephyr IPM driver for ZynqMP with overlay for default UART change
+* (DONE) Tanmay: Create pull request RFC for Zephyr IPM driver for ZynqMP with overlay for default UART change
 
 == Notes ==
 * Linaro Connect CFP BOF
@@ -802,9 +803,9 @@
 == Decisions/conclusions ==
 * Let's start the meeting series next week, 1hr slot at the usual time
 
-== Action items ==
+== Actions ==
 * (DONE) Dan to send Tanmay link about mailbox 
-* Tanmay to share link to Xilinx GitHub for FreeRTOS on R5 example
+* (DONE) Tanmay to share link to Xilinx GitHub for FreeRTOS on R5 example -> On discord
 
 == Notes ==
 * Scheduling 2023 meeting series
