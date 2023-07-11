@@ -1074,12 +1074,12 @@ To avoid breaking 2022 links & going past max page length:
 == Agenda ==
 * Discussions related to new task tracking sheet
 	
-== Action items ==
+== Actions ==
 * (DONE) All: By next Tuesday: Please go through [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] and update your task status (e.g. what's In Progress) so that the burn-up chart can give us a sense of our trajectory to reach the finish line
 * (DONE) Tammy: (added as a task to the sheet) Research if linking subdirs of another repo into doc repo could work in GitHub
 * (DONE) Arnaud: (added as a task to the sheet) Connect openamp-system-reference repo to RP mailing list for automated notifications
-* Tanmay will write to mailing list about moving source code from meta-openamp layer to open-amp library repo
-* Tanmay write to mailing list about: Will the openamp-system-reference repo contain bitbake recipes and what else would live there?
+* (DONE) Tanmay will write to mailing list about moving source code from meta-openamp layer to open-amp library repo
+* (DONE) Tanmay write to mailing list about: Will the openamp-system-reference repo contain bitbake recipes and what else would live there?
 * (OBSOLETE) Bill: Update [https://docs.google.com/spreadsheets/d/1SkQvq34NJBjJM56T6nm9fknJGTHutfV-LJd9oEKtiGs/edit?usp=sharing Task tracking sheet] with any specific tasks for "Upstream builds & CI demo" category
 		
 == Notes:  ==
@@ -1557,7 +1557,7 @@ To avoid breaking 2022 links & going past max page length:
 * We will have pre-integration of Dan’s work first before calling meeting with Xiaomi
 
 == Action items ==
-* Tanmay: Will share link to Tammy with careveout example
+* (DONE) Tanmay: Will share link to Tammy with careveout example
 * Tammy: Check w/ folks in openamp-rp call about carveout/trace naming and channel name re-use
 
 == Notes ==
@@ -1712,7 +1712,7 @@ To avoid breaking 2022 links & going past max page length:
 * Arnaud: To take a look at how MCU boot is integrated into Zephyr
 * (DONE) Bill: Add Arnaud to the Arm Virtio thread & ask more Qs, clarify timeframe of H2CY22.
 * (DONE) Bill: Publish updates to repo (just got ST part working today)
-* Tanmay: Write up which layers are included & which machine name & target
+* (DONE) Tanmay: Write up which layers are included & which machine name & target
 * (DONE) Arnaud: Look at Bill's repo w/ different manifests.
 * (DONE) Tanmay: Check w/ Bruce if should sync w/ Lopper or do interim integration
 ==  Notes ==
