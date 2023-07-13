@@ -16,7 +16,7 @@ WIP documentation folder on [https://drive.google.com/drive/u/0/folders/1dJByUkT
 (Note: Google doc access is currently restricted to working group members. Will publish documents once they are sufficiently ready)
 
 = Samples and demos =
-Please refer to [https://github.com/OpenAMP/openamp-system-reference/wiki/Samples-and-demos Sample and demos page].
+Please refer to [https://openamp.readthedocs.io/en/latest/demos/index.html].
 
 = Milestones =
 
