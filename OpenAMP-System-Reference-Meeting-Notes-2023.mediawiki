@@ -1,3 +1,66 @@
+= 2023-07-12 = 
+== Attended ==
+* Bill, Tammy, Arnaud, Tanmay, Tomas, Nathalie, Dan, Hari
+== Agenda ==
+* Congrats on doc release!
+* Prague updates
+* Discuss reply on NXP candidate platform
+* Q2/Q3 task tracking status
+* Individual updates
+* Do we need the wiki page on demos?
+== Decisions/conclusions ==
+* Full hypervisor doesn't need AMP virtio that we're working on, but as hypervisor gets more lightweight then our work becomes more relevant
+== Action items ==
+* Bill to reply on the thread with NXP about concerns around availability of the NXP platform and ask about upstream Linux kernel support
+== Notes ==
+* Bill: Prague update
+** Xen Summit: 
+*** Stefano's plan for safety certified Xen still includes grant tables & IO request servers.  Some argue that maybe shouldn't include those in highest level of Xen.  
+*** If you remove IO request server, they need everything we will do in virtio-mmio changes.  If you remove grant table, then they will have pre-shared memory for comm, which looks more like OpenAMP virtio work.
+*** Xen support of virtio: Device can't see all memory in the guest until the guest takes specific action (e.g. iommu, explicit grant of the pages).  This means to guest that any piece of its memory can be shared w/ device, so don't have to copy to certain place, but needs to be modified to have grant mechanism.
+*** Tammy has seen mention of virtio integration w/ Xen.  Replacing grant table w/ virtio?  Another media transport layer?
+**** Bill: Links to slides
+***** [https://xen2023.sched.com/event/1LKm8/keynote-session-xen-safety-certification-progress-so-far-and-plans-for-the-future-stefano-stabellini-fellow-amd-bertrand-marquis-principal-software-architect-arm-ltd Xen Safety]
+***** [https://xen2023.sched.com/event/1LKmf/virtio-for-xen-on-arm-vikram-garhwal-amd Virtio for Xen on Arm]
+**** Bill: Virtio as alternative to standard Xen para-virtualized devices & drivers.  Grant table would operate under both, ideally.
+**** Tammy: Would have to update front/back end drivers
+**** Bill: Assuming that they will hide under IOMMU subsystem for Linux drivers
+**** Tomas: Don't think will take away b/c don't want to break backward compatibility.  
+**** Tammy: If could get rid of grant tables, would make smaller for safety certification
+**** Bill: Full hypervisor doesn't need AMP virtio that we're working on, but as hypervisor gets more lightweight then our work becomes more relevant
+*** [https://xen2023.sched.com/event/1LKln/virtio-gpu-and-passthrough-gpu-support-for-xen-ray-huang-amd AMD Virtio GPU presentation] was also very interesting
+**** Think OpenAMP will stay away from GPU for now, but is interesting
+** Nishanth from TI & Jason from Beagleboard
+*** Think they settled on Beagle Play.  Hari believes so as well & Nishanth to get back to us formally.
+*** Think Beagle Play will be certified as an upstream Yocto reference board -> good alignment
+*** Pull request for Zephyr support on M4 to support that device -> good alignment
+**** Bill: On the PR, someone mentioned it would be nice to have remoteproc on Zephyr 
+**** Hari: Think India team got it working but not with RPMsg.  In parallel, someone was trying libmetal.
+**** Bill: Libmetal for Zephyr should be easy b/c shouldn't have to port anything specific to your platform
+**** Arnaud: Agree.  Need to define mailbox & resource table.  Zephyr on co-processor talking to Linux?
+**** Hari: Yes, they got resource table & think also shared memory.  Need to check w/ them on mailbox.
+**** Arnaud: There is sample that should be generic for that.  You define your own mailbox & customize shared memory address & size & maybe some cache management.  Should be straightforward.  Need resource table in binary file.
+**** Bill: Think RPMsg will eventually come up.  This commenter talking about remoteproc in Zephyr.  Think there's Cortex-A support on Beagle Play, then if M support… unclear if to load, or if inter-processor communication.  OpenAMP library supports being a remoteproc host, but is anyone actually using that?
+**** Arnaud: If you need to load the firmware, don't think anyone implemented that approach.  Library should support the capability.  Think AMD uses it in Linux user space.
+**** Tanmay: Not sure on libmetal, but on Zephyr side think have to look into interrupt controller for support for RPMsg.
+**** Tammy: Which core?
+**** Bill: AM625 with 2xA53 & 1xM4
+**** Tammy: Have it working on M7 & would have to check what remoteproc support had.  Had RPMsg.  Would that help?
+**** Bill: Guessing Zephyr on A53 in SMP & use remoteproc in Zephyr to load Zephyr on M4
+**** Tammy: Mine was Linux on A53, haven't done Zephyr on A53
+**** Hari: Linux loading Zephyr has been tried on Beagle Play
+**** Tammy: Have not yet thought about RTOS loading RTOS.  Usually have Linux on A cores & boots up the other cores w/ RTOS.
+**** Arnaud: NuttX also has use case for loading co-processor.  Believe 2 co-processors w/ 1 loading the second one.
+** Good progress: Generic Arm64 build for standard Yocto HW reference for Arm
+*** Can be tested on multiple boards: KV260, hopefully TI will test on Beagle Play
+*** Similar to what Bill is doing in OpenAMP CI build & good if it matches the HW platforms we're using
+* NXP platform
+** Concerns: Price & availability of board (can order, 0 available)
+** Upstream Linux kernel support is an open question. Prefer not to have to carry patches.  Could we do iMX8 in short term & intersect iMX9 next year?
+** Bill to reply on the thread with NXP about concerns around availability of the NXP platform and ask about upstream Linux kernel support
+
+
+
 = 2023-06-14 =
 == Attended ==
 * Arnaud, Tanmay, Dan, Tammy, Nathalie, Bill, Tomas, Hari, Bruce
