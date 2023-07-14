@@ -15,7 +15,7 @@ To avoid breaking 2022 links & going past max page length:
 * (OBSOLETE) Nathalie: Ask Linaro Events what attendee info is possible to share with us, if we are interested in making contact
 * (DONE) Nathalie, Tanmay: Check if YouTube comments are enabled for [https://www.youtube.com/watch?v=bKhZIAt4DkI our webinar video]
 ** Yes, they are enabled
-* Tammy: ask Marketing manager to see what he thinks about Nucleus binary download for demo
+* Tammy: ask Marketing manager to see what he thinks about Nucleus binary download for demo (NOTE: Nucleus is using proprietary MCF)
 * (IN PROGRESS) Dan: ask WR about binary SDK support for smaller target like R5 on ZCU102
 * (DONE) Nathalie: Compile brainstorm ideas for next steps into a Google Doc and share for adding to it & discussing in January
 ** [https://docs.google.com/document/d/19Bpss2PHw8xavpviWZ1vu45hxrIbBG8mSSgKhrE-ZLM/edit?usp=sharing Doc is here] (access limited to WG members)
@@ -77,13 +77,13 @@ To avoid breaking 2022 links & going past max page length:
 * OK to update OpenAMP website blog when the webinar materials are finally posted
 * Aim to finalize documentation locations/links & "try it on your own" slides by end of this week, so we can send the PDF to Sabrina on Monday
 * Currently, the doxygen HTML is going to the openamp.github.io because of the GitHub automation. We realize that is the dead website repo, but the functionality is handy.
-== Action items ==
-* Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
-** https://github.com/OpenAMP/open-amp/pull/452
+== Actions ==
+* (DONE) Tammy: Combine doxygen & markdown docs into same doc folder.  OK to rename to "doc" to match libmetal.
+** https://github.com/OpenAMP/open-amp/pull/452 -> https://github.com/OpenAMP/open-amp/pull/459
 * (DONE) Dan to try out demo4 shortcut in demo-lite
 * (DONE) Dan to split out demo-lite instructions from build instructions in https://github.com/danmilea/hypervisorless_virtio_zcu102/blob/openamp-demo/README.md and submit PR so each is linked to show up in the docs for demo.  
 ** https://github.com/OpenAMP/openamp-docs/pull/10
-* Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
+* (DONE) Tammy will pull in Bruce's README as Markdown https://github.com/devicetree-org/lopper/tree/systemdt-linaro-demo/demos/openamp
 ** https://github.com/devicetree-org/lopper/pull/136 (merged)
 ** https://github.com/OpenAMP/openamp-docs/pull/4 (pending Ed's review)
 * (DONE) Tammy will pull in System Reference repo into the docs, which will automatically pull in Tanmay's standalone instructions
@@ -1556,9 +1556,9 @@ To avoid breaking 2022 links & going past max page length:
 * Arm never came back with specific requirements and their implied deadline is approaching, so we will just proceed with our original plan
 * We will have pre-integration of Dan’s work first before calling meeting with Xiaomi
 
-== Action items ==
-* (DONE) Tanmay: Will share link to Tammy with careveout example
-* Tammy: Check w/ folks in openamp-rp call about carveout/trace naming and channel name re-use
+== Actions ==
+* (DONE) Tanmay: Will share link to Tammy with carveout example
+* (OBSOLETE) Tammy: Check w/ folks in openamp-rp call about carveout/trace naming and channel name re-use
 
 == Notes ==
 * Any updates on Arm's timeframe & requirements for virtio?
@@ -1607,7 +1607,7 @@ To avoid breaking 2022 links & going past max page length:
 ** Tanmay: There may be limitation in driver or userspace, may need to check w/ Ben.  Not sure if need to add to DT b/c driver checking carveout & may not allow
 ** Modified the driver.  Weird that it's not accepted if there is a name.
 ** Tanmay: Checking if name is available in list or not & then failing.
-** Tanmay: Will share link to Tammy with careveout example
+** Tanmay: Will share link to Tammy with carveout example
 * Tammy: Should be allowed to create 1151 endpoints but max out at 512. Does each endpoint need to have unique channel name?
 ** Bill: assuming that name & local port number is unique tuple. Destination number (can have multiple destinations)
 ** Tammy: Code will let you create multiple tuples of same name, but Linux will only communicate with the last one created.  Can create multiple endpoints under same channel name.  Think shouldn't let you do it if not usable.
