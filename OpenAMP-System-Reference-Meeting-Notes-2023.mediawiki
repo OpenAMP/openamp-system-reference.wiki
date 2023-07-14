@@ -224,7 +224,7 @@
 * (DONE) Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build -> It will affect. Will have to plan to change the recipes first before moving the demos.
 * (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
 * (DONE) Nathalie: Cancel May 3 call
-* Tammy to review & comment on checkpatch PR
+* (DONE) Tammy to review & comment on checkpatch PR
 * (DONE) Arnaud to discuss w/ intern if should add him to the OpenAMP Discord -> Intern will not join the Discord.
 	
 == Notes ==
