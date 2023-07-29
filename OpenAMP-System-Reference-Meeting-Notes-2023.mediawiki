@@ -1,3 +1,98 @@
+= 2023-07-26 =
+== Attended ==
+* Bill, Tanmay, Nishanth, Dan, Tammy, Tomas, Nathalie
+== Agenda ==
+* Reference platforms
+* Tanmay: Demo Zephyr work & post to U-Boot mailing list
+* Using GH Issues to track action items related to specific repos
+* Q2/Q3 task tracking status
+* 8/9 call: Nathalie & Arnaud OOO.  Does someone else want to be the call host?  Or will others be OOO & should cancel?
+* Is anyone in this group using System DT?
+== Decisions/conclusions ==
+* Cancel 8/9 call
+* Nishanth confirmed Beaglebone-AI64 will be TI's reference platform for OpenAMP
+* Discuss System DT in next call
+== Action items ==
+* Tanmay will post link to the recording of his demo to OpenAMP-rp call to Discord
+* Nishanth will try to get some TI guys to review Tanmay's patch series http://patchwork.ozlabs.org/project/uboot/cover/20230725140650.951581-1-tanmay.shah@amd.com
+* Tanmay will create a short video to explain more about his patch series & work with Nathalie to get it shared
+* Nathalie will look through Openamp-system-reference call notes & try to file GitHub issues for actions related to repos
+* Nathalie to invite Stefano & Mark Hatle & Bruce to next call: Are there things we can do in this group to make sure it gets into Yocto, works with our reference platforms, 1st class citizen, etc.  
+== Notes ==
+* Nishanth: 
+** Beaglebone-AI64 (TDF4-VM w/ kernel J721E)
+*** Capability: Has 6? x R5, 1 C6, 1 C7 processors to demo & showcase the capabilities of OpenAMP
+*** Relatively low cost & easily accessible for folks to try
+*** Zephyr: Working through how to manage the interrupts. Some PRs have gone through
+*** Some demos working, but want the code upstream
+*** Baremetal is working & submitted patches to libmetal
+*** 6.4 Kernel: All the R6, C6 & C7 are enabled
+*** Platform has IOMMU, which will help us prototype virtio solutions w/ both Zephyr & Cortex
+*** Think more attractive for ppl to showcase & demonstrate w/ OpenAMP
+*** Debian, Yocto support. Armbian might be on the way.  Not sure about AOSP plans
+*** Enabled in Kernel CI: Tracking master & next
+*** Planning to enable remoteproc in upstream kernel & test on the fly
+** Beagleplay just has M4.  Can't showcase multiple graph capability.
+*** AM69-SK (J784S4) SW ecosystem isn't mature yet
+* Tanmay: Demo of Zephyr work, to get to AMD Xilinx version of Arnaud's demo
+** Zephyr was missing Xilinx IPI driver.  Tanmay wrote it & will upstream.
+** AMD Xilinx remoterpoc driver was not upstream yet.
+** Today's demo is on QEMU.  Planned for KV260, which has same underlying architecture.
+** ST documentation: https://openamp.readthedocs.io/en/latest/openamp-system-reference/examples/zephyr/rpmsg_multi_services/README.html
+*** When have upstreamed, can do same type of doc for AMD Xilinx
+** RPU: Zephyr 3.4.0
+*** 3 channels created
+*** 1 end point is available
+** APU: 
+*** 3 channels (rpmsg, tty, client sample)
+** RPMsg client sample demo
+*** APU sending messages & RPU sends messages back, about 100 messages
+*** Goodbye & destroy channel
+** TTY over RPMsg
+*** TTY device is enabled in kernel & device is created
+*** Listen on TTY device
+*** When write to device, it goes to remote processor & reply comes back on TTY and append channel
+*** Nishanth: Is there remoteproc TTY driver on Zephyr side?
+**** Tanmay: No, more like a loopback
+** RPMsg character device
+*** Will use the RPMsg raw channel
+*** Character driver will send the data to RPU
+*** Using rpmsg_ping utility in system reference repo
+*** Remote processor replies back appending device name
+** Multiple endpoint creation w/ rpmsg_export_ept utility
+*** Exporting multiple endpoints
+*** See that relative devices are created under /dev as character devices 
+*** Can use rpmsg_ping utility to communicate w/ them on RPU
+*** Can use rpmsg_destroy_ept (ioctl to kernel) to destroy channels
+*** Then stopping remote processor destroys /dev/ttyRPMSG0 device & see R5 message
+* Tanmay posted RPMsg U-boot patch to U-Boot mailing list http://patchwork.ozlabs.org/project/uboot/cover/20230725140650.951581-1-tanmay.shah@amd.com/
+** Creating virtio devices in U-Boot & configuring resource table & __
+** Pretty close to Linux kernel, but not as advanced.  This is more POC to show our work to U-Boot community & get their input.  When get their input, can add more functionality, like more endpoints dynamically, name service, relative endpoints & channels dynamically.
+** Please review & comment
+** Nishanth: Glad to see you have extended much more
+** Tanmay will post link to the recording of the demo to OpenAMP-rp call to Discord
+** Nishanth:
+*** Nishanth will try to get some TI guys to review Tanmay's patch series
+*** Think ppl will ask why we need this advanced functionality
+*** Would be helpful if you post some documentation
+** Tanmay will create a short video to explain more & work with Nathalie to get it shared
+* Using GH issues
+** Nishanth supportive
+** Bill thinks we could use issues more
+** Nathalie will look through notes & try to file GitHub issues for actions related to repos
+*** Bill: If not sure, could go in openamp system reference
+* Tomas: Is anyone using System DT?
+** Nishanth: Trying to align U-Boot side w/ Linux.  Zephyr is following System DT - Challenging.  The bindings seem to be different in various aspects.  Would like to use kernel DT in & use System DT on top.  Concerns around licensing.
+** Bill: Zephyr has some work items to align on bindings.  Approach will be to align platform by platform (i.e. focus on the ones that Linux will care about).  What TI is trying to do is aligned w/ what Zephyr is trying to do.
+** Tomas: AMD Xilinx is rolling out System DT for our products.  Are there things we can do in this group to make sure it gets into Yocto, works with our reference platforms, 1st class citizen, etc.  Probably a longer discussion next time & Nathalie should invite Stefano & Mark Hatle & Bruce to that call.  
+** Bill: What is the System DT to rule them all?  For AMD Xilinx it comes from our HW designer, but other vendors don't have that.
+** Tomas: We have to do a bit different b/c our problem is superset of others.  With each bitstream we might have a new DT.  Where do you define which domain builds what OS e.g. build Yocto Linux kernel for this domain.  Want to make sure it's useful across multiple architectures.
+** Nishanth: Are we interested in pulling in Tom Rennie & Zephyr maintainers?
+** Bill: We should figure out what we want before we pull in community.
+** Tomas: Easier if we go in with a strawman proposal that we can be open to changing.
+
+
+
 = 2023-07-12 = 
 == Attended ==
 * Bill, Tammy, Arnaud, Tanmay, Tomas, Nathalie, Dan, Hari
