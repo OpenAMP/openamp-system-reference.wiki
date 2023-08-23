@@ -142,10 +142,10 @@
 * Nishanth confirmed Beaglebone-AI64 will be TI's reference platform for OpenAMP
 * Discuss System DT in next call
 == Action items ==
-* Tanmay will post link to the recording of his demo to OpenAMP-rp call to Discord
+* (DONE) Tanmay will post link to the recording of his demo to OpenAMP-rp call to Discord
 * Nishanth will try to get some TI guys to review Tanmay's patch series http://patchwork.ozlabs.org/project/uboot/cover/20230725140650.951581-1-tanmay.shah@amd.com
 * Tanmay will create a short video to explain more about his patch series & work with Nathalie to get it shared
-* Nathalie will look through Openamp-system-reference call notes & try to file GitHub issues for actions related to repos
+* (IN PROGRESS) Nathalie will look through Openamp-system-reference call notes & try to file GitHub issues for actions related to repos
 * Nathalie to invite Stefano & Mark Hatle & Bruce to next call: Are there things we can do in this group to make sure it gets into Yocto, works with our reference platforms, 1st class citizen, etc.  
 == Notes ==
 * Nishanth: 
@@ -234,8 +234,8 @@
 * Do we need the wiki page on demos?
 == Decisions/conclusions ==
 * Full hypervisor doesn't need AMP virtio that we're working on, but as hypervisor gets more lightweight then our work becomes more relevant
-== Action items ==
-* Bill to reply on the thread with NXP about concerns around availability of the NXP platform and ask about upstream Linux kernel support
+== Actions ==
+* (DONE) Bill to reply on the thread with NXP about concerns around availability of the NXP platform and ask about upstream Linux kernel support
 == Notes ==
 * Bill: Prague update
 ** Xen Summit: 
@@ -299,9 +299,9 @@
 == Decisions/conclusions ==
 * Keep this meeting series going
 * Webinars are better for recruiting new users of OpenAMP than BOF
-== Action items ==
+== Actions ==
 * (OBSOLETE) Nathalie: Update the bi-weekly meeting series to 30 min
-* Nathalie: Check with NXP about upstream support of i.MX93
+* (DONE) Nathalie: Check with NXP about upstream support of i.MX93
 * (OBSOLETE) Nathalie: Try contacting Marti on LinkedIn about System-dt talk at EOSS
 * (DONE) Arnaud will ask intern to create branch without rpmsg part
 == Notes ==
@@ -506,7 +506,8 @@
 * Use mailing list for discussion of intern's code?  Yes.
 	
 == Action items ==
-* Bill & Arnaud to discuss on Tue: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR? 
+* Bill & Arnaud to discuss: What gaps in release test plan? What else can we automate in release test plan? What can we get to run on every PR? 
+** https://github.com/OpenAMP/openamp-system-reference/issues/17
 * (OBSOLETE) Bill to answer Raveem KG in https://github.com/OpenAMP/open-amp/discussions/479
 * (DONE) Tanmay to discuss w/ Mark & Ben if moving the demos & examples from library repos to system-reference would impact AMD Xilinx production build -> It will affect. Will have to plan to change the recipes first before moving the demos.
 * (DONE) Bill, Dan & Arnaud to coordinate for Tue on Discord
@@ -706,6 +707,7 @@
 * (DONE) Bill to discuss w/ Mathieu about joining the AMP BOF
 * (DONE) Bill & Arnaud to reply on doc data structures thread from Tammy
 * Arnaud will look at Zephyr for what could be leveraged for automatic checking of pull requests for Doxygen-compatible comments
+** https://github.com/OpenAMP/openamp-system-reference/issues/16
 * (DONE) Nathalie: Make a copy of Dec deck & share to rest of group as editors
 ** [https://docs.google.com/presentation/d/1dKGGgLGFWYTeS_pJ4HBqPB1fwq2070-KzoSjCEfECPQ/edit?usp=share_link Here is the BOF deck working document]
 * (DONE) Nathalie: Find out call-in capability for Session Room 1
