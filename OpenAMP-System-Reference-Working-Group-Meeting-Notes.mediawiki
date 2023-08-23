@@ -1374,6 +1374,7 @@ To avoid breaking 2022 links & going past max page length:
 == Action items ==
 * Arnaud can try to modify his CI to try submodule, to see how easy to work with it
 * Bill will experiment Zephyr integration idea with West
+** https://github.com/OpenAMP/openamp-system-reference/issues/18
 * Bill to post comments to mailing list on rpmsg flow control, probably next week
 == Notes ==
 * OpenAMP integration in Zephyr
@@ -2095,9 +2096,9 @@ Individual updates
 * Next TSC call: early April
 * [https://linaro.atlassian.net/wiki/spaces/HPP/overview HPP homepage] lists Jira cards related to this project
 
-==  Action items ==
+==  Actions ==
 * (DONE) Tomas give Bruce a heads up during 1:1
-* (IN PROGRESS) Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
+* (DONE) Bill will start an email thread with Bruce to get his access re-activated in the Linaro system
 * (DONE) Bill: Send out the Google Drive links for commenters & editors for the virtio-related proposal
 * (DONE) Nathalie: Start email thread w/ Arnaud & NXP folks
 
