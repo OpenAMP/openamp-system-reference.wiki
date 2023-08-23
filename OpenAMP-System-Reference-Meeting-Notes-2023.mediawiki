@@ -1,3 +1,132 @@
+= 2023-08-23 =
+== Attended ==
+* Bill Mills, Tanmay Shah, Andrew Davis, Arnaud Pouliquen, Dan Milea, Nathalie Chan King Choy, Hari Nagalla
+== Agenda ==
+* RPMsg in U-Boot & Demo video
+* Integrating board/environment specific code into system reference a generic way
+* Q2/Q3 task tracking status
+* Individual updates
+== Decisions/conclusions ==
+* Perfect world would be to move application part in System Reference w/ README that explains how to run on vendor platform. Then OpenAMP repo would become just a library & would rip out the examples.  That's the goal & in transition period now.  
+* Would like to build next virtio experimental branch w/ what Arnaud & Felipe both need - not ready for main yet.
+* Dan will switch to new IPI mechanism when update the samples & Zephyr driver to work w/ openamp layer.
+* Got request from upstream to move from IPM driver to mailbox for userspace.  Open to proposals on how to do that.
+== Action items ==
+* Tanmay will add info on limitations & create public link to his document and share it to openamp-rp mailing list
+* Andrew will add a note related to today's discussion & close TI intern's PR15
+* Arnaud will try prototyping system reference example on his GitHub integrating all the work done by ST intern, with goal to put it in branches in OpenAMP GitHub
+== Notes ==
+* RPMsg in U-Boot & Demo video
+** Tanmay prepared a document to explain the background for the patch & the functionality.  Patch v1 is proof of concept and what else needs to be done is listed in future work.
+** What's the best way to share the document with folks who need to review. Put it in the Google drive so far.
+** Nathalie: Everyone in this call except Andrew has access to the drive folder.  Andrew can send Nathalie his Google account to share access.
+** Bill: For a given document, we can make it publicly visible with a link & put that in the mailing list email
+** Arnaud: Can ask U-Boot community if they have a preferred way to share documentation
+** Bill: Differences from the normal framework are good to document.  Don't want to have duplicate documentation that we'd have to maintain - prefer if changes go into common documentation & refer to existing docs.
+** Tanmay: Need to document limitations (e.g. interrupts)
+** Bill: For OpenAMP-rp list, it's fine
+** Video is only for the reviews, so we will make it as Unlisted
+* Integrating board/environment specific code into system reference a generic way
+** Arnaud: 
+*** How to integrate baremetal system-reference example in OpenAMP?
+*** Kendall Willis proposed an example, but it includes a lot of files to be able to run the example on Cortex R5.  
+*** Prefer not to have such a complex project.  Prefer generic application w/ adaptation layer & README explaining how to do baremetal.
+** Bill: AMD Xilinx not a good example b/c have support in OpenAMP libmetal layer
+** Arnaud:
+*** Thinking more the application structure
+*** Application is generic with some specific code
+*** Something external for the build (meta-open-amp)
+** Bill: Something similar to what AMD has in libmetal should show up in system reference & complex stuff somewhere else?
+** Arnaud: 
+*** To support cortex R5 today, then have to support Cortex M tomorrow & lots of others.  Would be maintenance burden.
+*** https://github.com/OpenAMP/openamp-system-reference/pull/15
+** Andrew:
+*** Taking step back & looking at how to organize - Glue code & external support code
+*** You don't want all the code to make it work in this repo, but libmetal does support some baremetal
+*** It feels like there's glue at every layer in OpenAMP
+** Arnaud:
+*** Libmetal is to support the porting layer of the different platforms & not perfect
+*** Need some config file in OpenAMP library too
+*** Not sure if supporting baremetal makes sense
+*** Concern that we could end up with much complexity to support everything
+** Andrew:
+*** Sounds like you don't want to support baremetal.  Was trying to get us on equal footing w/ Xilinx wh/ has baremetal.
+*** Working on Zephyr & will be our blessed solution
+** Bill
+*** Wrt glue at all layers, had asked previously: Why are you starting w/ baremetal b/c that's the hardest one?
+*** Would like to see support for Zephyr, FreeRTOS & baremetal
+*** w/ Zephyr & FreeRTOS, you get the SoC or board support from elsewhere
+*** AMD baremetal has its own project where they get that from
+*** Nishanth indicated you don't want to hook into RTOS SDK & understand why
+*** Where to put the baremetal support for platforms?  
+*** If TI were to create a project that is independent, then you would be on par with AMD Xilinx & could put the glue in there
+*** Another idea: pico lib C - if you could build a hello world with pico lib C, you'd miss IRQ & __
+** Andrew:
+*** Depends on GCC build in micro lib
+*** This is just  mailbox driver & R5 init code
+** Bill: R5 init code could live in pico lib C
+** Andrew: 
+*** Should we move mailbox to libmetal?
+*** Why did we do it this way?  Kendall was our summer intern & this is for her to explore baremetal support on R5.  So, we are not married to this implementation.
+** Bill: Would be nice for TI customer to go someplace for baremetal on R5 w/ interrupts & a few simple drivers (UART, timer, etc.)
+** Andrew:
+*** This is just the bare minimum code to get examples running in OpenAMP.  No consoles, just messages across wire.
+*** Not trying to make alternative to PDK & MCU+.  There's no will behind making another baremetal existence.
+** Arnaud: Could there be a repo in TI GitHub for the environment & just have the application w/ some platform info & config info. 
+** Andrew: 
+*** That’s MCU+ SDK on GitHub, which is a huge solution.  We can add the instructions & linking.
+*** Trying to figure out what the layering should look like in OpenAMP.  Trouble is we have examples & integration code in all 3 layers.  If you could clear that up, we don't need this PR.
+** Arnaud: Perfect world would be to move application part in System Reference w/ README that explains how to run on AMD or TI platform
+** Andrew: Then OpenAMP repo would become just a library & would rip out the examples
+** Bill: That's the goal & in transition period now.  
+** Andrew: If we're aligned on that, then this PR can be ignored.
+** Tanmay: Then you don't have to worry about examples under Linux except for multi-services.  That is going to be our default example.  We included the 3 other examples b/c legacy Xilinx examples.  If Andrew is going Zephyr path, look at multi-services.
+** Andrew: We've been showing off matrix multiply internally, so would like that kept alive.
+** Tanmay: Zephyr is not available for that
+** Andrew: We've just been doing baremetal for that
+** Bill: Do you have a demo that uses TI SDK?
+** Andrew: We ship the alternative to this.  There are other simple demos in our SDK that maybe could be ported to here.  Agree they would be good to get ported as more system reference demos.
+** Bill: SDK has own RPMsg stack
+** Andrew: Trying to push customers to get away from their own stack
+** Bill: Have a way to get baremetal in w/ AMD, ST SDKs. Potentially TI.
+** Arnaud: ST has own baremetal environment w/ fork of OpenAMP b/c want to support several IDEs.  So we have to make some adaptations.  We build all the sources in 1 project (not the library).  Don't think we have something that could be run on ST platform in system reference.
+* Q2/Q3 task tracking status
+** Arnaud
+*** Virtio MMIO discussed in meeting this week
+*** Intern provided source code to run Zephyr example w/ Virtio MMIO on virtio IIC device relying on OpenAMP.  Zephyr driver relies on virtio IIC device from OpenAMP.
+*** Shared source code w/ Bill
+*** Bill: Felipe is looking at it & will both try to run on HW.  Felipe is trying to make it work w/o daughter card & displays
+*** Arnaud is starting this work b/c intern wraps up at end of this week.  To be able to have something working, Arnaud will need to integrate intern's OpenAMP work somewhere & create associated system-reference example for Zephyr.  Zephyr has IIC EEPROM target that is very simple to use.  Trying to figure out how to reference in Zephyr to avoid forking.  Short term, can create branch for Nicholas' work (based on clean upstream).
+*** Bill: Felipe also has some patches for Zephyr that he needs for his example.  Would like to build next virtio experimental branch w/ what Arnaud & Felipe both need - not ready for main yet.
+*** Arnaud: Similarly for Linux part & replacing the sensor by EEPROM
+** Bill
+*** 1st item: Felipe has standalone version working, but has not been reviewed.
+*** Not tracked: Bill sent email today to NXP about their reference board. Suggesting iMX8 for now & transition iMX9 when they have the upstream kernel support ready.  If they want to go straight to 9, then want to know when they will be ready for upstream.
+*** Arnaud: They pushed a series upstream on Linux & on Zephyr to be able to play OpenAMP resource table example from Zephyr.  They have some issue due to synchronization between remote processor & main processor b/c they want to kick the Linux part when they are ready.  Today kick is Linux to Zephyr.  They would like kick from Zephyr to Linux.  Discussion happening on that.  Mail from Daniel to Mathieu.  ACK in mailbox driver to send the kick.
+**** https://github.com/zephyrproject-rtos/zephyr/pull/61709
+**** Once they have this working, they should be able to run OpenAMP system reference multi-system example
+*** Bill: More interested in their M than their DSP.  This looks like it's for DSP w/ iMX8.  Think Cortex-M stuff for iMX8 is already upstream for Zephyr & Linux.  They were suggesting iMX9 as OpenAMP reference, which is maybe not ready yet.  OpenAMP would have to carry a lot of patches for kernel & Zephyr - rather they get upstream first.  Also, more ppl have iMX8
+** Dan
+*** Tasks have been pushed to waiting list.  No changes to these tasks.
+*** Bill: Arnaud accepted Dan's PRs into main.  So, should be able to do native legacy virtio mmio?
+*** Dan: Almost true.  What's debatable is how we allocate virtqueues & place them in the shared memory region. Not sure current API allows.  Was using set of macros which is set of Zephyr b/c didn't get merged as part of this PR.  Need to figure out how to use existing API or tweak it to get the queues to be in the right region.  Then we'll be able to use the drivers to show native legacy virtio mmio.  This work is still planned.
+*** Bill: Think we need someone working on 1.x of non-legacy virtio native.  Does Dan have b/w, or assign someone from Linaro?
+*** Dan: Want to try to get legacy stuff done, before moving on to 1.1.
+*** Bill: Upstream will want implementation on 1.x, not legacy.  Aside from order, is 1.x in Dan's scope?
+*** Dan: It's within scope, but b/w is the issue.
+*** Bill will defer this question for a month
+** Hari
+*** AI64 is now our reference platform.  Andrew discussed PR about AM64 (related) and baremetal.
+** Tanmay
+*** Updated task list earlier
+*** Zephyr driver is merged in upstream repo, so moved the task to done
+*** Shared interrupt controller: Have something working in repo
+*** Virtio experimental branch for IPI that directly writes into registers.  Since we now have driver, would Dan like to use it for IPI communication?
+*** Dan: Yes, will switch to new IPI mechanism when update the samples & Zephyr driver to work w/ openamp layer.
+*** When upstreamed the driver, got comment to introduce mailbox driver instead of IPM for userspace.  But, we use IPM API in OpenAMP.  So, they accepted it.  We should still implement mailbox at some point.
+*** Arnaud: May need some kind of wrapper.  Open to proposals.
+
+
 = 2023-07-26 =
 == Attended ==
 * Bill, Tanmay, Nishanth, Dan, Tammy, Tomas, Nathalie
