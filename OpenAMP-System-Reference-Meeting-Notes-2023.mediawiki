@@ -1,3 +1,91 @@
+= 2023-09-06 =
+== Attended ==
+* Bill, Dan, Tomas, Hari, Tanmay, Nathalie, Nishanth
+== Agenda ==
+* Tomas: Have we looked at doing OpenAMP / System Reference for other architectures, or considered for future?
+* Nishanth: Zephyr & System DT: How to do as a holistic view?
+* Google Summer of Code: TI projects from this summer & brainstorming for next summer
+* Q2/Q3 task tracking status
+* Individual updates
+== Decisions/conclusions ==
+* Haven't really looked at system reference for other architectures yet
+* Would like RISC-V to standardize AMP & DT in similar way to Arm & not do yet another way
+* It would be really interesting if Lopper could start w/ kernel DT & transform into System DT
+* We can probably come up with a few potential GSOC project topics
+== Action items ==
+* Tomas & Nishanth: Discuss OpenAMP with RISC-V Foundation at Santa Clara event
+* Tomas: Check if anyone at AMD is working on System DT for RISC-V
+* Nathalie: Put on agenda for next call to discuss starting w/ kernel DT & transforming into System DT w/ Lopper and invite Bruce
+* Nathalie to create a Google doc where ppl can drop in their brainstorm ideas & we can look at the list next time
+* Nishanth will work on cleaner video of the GSOC projects, let us know when the more polished one is on Beagle channel & we will link to it in our Playlist on OpenAMP channel
+* Dan will add tasks that he's working on to the [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing task tracking sheet]
+== Notes ==
+* Tomas: Have we looked at doing system reference for other architectures?  Or, considered for the future?
+** Dan: WR has some unsupported BSPs for some popular RISC-V boards & run VxWorks
+** Tomas: 
+*** AMD has soft cores based on RISC-V.  Might be good to get some RISC-V folks involved in OpenAMP & might reach out to RISE (like the Linaro of RISC-V).
+*** Would like OpenAMP to be working architectures, but would need someone coming
+** Bill: Would like to see someone w/ heterogeneous SoC doing the same things you're doing on MPSoC
+** Bill: Has TI looked at System DT?
+*** Nishanth: We did.  Looking at it for Zephyr enablement.  Unifying SDT & kernel DT definition - same challenge, different views.  Would like to maintain compatible similar to what kernel DT is in drivers.  Zephyr has forked from what kernel is using, but not much reason for that fork.  Seeing same on U-Boot.  See possibility to unify.
+*** Tomas: We hope that DTs look the same, but for the specific things good to have SDT with everything in it & then can have framework w/ Lopper to translate.
+*** Nishanth: Struggling w/ bindings check.  Kernel has more elegant bindings check.  Would like to have similar in Zephyr & U-Boot.  Don't want our customers to have to learn 3 different DT formats (Kernel, Zephyr, U-Boot).
+*** Tomas: Thinking would like RISC-V to not invent another standard - would like DT & AMP to be handled similarly.
+*** Nishanth: U-Boot closer to kernel, Zephyr forked out even for RISC-V.  Should probably discuss at RISC-V Foundation. RISE bit different focus.
+*** Tomas: Pointed out to RISE that embedded could use some standardization.
+*** Nishanth: Mostly seeing SMP systems.
+*** Tomas: Think ppl will start mixing ISAs
+** https://www.beagleboard.org/boards/beaglev-ahead is a new RSIC-V board.  It has DSPs and ISPs but no GP MCU
+** Nishanth: Are we looking at integrating RISC-V into System DT?
+*** Tomas: So far, no one externally.  Need to check w/ internal team if they are, but think they're doing much work similar to what was done for Arm (for baremetal & FreeRTOS).
+** Tomas: Will bring up at OpenAMP Board or TSC call
+** Nishanth: Will be good to bring up OpenAMP w/ RISC-V Foundation at Santa Clara event
+* Nishanth: Zephyr & System DT – how to do as a holistic view?
+** Bill: 
+*** Talked to Marti before he left Nordic.  For asymmetric SOC w/ Linux as a target, would be big churn to change lots of devices.  
+*** Lopper can do transforms - the input could still be a standard DT & could manipulate
+** Nishanth
+*** Hoping to get these tools integrated into DT schema & DTC
+*** Discussed w/ Tom & few others about Lopper & if we could integrate w/ U-Boot
+** Bill: Think U-Boot is smaller issue. They didn't change IIC binding, just added their own properties.
+** Nishanth: 
+*** They got some upstream (Michal from AMD using, we are using).  
+*** Really, you shouldn't have to change the HW description
+** Bill: Zephyr started w/ different description of HW, describing the same thing but different language.  Most of the MCU consumers of Zephyrs - will they see much value in having to go change their bindings.
+** Nishanth: 
+*** Agree. Splitting the scope.  Have to document.
+*** TI is in early stages w/ 3-4 peripherals.  What guidelines should we follow?
+*** e.g. GPIO nexus to handle >32 GPIOs in HW block is described in DT
+*** Can probably come up with some guidelines, but the core binding would probably be in kernel DT
+*** Or, if other SW ecosystems want to use it, need some DT schema equivalent.  We don't have that.
+** Bill: AMD Xilinx HW can mutate for each customer, so what gets checked into kernel isn't that interesting.  In other markets, where HW doesn't mutate, what is checked into kernel is important.  If Lopper took what's in kernel & transform into SDT that other operating systems could use - flipping the inputs & outputs.
+*** Tomas: Would be interesting to us.  Do have customers that start w/ kernel DT & we are trying to move to System DT.  Worth looking into.  Will bring it up w/ Stefano & Bruce - might increase interest in System DT if you didn't need 2 ways to do things.
+*** Nishanth: Microcontrollers have SVD & quite a few tools around that.  Would be interesting to stitch to System DT.
+*** Tomas: Especially if you can do it in scalable way.  Power of DT is that you can split things in different ways & get repeatable process.
+*** Nathalie: Put on agenda for next call to discuss starting w/ kernel DT & transforming into System DT w/ Lopper
+*** SVD: https://www.keil.com/pack/doc/CMSIS/SVD/html/index.html
+* Google Summer of Code
+** Nishanth: 
+*** Posted Prashanth's video of integration of mailbox.  Patches to Zephyr master are still outstanding.  Would like to get that upstream & then post video to Beagle channel.
+*** Kendall only did internal video for baremetal & would like to have a public video for that.
+*** Part Marketing, Tech showcasing, Hiring opportunities.  Had students complete projects w/ POC: Zephyr, Baremetal & OpenAMP.
+*** Students struggle w/ the community code contribution aspect.  Do have to plan for upstreaming work to go on after the internship is done.  Period is only 3 months. 
+*** How to maintain after POC, if it's successful.  Need someone to pick it up & bring rest of org around & carry it forward.
+** Bill:
+*** Could probably brainstorm a few topics.  Once we get vitio MMIO basics done, there will be lots of devices/protocols that we won't have.  
+*** Taking that & adding to the list of supported protocols w/ Zephyr, Linux, QEMU would be a good GSOC project.
+*** Getting System DT for a different processor might be challenging but interesting.
+** Nishanth:
+*** Good to have the master list & prioritize to use for internships & GSOC b/c not all topics are accepted by Google.
+*** Expect we will get interns next year too & may be able to attack some topics from TI side.
+** Nathalie to create a Google doc where ppl can drop in their brainstorm ideas & we can look at the list next time
+** Nishanth will work on cleaner video of the GSOC projects, let us know when the more polished one is on Beagle channel & we will link to it in our Playlist on OpenAMP channel
+* Task tracking
+** Dan will add tasks that he's working on to the task tracking sheet
+** Nishanth forwarded Tanmay's patchwork links & Hari responded
+
+
+
 = 2023-08-23 =
 == Attended ==
 * Bill Mills, Tanmay Shah, Andrew Davis, Arnaud Pouliquen, Dan Milea, Nathalie Chan King Choy, Hari Nagalla
