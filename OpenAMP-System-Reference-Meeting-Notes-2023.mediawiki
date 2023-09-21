@@ -1,3 +1,145 @@
+= 2023-09-20 =
+== Attended ==
+* Nishanth, Tomas, Arnaud, Dan, Stefano, Tammy, Tanmay, Nathalie, Bruce
+
+== Agenda ==
+* System Device Tree: 
+** Are there things we can do in this group to make sure it gets into Yocto, works with our reference platforms, 1st class citizen, etc.
+** AMD Xilinx HW can mutate for each customer, so what gets checked into kernel isn't that interesting.  In other markets, where HW doesn't mutate, what is checked into kernel is important.  If Lopper took what's in kernel & transform into SDT that other operating systems could use - flipping the inputs & outputs.  Might increase interest in System DT if you didn't need 2 ways to do things.
+* Discuss [https://docs.google.com/document/d/1zHxaMVERQwfh-Sy5ulFACi6NO58ENOdsC04dag1st64/edit?usp=sharing brainstorm list of Google Summer Of Code topics].
+**If you have trouble accessing this link, then contact me directly and let me know your Google account email.
+**Reminder to add your ideas to the brainstorm list before the call :)
+* Q2/Q3 task tracking status
+* Individual updates
+
+== Decisions/conclusions ==
+* Would like the architectures, operating systems, etc. to standardize around DT
+* Lopper tooling as infrastructure that can be beneficial to those using DT
+
+== Action items ==
+* Tomas to bring up Lopper integration at future TSC & board calls (e.g. w/ U-Boot)
+
+== Notes ==
+* How can we make System DT & Lopper more pervasive in other areas (e.g. Zephyr, RISC-V, U-Boot)
+** Nishanth
+*** Submitted a talk on System DT to Linux Plumbers micro-conference on Internet of Things
+*** Challenges in DT sync
+**** Zephyr is using Lopper to an extent, U-Boot is not
+**** How bindings are handled for the different DT styles
+**** Validating the DT per the bindings
+***** More seamless in kernel in kernel
+** Tomas: Want to see how we can use Lopper & System DT in more and more places
+*** Stefano defined system DT
+*** Bruce writes Lopper (but he has not joined yet)
+*** How can we make it more applicable to more things?
+*** Have started to use it in Xen Hypervisor
+*** AMD Xilinx getting it into product in next release w/ CPU clusters 
+** Nishanth: 
+*** Seeing similar interest w/ RISC-V vendors
+*** DT description for system config auto-generation
+*** Starting to become a challenge: What language are we going to use to talk
+** Tomas: Starting to talk to RISE (SW ecosystem around RISC-V).  They have bene looking at server & trying to convince them they should look more at Embedded.  Want to have same tooling & standards.  Would be good to know who in RISC-V community would be interested.
+*** Nishanth: Think all of them are!
+** Nishanth: Under HIP umbrella?
+** Tomas: Stefano is leading System DT working group under OpenAMP.  But, in OSS everything is meshing together. DT ppl, Linaro interested.  Much work behind the scenes, but haven't had a meeting in a while.  Maybe we should have a RISC-V focused System DT call.
+** Stefano: 
+*** Would be good to hear RISC-V requirements
+*** Jan-June were working w/ Zephyr community to help Zephyr adopt it.  They have issue w/ some SoCs having same address for different devices depending on secure/non-secure.  Made some changes in spec to accommodate.
+*** OpenAMP topics are more settled
+** Bruce:
+*** Some use cases have gone quiet b/c it's working
+*** Zephyr - spec
+**** Would like to consolidate competing ideas about 1 source of truth, then have spec back it up, then have our tools do it the easiest
+*** We use in Yocto to configure builds & configure guest domains automatically when building Xen systems in meta-virtualization
+*** Would like to extend it further
+** Tomas: Anything around U-Boot?
+** Nishanth:
+*** We have R5 core that starts booting in K3 architecture.  Linux has different view of SoC.  
+*** We handled by creating another DTS file where we override the properties.  Feels like an artificial way to fix it.  Saw similar in Zephyr for GPIO nexus.
+*** Irritating that each OS has their style
+** Tomas: This is what Lopper is good at.  Have you tried it?
+** Nishanth: played w/ it a little, but not looked into the mechanics
+** Tomas: 
+*** Lopper is a framework that can read bunch of things, write bunch of things & do transformations.  Have richer formats than just DT (e.g. YAML).  Can write "lop" w/ pattern matching (data driven).
+*** Bruce is adding more general python things (e.g. tree manipulation)
+** Bruce:
+*** We're aware that certain things we like to do w/ System DT to generate OS-specific DT & firmware files
+*** You could use pre-processor includes & DT overlays to do similar things to what we do when we create the OS DT or processor-specific DT.  But can lose track of things that way.
+*** Lopper can also produce overlays & make sure it matches overall system view.  Could potentially simplify.
+*** More expressive to carry 1 tree & simple readable rules, which is why prefer YAML.  
+*** Get checking & simple & complex operations.  Looking for challenging situation to simplify w/ Lopper.
+**** e.g. Have assist to do bus tracking
+** Tomas: Who else using system DT?
+*** Dan: We are not using System DT yet.  Using DT everywhere.  VxWorks aligning to official upstream format of DT b/c we had diverged & that effort is ongoing.  Think System DT is the way to go for heterogeneous systems, so think we'll get there eventually.
+** Tomas: Wind River & Siemens have hypervisors.  How is Xen using System DT?
+** Stefano: 
+*** Have # of static VMs you have to define somehow & need to configure the system.  Instead of hypervisors having to come up w/ their own format (especially b/c want tooling - UI, checking).  System DT attemps to give you generic way to describe these using basic DT format.  Similar/same to AMP case w/ different domains.
+*** We are using w/ Dom0-less (static config of Xen w/ domains created at boot time).  Well aligned w/ system DT.
+*** Using on Arm. Getting into RISC-V and X86. 
+*** We have quite a bit of tooling around the configuration (e.g. translation, UI)
+** Tammy:
+*** Siemens uses System DT also for AMP & other things
+*** Not sure where we got format for remoteproc
+*** Use upstream vendor implementation
+*** Have we standardized on remoteproc node on OpenAMP?
+** Stefano: 
+*** Think we do have public examples.  Need to double check if it's in the spec.  There are some interesting extra properties that need to be described. Were discussing internally a few days ago.
+** Tomas:
+*** W/ remoteproc & RPMsg.  So hard to describe.  Linux have to describe ring buffers.  For RTOS have to use #defines.  Was a pain, now can put in domain.yaml & put YAML anchors - define in 1 place, process it & use in multiple places.  1 true source gets rid of a lot of mistakes of things getting out of sync.
+** Nishanth: Do you maintain your system DT in separate repo or common?
+** Tomas: 
+*** AMD Xilinx generates the DT b/c we have board & SoC & programmable fabric.  There is an upstream DT, but it's not that useful.  SoC snippets, board snippets, pins can be used in different ways so need to state how used.
+*** Bill had suggested that others don't have this HW configurability need & put more weight on Linux DT.  Could you generate System DT from Linux DT?
+** Nishanth:  Was thinking similar
+** Tomas:
+*** Sounds like it would be do-able.  Want to make sure it's done in a way that would be usable to ppl.
+*** For many cases, the "standard" comes from Linux DT.
+** Stefano:
+*** Complex topic.  What was suggested is do-able & ppl do similar.
+*** Having DT live in Linux does pose some problems, but currently the most practical place
+** Tomas:
+*** Linaro had an effort to improve DT
+*** Folks in Linux land didn't want to remove DT from Linux
+** Nishanth:
+*** Hit many of these points in our work
+*** Mathieu had made a good point
+**** FW on microcontroller on side. How to provide something consistent for them?  Zephyr build would be completely separate.
+*** Also some topics that Tammy mentioned are relevant to TI
+*** Is this something that could make sense to focus on attacking next year?
+** Tomas:
+*** Even if we wouldn't use the feature, we're interested to make it more adoptable b/c helps up.
+*** Think most of the work will be for ppl to come into agreement on what they want.  Then think should be straightforward to implement the tooling.
+*** Being able to configure everything means AMD Xilinx needs all the flexibility.  Will want to make it suit all different SoCs. Would want real users/clients like yourselves instead of theoretical suitability.
+*** Think Bill would also be interested in looking at this.  But, should probably drive through the System DT working group instead of System Reference (end-to-end examples).
+*** Messiness around U-Boot: Are there ways to use Lopper (maybe not System DT) to make it more data-driven to add things to U-Boot b/c needs to know more than what Linux needs.
+** Nishanth: Has Bruce talked to Simon Glass?
+*** Bruce: In Prague, briefly.  He & others wrangling DTs understand why we have Lopper.  Worth spending time to discuss w/ ppl like that & understand how to accommodate their needs.
+*** Nishanth: U-Boot Lopper integration could be interesting GSOC project (added to the brainstorm sheet)
+*** Tomas: Should bring up in OpenAMP TSC & Board calls.  Could figure out who is interested & set up dedicated call.
+** Arnaud: 
+*** Loic is following System DT for ST.  Need system to have consistent DT.  Today, we just have some overview of Lopper based on intern's work.  Haven't had time to look at Lopper in depth.
+*** We are trying to push device bus on Linux side to check access rights to some peripherals.  Relevant to System DT.  Want to have IP that are assigned to secure world & co-processor.  Want to be able to check we can use it before probing.
+*** https://patchwork.kernel.org/project/linux-dmaengine/list/?series=762784&state=*
+*** Recall AMD Xilinx had protection/firewall discussion w/ Rob
+*** In Linux, we have bus where have to check access rights of IP based on system firewalling.  Then need consistent DT w/ components.  Think Lopper is good tool for that.
+** Tomas: When you have to express that you can access device between 1 part of system & not another.
+** Nishanth: We took another route.  TI security told us not to do in DT.  Use ___ and authenticate at boot.
+*** https://lore.kernel.org/u-boot/20230906051840.3747bkybpqd2m4gg@ula0497581/
+** Stefano: For Xen we had requirement of secure boot.  Configuration of multiple domains is described in DT.  We solved problem w/ U-Boot's ability to encrypt multiple binaries & check signatures.  Can bundle together & check signature at boot time.
+** Tomas: Protection & firewalls is not yet mature w/ DT.  Interested in what can be done there.
+** Nathalie: Any other DT topics?
+** Tomas: 
+*** We have our own SDK where we can build, but want to make sure when you use Yocto matches
+*** Our design tools give us System DT & domain.yaml.  OS type flag in domain.yaml to indicate if for Linux, baremetal, etc.  We have a prepare step gen-machine-conf w/ Lopper that generates what Yocto build needs, so that we don't have to change build system.  
+* Individual updates
+** Arnaud: no update
+** Dan: Added new items to list.  Rebased everything for native virtio on top of latest lib openamp commits.  Will create another PR once deal with some details.
+** Nishanth: Andrew still looking at libmetal w/ baremetal R5 stuff but got diverted for a few weeks.  For video, want patches merged (maintainer on vacation)
+** Tammy: Need to carve out some time next week & target PR end of next week.
+** Tammy: Ported multi-service demo on KV260.  Tested on QEMU but not HW yet.  Will create PR
+
+
+
 = 2023-09-06 =
 == Attended ==
 * Bill, Dan, Tomas, Hari, Tanmay, Nathalie, Nishanth
