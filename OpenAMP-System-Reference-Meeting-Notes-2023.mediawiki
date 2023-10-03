@@ -23,6 +23,7 @@
 * How can we make System DT & Lopper more pervasive in other areas (e.g. Zephyr, RISC-V, U-Boot)
 ** Nishanth
 *** Submitted a talk on System DT to Linux Plumbers micro-conference on Internet of Things
+**** https://lpc.events/event/17/contributions/1547/
 *** Challenges in DT sync
 **** Zephyr is using Lopper to an extent, U-Boot is not
 **** How bindings are handled for the different DT styles
