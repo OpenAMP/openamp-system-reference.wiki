@@ -1,3 +1,119 @@
+= 2023-10-04 = 
+== Attended ==
+* Bill, Tammy, Arnaud, Dan, Hari, Tanmay, Nathalie, Bruce, Tomas
+== Agenda ==
+* OpenAMP GitHub
+* Linux DT -> Lopper -> System DT 
+* HPP update & outlook https://linaro.atlassian.net/wiki/spaces/HPP/pages/29003218948/2023-09+Update
+* Anything to discuss related to the upcoming OpenAMP release? (Feature Freeze 10/15)
+** Demo refresh (not on main)
+* Q2/Q3 task tracking status
+* Individual updates
+== Decisions/conclusions ==
+* OpenAMP GitHub
+** Tag virtio-exp branch, then re-base on top of main to get updated openamp library.  Dan to own this branch.
+** Have another branch with ST+Linaro work.  ST+Linaro to own that branch.
+* Linux DT -> Lopper -> System DT 
+** This could help System DT to become more pervasive
+** Bruce interested to work on it
+** Timeline TBD and will need a real test usecase (TI? ST? NXP?)
+== Action items ==
+* Bill to ping Nishanth about if he'd be interested in the Zephyr work being the real test use case for Linux DT -> Lopper -> System DT
+* Bruce to share simplified YAML documentation
+* Arnaud to list OpenAMP GitHub members & propose new list of who should have more/less privileges
+== Notes ==
+* Bill: Doing some QEMU work.  Would like to do QEMU staging repo in OpenAMP.  Want to start clean, not on virtio-exp branch.  Virtio-exp2 branch, or tab & rebase.  Does Arnaud have a preference?
+** Arnaud: No preference.  Maybe more impact to Dan's work.
+** Dan: Easy to cherry pick commits & move on top of existing OpenAMP main branch.  Checked that it works.  Keep existing virtio-exp branch to have snapshot of how things work & easily reproduce what we had.  Either rename branch to staging or some new branch based on HEAD of OpenAMP+bunch of commits (still experimental, still working on getting everything in main)
+** Arnaud: Can name existing branch "-old" and create new one once we release
+** Dan: Can do merge if have push rights to new virtio-exp
+** Bill: Not convinced everything in virtio-exp should go into new branch
+** Dan: Agree.  Some stuff needed to show device drivers, otherwise you end up w/ current WIP state w/ just framework that's in main.
+** Arnaud: Should be able to merge work from intern on this branch.
+** Bill: Felipe is trying to take his & Nicholas' work & merge together.  Also trying to refactor more work into OpenAMP library instead of always in Zephyr.  He has serial, i2c & __ as his targets.  Not tackling network yet.  Maybe should discuss next week.
+** Dan: Can't make next week's call
+** Bill: Propose to keep branch name same.  Put tag on what old one was & re-base on top of main.  That way it is everything Dan had, but w/ updated openamp library.  Dan can be owner of this branch.
+** Dan: OK
+** Bill: Create new branch w/ ST+Linaro stuff.  We'll be owner of that.
+** Arnaud, Dan: OK
+* Bill: Linux DT -> Lopper -> System DT 
+** Most ppl view kernel.org as the canonical DT
+** System DT & Lopper assume System DT living somewhere else is the canonical DT & you generate the Linux DT. Could we flip that?  Maybe needs some extra info, like for R5.
+** Bruce: Agree it's a good use case & would solve the problem, with bits added.
+** Bill: Wonder if upstream kernel.org would accept the System DT fragments that turn it into a System DT & Lopper does the transformation.
+** Bruce: May have to do some work, but think it's not that far removed from DTSIs, which are already accepted
+** Tomas: If we have a separate fragment w/ the R5 or other cluster stuff or other buses/devices that are no in Linux, we'd put in separate file & Lopper would merge & transform? Sounds straightforward…
+** Bruce: Depends if you go route of simplified YAML, maybe there is info that could be inferred & do more transformation.  Bit more than what you could do with DTSI & preprocessor & sed/awk.
+** Bill: Sounds OK.  Solution would look ugly w/ preprocessor if it was possible.
+** Tomas: Agree, Lopper would give us cleaner & easier to read System DT.
+** Bruce: Rest of workflows could generate other bits (e.g. baremetal)
+** Tomas: If we want to do that, it would be good to have a test use case from upstream.  Have some stuff upstream in Linux?
+** Bruce: We do have Xilinx stuff upstream, but it's simplified for Michal's defconfigs.  Think we generate System DT from design files.
+** Bill: In OpenAMP, the candidates would be ST, TI & NXP.
+** Tomas: They would have to add their M cores, or other info.
+** Bill: Nishanth interested in System DT wrt Zephyr
+** Hari: I'm not involved in those discussions.  Still experimental & not productized.
+** Bill: Not thinking product level demo, just need someone interested in prototyping something.  Maybe this could fit into what they're doing w/ prototyping Zephyr.
+** Bill to ping Nishanth about if he'd be interested in the Zephyr work being the real test use case for Linux DT -> Lopper -> System DT
+** Tomas: We want System DT to become pervasive, so want to do this.  TBD how timing will work out.  Will need real test use case.
+** Bill: Need to update on simplified YAML
+** Bruce: Close to finished on documentation on simplified YAML
+** Bruce to share simplified YAML documentation
+* Bill: HPP update
+** https://linaro.atlassian.net/wiki/spaces/HPP/pages/29003218948/2023-09+Update
+** Finding that other ppl are trying to do similar things to what we're doing, so likely to have bigger impact than AMP
+*** Normal, secure space
+*** Google project
+*** Safety Certified Xen might need some of this stuff
+** Cross-RTOS library for virtio
+*** We would do the transport layers, but not stuff like sound
+** RPMsg & remoteproc
+*** Want to do more demo platforms
+*** Linaro working on 2 QEMUs talking to each other through ivshmem
+**** Could do X86 on 1 side, but not doing at the moment
+**** A53 (Linux or Zephyr - testing Zephyr)
+**** M3 (Zephyr, future: FreeRTOS or baremetal to test cross-RTOS)
+**** Future: ArmV8 Xen w/ multiple OS under Xen
+** Got good prototype demo on ST side w/ M4 & A7 over I2C
+** Dual QEMU Demo works w/ upstream QEMU & upstream OpenAMP
+*** Virtio serial prototype working in that configuration
+*** Prototype of A53 as device & enabled UIO to provide access to shared memory, interrupt & notification method.  Need to build QEMU device model.
+** Native virtio will be tested with QEMU as device: A53 Zephyr w/ QEMU providing the virtio devices.  Want to refresh the Dec demo.
+** For end of 2023 target 
+*** "Upstream" = virtio-exp2 branch
+*** Native virtio (Dan's Dec demo): upstream OpenAMP, TBD if upstream Zephyr
+** Arnaud: No work to enable virtio on top of existing remoteproc virtio transport?
+*** Bill: Not sure if that will make it into this year, unless Arnaud can focus on it.  Arnaud's M4 Zephyr + A7 Linux branches & kernel staging on a branch is working towards that.  
+*** Arnaud: OK, no strong requirement & not much time.  Today the STM1 demo is based on virtio-mmio.  Know can play w/ remoteproc virtio in parallel.
+*** Bill: ST preference to use virtio-mmio instead of remoteproc virtio?  
+*** Arnaud: Virtio-mmio transport layer is in spec of __ so we have the old implementation for RPMsg.  For MP1, we have limited memory.  For MP2 platform, will have more memory & becomes interesting to also use virtio-mmio which allows description of devices in DT.  Updating last yr's demo would require a lot of work on remoteproc.
+*** Bill: Think virtio-mmio will only be accepted for 1.x, so would need to run in non-legacy.  Think we haven't done that yet.
+** 2024 priorities
+*** Get our prototypes upstreamed to spec, kernel, QEMU, RustVMM, OpenAMP libs, Zephyr
+*** Virtio-FFA doesn't seem to have much to it yet.  Need to figure out what we want to do & what they want to do.  Can we unify what we both want to do to the spec.
+*** Sound is iffy b/c doesn't belong in library, but maybe external device & driver would want to use OpenAMP library to do.  Sound would be easier than GPU
+*** X86+Arm on PCIe card.  Raspberry Pi 5 uses PCIe internally to its south bridge chip & x1 PCIe connector.  If we could get M2 hat.  Some Xilinx FPGAs plug into M2 slot.  If could be RC & EP, could do RPi5-RPi5
+*** Non-transparent bridges: 2 device with PCIe root complexes that connect over non-transparent bridge that can be endpoint to both sides so they can share some memory.  Similar to ivshmem.  This is production in Automotive.
+*** Arnaud: What about Linux part of virtio?
+**** Bill: The upstreaming bullet covers that
+*** Tanmay: We will work on refactoring demos & libraries as part of this?
+**** Bill: Would like to include that.  Would like to see the demos on KV260 at end of year.  Maybe Q1 of 2024.
+**** Tanmay: What about the existing apps that we are trying to get into OpenAMP System Reference
+**** Bill: That's counted as "tax" to maintain the upstream project, like updating the docs.  Gustavo is helping us to make libmetal documentation improvements as he tries it out.  Will refresh the Dec Docker demo containers for the October release.
+** Backlog: 
+*** Felipe interested in ROS + uROS, which might be a good fit for Xilinx KR260
+* Q2/Q3 task tracking status
+** Updates made in sheet
+** Tammy: Have PR open for review in OpenAMP.
+* Bill: Board topic
+** Will suggest that we update the OpenAMP GitHub organization to "Team" level
+** We have 11 team members today -> $500/year
+** Wondering if we should downgrade some contributors who have not been active in several years
+*** Arnaud: have been discussing that w/ Ed.  Can list the members & propose a new list.  May want to add some ppl.  
+*** Arnaud to list OpenAMP GitHub members & propose new list of who should have more/less privileges
+
+
+
 = 2023-09-20 =
 == Attended ==
 * Nishanth, Tomas, Arnaud, Dan, Stefano, Tammy, Tanmay, Nathalie, Bruce
