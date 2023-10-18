@@ -1,3 +1,87 @@
+= 2023-10-18 = 
+== Attended ==
+* Arnaud, Felipe, Tammy, Bill, Tomas, Tanmay, Nathalie, Dan, Bruce
+
+== Agenda ==
+* Bill/Arnaud GitHub repo & manifest proposal
+* Submodules & Lopper/System DT
+* Docs
+* Felipe: Virtio MMIO drivers in Virtio native mode
+* Arnaud: Test plan & release
+* [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing Task Tracking sheet]
+
+== Decisions/conclusions ==
+* We'll only tackle the glaring broken links in docs for 23.10 release
+* OK to create the new repository openamp-zephyr-modules in OpenAMP GitHub w/ README & populate rest w/ PRs.  Will test it with this release.
+* For System Reference testing for 23.10 release, use v3.5 Zephyr release (as modified by openamp-system-reference manifest)
+
+== Action items ==
+* (DONE) Nathalie to give Arnaud access to OpenAMP Google Drive at his ST address
+* Bill to create a PR & submit to Lopper for Readthedocs integration.  
+* Bruce to install Readthedocs, make the RTD project & set up the hooks, with guidance from Bill
+* Felipe: When Felipe has draft code, should submit PRs & add Dan as reviewer
+* Arnaud to move the 23.10 test plan sheet from his Google Drive to OpenAMP Google Drive after the release is completed (since others are already editing in the current location)
+* Tanmay to discuss w/ Ed who will own the usual release tests for baremetal & FreeRTOS ZynqMP in the RP call
+* Tanmay to check w/ Ed if we have a HW test for 1 R5 loading the other R5.  If we don't, then we can look into a QEMU platform to test it.
+* (DONE) Nathalie to update the burn-up chart tab to reflect the test plan structure
+
+== Notes ==
+* Bill & Arnaud have been prototyping changing manifest in OpenAMP System Reference 
+** Adding new repo at OpenAMP level for Zephyr modules w/ glue code for OpenAMP module + resources it needs for libmetal & openamp
+*** Will get cloned alongside openamp & libmetal libs
+*** Eclipses the definitions that come from Zephyr -> so you won't get openamp & libmetal from Zephyr any more
+** Tested w/ ST & KV260 
+** Want to create virtio-exp branch in OpenAMP System Reference that will clone all the virtio branches for everything we need.  May include some WIP samples.  Then we will need to remove the Zephyr code (won't need it).
+** Dan: Sounds good.
+** Will need to ensure we are aligned w/ Zephyr updates of Zephyr openamp modules.  Not difficult.
+*** They plan to change configuration around cache management
+** With separate repo, we can put tags on a consistent set, so will be easy to version along w/ everything else
+** Could also have separate branch to test Zephyr configurations
+** Should also work for stock apps & don’t' have to be doing OpenAMP System Reference 
+** Arnaud plans to test some more configurations
+** OK to create the new repository for OpenAMP Zephyr Modules in OpenAMP GitHub w/ README & populate rest w/ PRs.  Will test it with this release.
+* Submodules for OpenAMP docs (library, libmetal, system reference) have support for regenerating the documents for every PR in those projects, so you can see how that PR would affect the docs.  Do we want that for DT spec & Lopper?
+** If so, Bill would need help to do that b/c it doesn't reside in OpenAMP GitHub
+** Bruce: Would be OK to do that & can help
+** Bill to create a PR & submit to Lopper for Readthedocs integration.  
+** Bruce to install Readthedocs, make the RTD project & set up the hooks, with guidance from Bill
+* Docs
+** April-Oct items have been addressed
+** The broken links issue is not yet fixed in this release.  Bill will fix the glaring ones.
+** Can we close https://github.com/OpenAMP/openamp-docs/issues/5 ?  Yes.  
+*** Bill closed it & anything new that comes up can be filed as a new issue.
+* Felipe: Virtio MMIO drivers in Virtio native mode
+** In upstream, we have common infrastructure to develop virtio-mmio from driver side
+** Dan implemented on virtio-exp branch for rng, serial & net drivers
+** Working on porting to upstream, takes some work to make compatible.  Upstream has some different names.
+** Testing from simple to complex cases
+*** Testing on RNG sample project on Zephyr
+*** Next: Serial & networking device
+** Will Felipe's work going to clash w/ Dan's?
+*** Dan focused on create & delete virtqueue b/c those creation routines are in Zephyr
+*** Dan & Felipe can sync up later
+*** Felipe: When Felipe has draft code, should submit PRs & add Dan as reviewer
+* Arnaud: Test plan & release
+** Code is now frozen for release
+** There are still several PRs in queue, mainly from Xiaomi, but they landed too late for this release
+** Time to start non-regression tests. Would like to have something to track the tests that we run for the release.  Created a [https://docs.google.com/spreadsheets/d/13vPZWMyRc78QQhKegg8zktH-IGAi2mcG/edit#gid=846680695 test plan tracking sheet], which we can also use as basis for testing future releases.
+*** Move it to OpenAMP Google Drive after the release is done
+*** Started to list some tests.  You can add tests & categories.
+*** Each test owner can mark off what we've done & also can mark ones that we won't test in this release as "Won't Do"
+*** For OpenAMP System Reference tests, should we use V3.5 Zephyr when it is released on Friday, or stick to RC3?  Let's go with the V3.5 Zephyr release (as modified by openamp-system-reference manifest).  Will be pointing to 23.10 main for libmetal & openamp w/ upstream Zephyr, until we tag it & then will get 23.10 tags after release.
+*** Nathalie to update the burn-up chart tab to reflect the test plan structure
+** Would like to make sure Tanmay doesn't duplicate Ed's testing
+*** We think Ed doesn't have KV260, probably has ZCU102
+*** Ben & Tanmay have also added a lot of changes, so harder for Ed to stay current for testing
+** Tanmay to discuss w/ Ed who will own the usual release tests for baremetal & FreeRTOS ZynqMP in the RP call
+** Remoteproc tests for openamp library
+*** Arnaud doesn't have a platform to test OpenAMP remoteproc
+*** Tanmay to check w/ Ed if we have a HW test for 1 R5 loading the other R5.  If we don't, then we can look into a QEMU platform to test it.
+* Task tracking status updated in [https://docs.google.com/spreadsheets/d/1N5eO0FDX-gqpJtBleh_iGn-k9gr3j-w8ByjPFsjIoB4/edit?usp=sharing Task Tracking sheet]
+		
+
+
+
 = 2023-10-04 = 
 == Attended ==
 * Bill, Tammy, Arnaud, Dan, Hari, Tanmay, Nathalie, Bruce, Tomas
