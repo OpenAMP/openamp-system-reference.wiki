@@ -1,3 +1,38 @@
+= 2023-11-15 = 
+
+
+== Attended  ==
+* Tammy, Dan, Arnaud, Nathalie
+
+== Agenda ==
+* Any release related topics?
+* Update OpenAMP elevator pitch deck
+* Task Tracking sheet
+
+== Decisions/conclusions ==
+* Very short call today!
+
+== Action items ==
+* None
+
+== Notes ==
+* Release: 
+** Bill would have the status about the CI, but can refer to the release status doc
+** Issue w/ starting ST board w/ current ST release
+* Pitch deck update
+** Should save for when we have Bill & Tomas in the call
+* Task tracking
+** Dan: 
+*** Align Zephyr task done
+*** For all the tasks, the alignment is done for latest version of Zephyr staging & OpenAMP, there is still some work to be done to get into Main branch
+*** Arnaud: Option that needs deeper discussion in the virtio meeting next week: 1st step could be to put API as non-stable API
+*** Dan: Think it's a good way forward
+** Arnaud: Can I remove the old virtio-exp branch from openamp?
+*** Dan: Yes, have back-up
+			
+
+
+
 = 2023-11-01 =
 
 == Attended ==
