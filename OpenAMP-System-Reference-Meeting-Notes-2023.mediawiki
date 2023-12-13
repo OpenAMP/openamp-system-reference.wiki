@@ -1,5 +1,79 @@
-= 2023-11-15 = 
+= 2023-12-13 =
 
+== Attended ==
+* Arnaud, Bill, Tomas, Tanmay, Nathalie
+
+== Agenda ==
+* Embedded Open Source Summit CFP closes 2nd week of Jan
+* Anything interesting to discuss from Linux Plumbers?
+* Promoting Nishanth’s presentation recording (LinkedIn, blog)
+* Updating the elevator pitch deck
+* Task Tracking sheet
+* Individual updates
+
+== Decisions/conclusions ==
+* AMP Virtio would be a good presentation for Embedded Open Source Summit (April in Seattle)
+
+== Action items ==
+* Bill will draft AMP Virtio proposal & send for review in 1st week of Jan
+* Bill will submit AMP Virtio proposal https://events.linuxfoundation.org/embedded-open-source-summit/program/cfp/#eoss-2024-events-and-suggested-topics
+* Nathalie: Create the website blog post & OpenAMP LinkedIn post for Nishanth's presentation at LPC using time-stamped link
+* Nathalie: Review AMP BOF video on Linaro Connect Resources page.  Ask Linaro Events if they can post to YouTube, or if we could post to OpenAMP channel.
+* Tanmay to test if kernel changes are backward compatible (old FW, FW that can negotiate this feature + new kernel w/ this feature, new FW+new kernel). 
+* Tanmay to post to list about RPMsg config to optimize size of buffer in January
+
+== Notes ==
+* Pitch deck: 
+** Removed bullets
+** The rest of Arnaud's changes were in later slides
+* CFP
+** Bill will submit AMP Virtio proposal https://events.linuxfoundation.org/embedded-open-source-summit/program/cfp/#eoss-2024-events-and-suggested-topics
+*** Will it be mature enough to show?  Want to have code in decent shape.  Have Virtio in Zephyr using QEMU.
+*** What problem? Our solution
+*** Likely will slant towards Zephyr as companion OS to Linux & also mention Xen
+**** More & more common use case
+*** Virtio & Xen devs may be in Linux track
+** Bill will aim to have something to us to review in 1st week of Jan
+* Anything relevant to System Reference from Linux Plumbers?
+** Nishanth presented
+*** Will want to use the link w/ the timestamp
+*** Promoting on LinkedIn for wider reach
+*** Putting in blog as record of what we've done
+*** Nishanth replied w/ the abstract, so assuming he's OK with us promoting it
+** PCI & IOMMU track
+*** PCI endpoint update
+*** Number of ppl trying to do virtio over PCI: 3 different approaches
+** Elisa project update on combining Linux, Xen & Zephyr
+*** They are trying to create a baseline
+** Using multi-config for Xilinx platform discussed between Tanmay & Bruce
+*** Currently FW not built w/ multi-config
+*** Need to figure out w/ Mark
+** Attached/detached feature: How to add in kernel
+*** Tanmay will present approaches at RP call & which chosen
+*** To discuss w/ Matthieu (Bill will miss call & has already given feedback)
+* Other things to promote?
+** OpenAMP BOF from spring is not in the OpenAMP playlist b/c it wasn't posted to YouTube
+** Can ask Linaro Events/Marketing if they can post to YouTube or if we can post it?
+* Task tracking
+** Arnaud: Discussed w/ Mathieu by email, but he has some other priorities right now
+** Bill: 
+*** Felipe looking at dual QEMU
+*** Issues w/ Xilinx QEMU last release
+**** Either need those issues fixed or look at other way
+**** Tanmay filed an internal ticket & someone is looking at it, but not sure if it will be fixed before end of 2023.  Tanmay will follow up to find out fix ETA.
+*** Infrastructure items were pending release being done
+**** Bill will do GitHub team change today in case need to react
+** Tanmay
+*** Discussing upstreaming TCM bindings w/ Mathieu
+*** RPMsg config to optimize size of buffer: 
+**** Arm working on it.  Need to discuss w/ Mathieu
+**** Existing patches from Xiaomi works on existing platforms supporting remoteproc & openamp library: Should we also merge the kernel changes, or wait for more proper solution?
+***** Bill: OK to have stepping stone, but changes backward compatible?  Thought there was something in the patch that would make it not work, but think it was fixable
+***** Tanmay to test if kernel changes are backward compatible (old FW, FW that can negotiate this feature + new kernel w/ this feature, new FW+new kernel)
+***** Tanmay to post to list about it in Jan
+
+
+= 2023-11-15 = 
 
 == Attended  ==
 * Tammy, Dan, Arnaud, Nathalie
