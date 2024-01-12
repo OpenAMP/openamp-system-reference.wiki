@@ -1,0 +1,65 @@
+= 2024-01-10 =
+== Attended ==
+* Bill
+* Tammy
+* Tomas
+* Arnaud
+* Dan
+* Stewart (AMD)
+* Nathalie
+
+== Agenda ==
+* Embedded Open Source Summit CFP due Jan 14
+* Plans for 2024
+* Individual updates
+
+== Action items ==
+* Bill will share draft AMP Virtio proposal & submit to Embedded Open Source Summit CFP (Jan 14 deadline)
+** https://events.linuxfoundation.org/embedded-open-source-summit/program/cfp/#eoss-2024-events-and-suggested-topics
+* Tomas to find someone to work on getting System DT to work for System Reference, in context of HPP.
+* Stewart will check w/ Stefano if was already existing or would be new work: app example w/ performance measurement on AMD HW that Linaro can build upon to show real-time capabilities of Xen on generic HW with Zephyr as DomU
+* Arnaud will learn more about GitHub security policies
+* Nathalie to make 2024 task tracking sheet & send for others to populate
+* Nathalie to send an email to TSC list about GitHub main branch security policies & Ben to ask for suggestions on policies to implement
+
+== Notes ==
+* Embedded Open Source Summit CFP due Jan 14
+** Bill thought the deadline was end of Jan.  Will bump this task up in priority.
+* Plans for 2024
+** Bill: HPP
+*** Complete AMP Virtio
+**** Make sure it works in standard way
+**** W/ AMP SoCs
+**** Xen
+*** CI, Demos, docs
+*** Tomas: Should we push for any cleanup for System DT?
+**** Bill: Demos today are not using System DT
+**** Tomas: AMD coming out w/ System DT support in PetaLinux.   Would be great if we can do in generalized way, not just in AMD way.
+**** Bill: Need to rely on AMD to resource that.  HPP has resource constraints & probably already over-committed.
+**** Tomas to find someone to work on getting System DT to work for System Reference, in context of HPP.
+*** Will continue the alternate week sync for Virtio for at least 1HCY24
+** Arnaud:
+*** Finish upstream of management of signed firmware in OP-TEE.  OP-TEE part is upstream.  Have to upstream Linux part.
+*** Come back to Virtio-MMIO work.
+*** Start upstream of new STM32-MP2 platform
+** Dan:
+*** Virtio-MMIO & AMP Virtio
+** Stewart:
+*** Team is still doing 2024 planning
+*** Primarily focused on Xen & safety
+*** Integrating some Virtio PCI for Xen on Arm, including support of Virtio console
+*** Tomas: Xen team wasn't too involved in OpenAMP before, hopefully more going fwd
+*** Bill: Stefano has committed some support to help Linaro to prove real-time capabilities of Xen on generic HW using Zephyr as DomU & measuring the real-time performance.  Stefano would deliver an app example w/ performance measurement on AMD HW.  Pretty hot topic in Linaro, so eager to receive that example.  Unclear if it was a pre-existing thing.
+*** Stewart will check w/ Stefano if was already existing or would be new work: app example w/ performance measurement on AMD HW that Linaro can build upon to show real-time capabilities of Xen on generic HW with Zephyr as DomU
+** Tammy
+*** Nothing specific scheduled. Aside from doc & conference committee, open to participating in OpenAMP.  Approved by manager
+*** Tammy now working in emulation/simulation, HYCON, Hypervisor (Xen) & multi-core framework. 
+*** Tomas: Think Xen has a great future in Embedded.  Even better if within OpenAMP.  AMD open to helping w/ Xen.
+* Bill: Defining GitHub main branch security policies
+** GitHub account is upgraded to team level & we switched to annual billing.  $500/year for team size we have w/ extra storage for LFS that we were already paying $5/mo.
+** We can tighten up security on our main branches if we want.  Should think about policies.  e.g. Can say how many sign-offs on a PR & who can push to main.
+** Arnaud: OP-TEE has some security policies. 
+** Bill: Aware of Joachim's HW test facility, so understand.
+** Arnaud will learn more about GitHub security policies
+** Who else to pull in?  Ben had some opinions on security policies - low hanging fruit.  Maybe he can make a suggestion.
+** Nathalie to send an email to TSC list about GitHub main branch security policies & Ben to ask for suggestions on policies to implement
