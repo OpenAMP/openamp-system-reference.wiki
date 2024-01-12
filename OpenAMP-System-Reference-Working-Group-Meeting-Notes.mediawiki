@@ -1,5 +1,5 @@
 = 2024 notes =
-[OpenAMP-System-Reference-Meeting-Notes-2024|OpenAMP System Reference Meeting Notes 2024]
+[[OpenAMP-System-Reference-Meeting-Notes-2024|OpenAMP System Reference Meeting Notes 2024]]
 
 = 2023 notes =
 To avoid breaking 2022 links & going past max page length:
