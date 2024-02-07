@@ -1,3 +1,43 @@
+= 2024-02-07 = 
+
+== Attended ==
+* Tammy Leino, Arnaud Pouliquen, Tomas Evensen, Andrew Davis, Dan Milea, Nathalie Chan King Choy
+
+== Agenda ==
+* Review GitHub issues queues
+* Arnaud: Maybe good time to reach out to NXP for System Reference participation
+* All: 2024 task tracking/individual updates
+
+== Decisions/conclusions ==
+* Let's wait until we have Bill & Tanmay to review the issue queues
+
+== Action items ==
+* (IN PROGRESS) Nathalie to follow up on NXP System Reference platform thread when Bill is back & figure out how to loop in Iuliana
+* (DONE) Nathalie to share DTB discussion thread from Arnaud to Stefano & Bruce
+
+== Notes ==
+* Arnaud: NXP participating in Zephyr based on RPMsg.  Might be relevant to showing demos for OpenAMP.  Some Qs on Discord.
+** Last Nathalie recalls is we were discussing the platform & Bill's concern around availability & cost.
+** Nathalie to follow up on NXP System Reference platform thread when Bill is back & figure out how to loop in Iuliana
+** https://github.com/OpenAMP/open-amp/discussions/275#discussioncomment-8348275
+*** Iuliana Prodan is in Bucharest, so possibly different team from Jiafei in China
+* Arnaud updates:
+** Remoteproc OP-TEE discussion ongoing w/ Mathieu on Linux mailing list
+* Dan updates:
+** Have to sync w/ Felipe b/c some overlap w/ his commits to OpenAMP.  Mostly covered during the Virtio sync in the alternate slot to this call.
+* Andrew updates:
+** No updates on the items in the tracking sheet.  Put on pause.
+** Got some resourcing now to start looking at these again.
+** 1st task would be the libmetal OpenAMP example on Beagle platform.  Depends on system reference refactor.  
+* Tammy: No update
+* Tomas: No update
+* Arnaud: [https://lore.kernel.org/linux-remoteproc/f67cd822-4e29-71f2-7c42-e11dbaa6cd8c@kalrayinc.com/T/ Discussion on Linux remoteproc mailing list]
+** Kalray use case w/ co-processor firmware w/ DTB.  They ask how they can provide remoteproc firmware + DTB file.  This may be interesting to AMD & System DT.  
+** Tomas: Is Stefano involved in that discussion?
+** Arnaud: Don't know if Stefano is following remoteproc mailing list.  
+
+
+
 = 2024-01-24 =
 == Attended ==
 * Tanmay, Bill, Arnaud, Nathalie, Tammy, Tomas
