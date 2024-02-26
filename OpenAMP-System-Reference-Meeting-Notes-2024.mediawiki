@@ -1,3 +1,61 @@
+= 2024-02-21 =
+
+== Attended  ==
+* Arnaud, Bill, Tanmay, Nathalie, Dan, Andrew
+
+== Agenda ==
+* Review of GitHub issues & PRs in open-amp & Libmetal that are tagged as stale
+** https://github.com/OpenAMP/libmetal/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+** https://github.com/OpenAMP/libmetal/pulls?q=is%3Aopen+is%3Apr+label%3AStale
+** https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+** https://github.com/OpenAMP/open-amp/pulls?q=is%3Aopen+is%3Apr+label%3AStale
+* Task Tracking sheet
+* Individual updates
+* After: OpenAMP conference sponsorship WG quick sync
+
+== Decisions/conclusions ==
+* Let's discuss next time with Tammy the docs ones in this list:
+		https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+* Propose to Umair (he appears to be from Siemens) to put his project in System Reference
+
+== Action items ==
+* (DONE) Nathalie: Create a task as an issue in system reference repo for Zephyr shell over RPMsg proposal
+* Arnaud to look at https://github.com/OpenAMP/libmetal/pull/184 and see if it can be closed
+* Arnaud to look at https://github.com/OpenAMP/open-amp/issues/172 to see if it is still relevant (from 2019) and close it
+* Arnaud will email UmairKhanUET about OpenAMP PRs #553 & #556 for testcases that we can run in CI & adding to System Reference.
+
+== Notes ==
+* An issue/PR is marked stale after 60 days
+* https://github.com/OpenAMP/libmetal/issues/246
+** This is still a pending item for Xilinx - some legacy stuff to deal with, long tail
+** If we have new stuff that isn't a full BSP, can have other platforms
+* Xiaoxiang's PRs to OpenAMP are for NuttX.  Need to address some issues on Linux mailing list for things that matter to both Linux & NuttX -> Arnaud prefers to keep these open
+** 246
+** 238
+* UmairKhanUET #553 & #556: Not able to test w/ ST & Xilinx
+** Think Ben tested it many years back with just baremetal FW, but have not seen this use case recently
+** Small processor is loading FW onto big processor.  Not sure if someone has tried to load Linux.
+** We don't have it in our regressions anymore
+** Should develop testcase, but will take great amt of effort
+** Maybe can propose to Umair (he appears to be from Siemens) to put his project in System Reference
+** Tanmay thinks test should be simple to integrate into the Docker QEMU 
+** Was this from the Zynq-7000 days w/ 2 A9's where one A9 is loading the other A9
+* Does anyone know how to reach Iuliana?
+** Arnaud: Maybe can look on Linux mailing list
+* https://discord.com/channels/881957442341208095/1097513779157282916/1205191236802183248
+** https://github.com/zephyrproject-rtos/zephyr/pull/68764
+** Could add in the list of System Reference demos
+** Maybe could add uPython & have some uPython scripts running on coprocessor
+** Create a task as an issue in system reference repo
+* Individual updates
+** Bill: Working on non-System Reference stuff right now.  Zephyr in Xen in various flavours.  Trying to re-verify some of the demos that Felipe had reported were working.  2 Zephyr DomUs on Xen communicating over virtio.  
+** Andrew: Trying to get resources together for next time
+*** Bill: TI reference platform in April or October?
+*** Andrew: October would be safer
+** Tanmay: Stabilizing the TCM bindings in kernel driver, getting close.  After that, can take up one of the 2 todo items
+
+
+
 = 2024-02-07 = 
 
 == Attended ==
