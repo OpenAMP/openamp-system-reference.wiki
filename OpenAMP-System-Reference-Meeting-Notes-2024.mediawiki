@@ -1,3 +1,28 @@
+= 2024-03-06 =
+
+== Attended ==
+* Tomas, Dan, Bill, Arnaud, Tammy?
+
+== Notes ==
+* Nishanth: GSOC https://gsoc.beagleboard.org/
+** Skipped due to no TI representation
+* Any preparation required ahead of Linaro Connect?  25 March 2024 is the CFP deadline
+** Not anything immediate. Circle back next time.
+* Discuss w/ Tammy the docs ones in this list:
+https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+** Tammy will take a look until next time
+* Task Tracking sheet
+** Skipped this
+* Individual updates
+** Bill, Dan, Arnaud discussed VirtIO
+** Tomas shared that Edgar is back. Tomas to connect him with the VirtIO team.
+* Sticker discussion
+** Keep color scheme of the right draft.
+** Add openampproject.org in the other white circle area
+** Start discussion on how the whole package will look like, outside of the removable sticker
+*** QR code?
+*** Full OpenAMP logo?
+
 = 2024-02-21 =
 
 == Attended  ==
