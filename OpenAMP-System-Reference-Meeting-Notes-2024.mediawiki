@@ -1,3 +1,56 @@
+= 2024-03-20 =
+
+== Attended  ==
+* Tammy, Andrew, Arnaud, Nathalie, Bill
+
+== Agenda ==
+* TI: GSOC https://gsoc.beagleboard.org/
+* Any preparation required ahead of Linaro Connect?  25 March 2024 is the CFP deadline
+* Discuss w/ Tammy the docs ones in this list: https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Probably need to delay 2024.04 OpenAMP release
+
+== Action items ==
+* Bill will add Andrew to the openamp-rp series
+* Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
+* Arnaud will propose to the mailing list that we delay this release to May
+
+== Notes ==
+* TI: GSOC https://gsoc.beagleboard.org/
+** If anything OpenAMP related, Andrew will probably get pulled in to mentor
+** Beagle Play as system reference would be trying to get remote processors working
+* Any preparation required ahead of Linaro Connect?  25 March 2024 is the CFP deadline
+** Bill is talking about Virtio at EOSS NA in April, so doesn't make sense to repeat it for Linaro Connect
+*** Connect would be a different audience w/ more Europe folks, but EOSS will have a recording
+** Bill thinking about proposal for showing Zephyr maintaining real-time performance under Xen
+*** Enabled by Stefano & Michal O. from AMD
+*** Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
+*** In future, this project will have an OpenAMP aspect to it, but not yet.  Eventually this will intersect Bill's Virtio EOSS talk material.
+* Who's planning to go to Linaro Connect?
+** Linaro: Bill
+** AMD: Tomas, Nathalie, maybe Wes if his talk proposal gets accepted, possibly Michal S.
+** Siemens: No one
+** ST: No one
+** TI: A few folks will submit to the Connect CFP (Don H & Andreas D), so if their proposals get accepted.  Nishanth will be busy with the EOSS talks in April, so not likely.
+* There will be another ELC track at the fall 2024 Sept 16-18 where ppl might convene on these topics
+** https://events.linuxfoundation.org/open-source-summit-europe/
+* Discuss w/ Tammy the docs ones in this list: https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+** Defer to next call
+* Task Tracking sheet / individual updates
+** Arnaud: 
+*** No progress.  
+*** Have big milestone in April that will take near 100% time & Tanmay will also be less available in April.  Will make it hard to review Andrew's patches quickly.  Bill will be busy with EOSS & Connect in the next few weeks.  Should we delay release to mid-May?
+**** Bill: Sounds like it will be better to delay the release to May.
+*** Arnaud will propose to the mailing list that we delay this release to May
+** Bill: Some of these tasks will close out when Dan finishes his rebasing work.  Build Zephyr for QEMU virtio native mode
+** Andrew: 
+*** A lot of the recent patches I've been pushing are involved in this.  It does work but have to deal with some bugs.
+*** Have sent batch of patches -> Arnaud: these will help make library better
+** Dan: Have functional code for the 4 in progress items.  Need to discuss the branching in next week's Virtio meeting.
+	 
+
 = 2024-03-06 =
 
 == Attended ==
