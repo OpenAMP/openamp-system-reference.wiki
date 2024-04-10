@@ -1,3 +1,44 @@
+= 2024-04-03 =
+== Attended ==
+* Arnaud, Bill, Tomas, Dan, Tammy, Nathalie
+
+== Agenda ==
+* Task Tracking sheet /individual updates
+* ELC Track at Open Source Summit Europe.  CFP closes April 30.  Topics to submit for OpenAMP?
+** https://events.linuxfoundation.org/open-source-summit-europe/program/cfp/
+* Discuss w/ Tammy the docs ones in this list: https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
+
+== Decisions/conclusions ==
+* Nothing planned for OpenAMP for ELC at OSS Europe CFP
+
+== Action items ==
+* Dan will provide commit on Discord to Arnaud for creating virtio branch
+
+== Notes ==
+* EOSS & next week’s System Reference: Keep or cancel?  
+** Next time, or RP meeting or in PR: OpenAMP application migration to System Reference (Tanmay, Andrew)
+** May need to speed up moving applications to System reference b/c dep for Andrew, hence need Tanmay
+** Check Tanmay’s availability.  TBD, figure out when Bill’s talk is.
+* Nathalie emailed Iuliana to see if she wants to participate on behalf of NXP, no reply. 
+* Arnaud: No progress. Focused on OpenAMP backlog
+* Bill: The In progress items are still in progress & return one to TODO
+* Dan: 
+** Still in progress.  
+** Migrated everything on top of latest Zephyr & it's been a pain.  Dependency for creating the PRs.  
+** Zephyr tweaked some stuff in OpenAMP, so need PRs for that
+** Now it works as before.
+* Arnaud is creating the virtio branch.  Dan will provide the commit on Discord.
+* Tammy: on docs PRs stale
+** These things are still relevant, open & valid
+** Tammy updated the data structure consistency & readability one
+** Keeping open until someone can document them or decide which one don't need to be documented
+** Arnaud: Andrew proposed to put some of these structures internal to openamp ,s o maybe don't need to document some
+*** Hopefully next time we get Andrew
+*** Arnaud will tag Andrew in https://github.com/OpenAMP/open-amp/issues/506 with comment
+* ELC at OSS Europe - Sept 16-18
+** Dan not considering topic for CFP
+** Tomas considering attending, but no plan for talk submission
+
 = 2024-03-20 =
 
 == Attended  ==
