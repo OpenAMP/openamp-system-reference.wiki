@@ -1,3 +1,56 @@
+= 2024-04-17 = 
+== Attended ==
+* Arnaud, Dan, Tanmay, Andrew, Tammy, Nathalie
+
+== Agenda ==
+* OpenAMP application migration to System Reference
+* Task Tracking sheet /individual updates
+
+== Decisions/conclusions ==
+* We had said we'd freeze demos for now.  Don’t want to introduce new demos yet, but can improve existing.
+* Suggest that 1st step is to get platform-specific demos into system reference instead of living in openamp. Then 2nd step would be to satisfy Bill's ask & make them generic
+** Need ACK from Bill before we proceed
+
+== Action items ==
+* Bill: Please comment on if OK for Tanmay to take 1st step to help unblock Andrew
+* Tanmay will propose to downstream management b/c will need support for Yocto recipe.  
+* Arnaud & Tanmay: Put in May release notes to warn that we plan to make application migration change in October release
+
+== Notes ==
+* OpenAMP application migration to System Reference
+** Context
+*** Today we have pull request on openamp from Andrew
+*** Evolution on applications on the tests in OpenAMP?
+*** Andrew proposed improvements. How to move fwd if we accept Andrew's PR?
+** We had said we'd freeze demos for now.  Don’t want to introduce new demos yet, but can improve existing.
+*** Andrew's PRs are fixing existing demos & not creating new ones
+** Tanmay has dependency on internal teams.  Need Yocto-based recipes.  Would have to get management buy-in.  Not sure how long it will take to do that.  Could start w/ basic interfaces & RPMsg part & start from there.
+*** Arnaud: RPMsg echo & ping example could be good start
+*** Tanmay: Current demos highly coupled w/ Xilinx driver.  Want to rewrite platform info part to make it platform agnostic.
+*** Andrew proposed a way to make it platform agnostic
+*** Many demos don't work for TI b/c specific to certain platforms
+** What interfaces is Tanmay missing? Not provided by libmetal?  Why does moving repos create churn?
+*** ZynqMP A53 remoteproc driver implements Xilinx-specific remoteproc stuff
+*** Moving the demo wouldn't make much difference & still wouldn't work for another platform
+*** So, if we want to have a generic demo that other platforms could implement interfaces
+*** Expectation is that each platform would have to add platform specific defines in cmake
+** Andrew doesn't care if system reference demos are platform specific.  Does care if platform specific demos are in openamp.
+*** Suggest that 1st step is to get platform-specific demos into system reference instead of living in openamp. Then 2nd step would be to satisfy Bill's ask & make them generic
+*** Tanmay OK to copy the code from 1 repo to another.  There is a PR proposed by Sergei that did something like that.  Can switch downstream yocto recipes to openamp system reference & test the demos, then can remove the apps dir from openamp lib.
+**** The CI will also need some update
+**** Need ACK from Bill before we proceed
+*** The other way to do it was to implement something generic in system reference & then remove from openamp
+*** Can move to legacy directory so ppl know these are not the recommended demos to start with
+** Arnaud: Think this is probably the best way to start moving forward.  Start w/ openamp b/c easier to move, then libmetal in 2nd step.
+** Tanmay will propose to downstream management b/c will need support for Yocto recipe.  Then can start create yocto recipe.
+** If we move the demos, do we need to notify community that this is the plan & get rid of apps dir from openamp?
+*** Arnaud: We can put in release notes for next release that will move in Oct release & then keep in original dir for 1 release, so that ppl have warning.  Also gives us time to move CI & adapt.
+* Individual updates & tracking sheet
+** Andrew: It's still in progress, moving along slowly.
+** Arnaud: Will work on item 6 this week
+** Dan: Marked items as done & Arnaud needs to review a PR & prob merge tmrw.
+** Tanmay: RPMsg support on U-Boot has dropped in priority.  Have to focus on kernel TCM bindings.  V1 patch was sent & need to refactor based on latest kernel bindings that were approved.  Added a task for moving from openamp to system reference 1st step.
+
 = 2024-04-03 =
 == Attended ==
 * Arnaud, Bill, Tomas, Dan, Tammy, Nathalie
