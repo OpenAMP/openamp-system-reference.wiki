@@ -1,3 +1,55 @@
+= 2024-05-01 =
+== Attended  ==
+* Tanmay, Andrew, Bill, Tomas, Nathalie
+
+== Agenda ==
+* Any takeaways from EOSS that are applicable to OpenAMP System Reference?
+* May 15 is during Linaro Connect: keep the call?  
+* Task Tracking sheet /individual updates
+* Docs committee: Please stay on the line to discuss procedure for working with contractor
+
+== Decisions/conclusions ==
+* If any example only works w/ vendor kernel, then that should be clearly stated in the README.  
+* AMD Xilinx management can support with resource the activity of moving demos to OpenAMP system reference 
+* OK to keep cmake infrastructure from openamp apps repo when moving to system reference if it's not orders of magnitude more complex. If so, then should discuss.
+* OK to move tests in openamp apps directory to system reference, TI will add others to openamp for their work
+
+== Action items ==
+* All: Help review AI64 initial patches to Zephyr from Andrew
+* (IN PROGRESS) Nathalie to check w/ Arnaud, Dan & Tammy.  Keep if >3 ppl can join.  Andrew & Tanmay could join.
+* Tanmay to update readme for Xilinx user space demos that rely on Xilinx kernel & not expected to work with upstream kernel.
+
+== Notes ==
+* Any takeaways from EOSS that are applicable to OpenAMP System Reference?
+** Good showing & interest in the project
+** No change in direction for us
+** Would be good if we could continue conversation w/ NXP about a system reference platform
+* May 15 is during Linaro Connect: keep the call?  
+** Nathalie to check w/ Arnaud, Dan & Tammy.  Keep if >3 ppl can join.  Andrew & Tanmay could join.
+* Individual updates:
+** Andrew: 
+*** Initial patches for AI64 are set to Zephyr. Would appreciate reviews from these folks.
+*** OpenAMP examples need updates to R5 layer to assign more memory for them to work.  Andrew tried on desk & seems to work.
+*** May need help from OpenAMP folks later on C6 & C7 DSP support, less straightforward than Arm core.
+** Bill:
+*** No new updates.  Expect some movement over the next month.
+** Tanmay:
+*** Talked to management about moving demos to OpenAMP system reference.  They are ready to provide resource to work on it.  Will expect a few things:
+**** Cmake infrastructure in apps directory: if stays intact, will be easier to handle the demos 
+*** Once moved to OpenAMP system reference, think no blockers to upstreaming & Xilinx-specific demos
+**** Bill: Anything Xilinx-specific of similar complexity that it used to be, it's OK.  
+*** Any new demos introduced would not likely be platform-specific.  Just don't want to stop development on existing demos.
+*** In future can work on platform-agnostic demos & deprecate the platform-specific ones they replace.
+*** Tests are under apps directory.  Will move whole apps directory as-is.
+**** Andrew: That's fine.  We can add new tests.
+*** Working on making Xilinx driver complete in kernel. Have upstreamed a few more remoteproc driver features.  Added TCM & few more platform support (Versal, Versal net).  Working on attached, detached.  
+** Bill: When doing the examples, if they only work w/ the Xilinx kernel, that should be clearly stated in the README.  
+*** Tanmay: We don't expect demos would only work w/ Xilinx kernel.  Whatever I'm developing upstream for ZynqMP onward, making sure it works w/ upstream kernel.
+*** Bill: Do any legacy demos rely on Xilinx kernel?
+*** Tanmay: Maybe user space demos b/c bindings not in upstream kernel.  
+*** Tanmay to update readme for Xilinx user space demos that rely on Xilinx kernel & not expected to work with upstream kernel.
+
+
 = 2024-04-17 = 
 == Attended ==
 * Arnaud, Dan, Tanmay, Andrew, Tammy, Nathalie
@@ -12,8 +64,8 @@
 ** Need ACK from Bill before we proceed
 
 == Action items ==
-* Bill: Please comment on if OK for Tanmay to take 1st step to help unblock Andrew
-* Tanmay will propose to downstream management b/c will need support for Yocto recipe.  
+* (DONE) Bill: Please comment on if OK for Tanmay to take 1st step to help unblock Andrew
+* (DONE) Tanmay will propose to downstream management b/c will need support for Yocto recipe.  
 * Arnaud & Tanmay: Put in May release notes to warn that we plan to make application migration change in October release
 
 == Notes ==
@@ -109,7 +161,7 @@
 == Action items ==
 * Bill will add Andrew to the openamp-rp series
 * Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
-* Arnaud will propose to the mailing list that we delay this release to May
+* (DONE) Arnaud will propose to the mailing list that we delay this release to May
 
 == Notes ==
 * TI: GSOC https://gsoc.beagleboard.org/
@@ -190,11 +242,11 @@ https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 		https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 * Propose to Umair (he appears to be from Siemens) to put his project in System Reference
 
-== Action items ==
+== Actions ==
 * (DONE) Nathalie: Create a task as an issue in system reference repo for Zephyr shell over RPMsg proposal
-* Arnaud to look at https://github.com/OpenAMP/libmetal/pull/184 and see if it can be closed
-* Arnaud to look at https://github.com/OpenAMP/open-amp/issues/172 to see if it is still relevant (from 2019) and close it
-* Arnaud will email UmairKhanUET about OpenAMP PRs #553 & #556 for testcases that we can run in CI & adding to System Reference.
+* (DONE) Arnaud to look at https://github.com/OpenAMP/libmetal/pull/184 and see if it can be closed
+* (DONE) Arnaud to look at https://github.com/OpenAMP/open-amp/issues/172 to see if it is still relevant (from 2019) and close it
+* (DONE) Arnaud will email UmairKhanUET about OpenAMP PRs #553 & #556 for testcases that we can run in CI & adding to System Reference.
 
 == Notes ==
 * An issue/PR is marked stale after 60 days
@@ -241,8 +293,8 @@ https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 == Decisions/conclusions ==
 * Let's wait until we have Bill & Tanmay to review the issue queues
 
-== Action items ==
-* (IN PROGRESS) Nathalie to follow up on NXP System Reference platform thread when Bill is back & figure out how to loop in Iuliana
+== Actions ==
+* (DONE) Nathalie to follow up on NXP System Reference platform thread when Bill is back & figure out how to loop in Iuliana
 * (DONE) Nathalie to share DTB discussion thread from Arnaud to Stefano & Bruce
 
 == Notes ==
@@ -356,13 +408,13 @@ https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 * Individual updates
 
 == Action items ==
-* Bill will share draft AMP Virtio proposal & submit to Embedded Open Source Summit CFP (Jan 14 deadline)
+* (DONE) Bill will share draft AMP Virtio proposal & submit to Embedded Open Source Summit CFP (Jan 14 deadline)
 ** https://events.linuxfoundation.org/embedded-open-source-summit/program/cfp/#eoss-2024-events-and-suggested-topics
 * Tomas to find someone to work on getting System DT to work for System Reference, in context of HPP.
 * Stewart will check w/ Stefano if was already existing or would be new work: app example w/ performance measurement on AMD HW that Linaro can build upon to show real-time capabilities of Xen on generic HW with Zephyr as DomU
 * Arnaud will learn more about GitHub security policies
-* Nathalie to make 2024 task tracking sheet & send for others to populate
-* Nathalie to send an email to TSC list about GitHub main branch security policies & Ben to ask for suggestions on policies to implement
+* (DONE) Nathalie to make 2024 task tracking sheet & send for others to populate
+* (DONE) Nathalie to send an email to TSC list about GitHub main branch security policies & Ben to ask for suggestions on policies to implement
 
 == Notes ==
 * Embedded Open Source Summit CFP due Jan 14
