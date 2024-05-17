@@ -1,3 +1,70 @@
+= 2024-05-15 = 
+== Attended ==
+* Arnaud, Andrew, Iulia, Tammy, Tanmay, Bill, Dan, Nathalie
+
+== Agenda ==
+* Welcome NXP to System Reference working group
+* 2024.05 release
+* Task Tracking sheet / individual updates
+* Virtio to discuss w/ Dan (too late to integrate into current release) - OK to push to next week or week after
+
+== Action items ==
+* (DONE) Bill will look into adding Iulia to the openamp-dev discord channel
+* Arnaud to update system reference to point to latest release openamp & libmetal
+* Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
+* Tammy to help review PRs around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
+* Iulia to try testing frozen branches on NXP
+* Andrew to test frozen branches on TI, especially Zephyr stuff
+* Arnaud will ping Carlo Caione (co-maintainer of Openamp in Zephyr) if no movement on Andrew's patch by end of week
+
+== Decisions/conclusions ==
+* Will release system reference & docs 1-2 weeks later than openamp & libmetal
+* Freeze openamp & libmetal end of this week (this establishes that it's 2024.05)
+* 2 weeks of non-regression testing following freeze
+
+== Notes ==
+* What is system reference?
+** Have some demos that run on Xilinx platform & ST platform & QEMU
+** 2 repos in OpenAMP project
+*** openamp-docs on how to enable demos on specific platforms
+*** openamp-system-reference w/ code that can be run on several platforms
+* Is it possible to have NXP platform to run this reference code on it?
+** Iulia: Might be iMX8 M+ 
+** Arnaud: NXP already run Zephyr stable & same for Andrew/TI.  Multi-services reference sample for Zephyr that runs w/ generic Linux & comm through RPMsg tty & char.  Could also have console on top of RPMsg for Zephyr.
+** You can try demos on platform
+* Who can participate in non-regression tests for OpenAMP once we freeze openamp & libmetal release branch on your platform?
+** Code freeze should be at end of this week, but waiting on review to merge last PR
+** That gives 2 weeks for non-regression tests
+** Most of the changes in this release are in libmetal & not much in System reference
+* Arnaud to update System reference to point to latest release openamp & libmetal
+** Libmetal & openamp main should work for testing
+* Bill: Iulia could use system reference to initialize the workspace, but not have to use the system reference example
+* Iulia: see Zephyr 3.5 - but they are on 3.6, and close to 3.7
+** Dan's patch from virtio-exp branch has been merged main branch.  His patch is needed to sync w/ latest Zephyr.  Fix is in openamp-zephyr-modules main, so ideally you should be able to update main in zephyr-openamp-staging
+** Arnaud: Should we stay on 3.5 or migrate to 3.6 for this release?  Would be nice to point to 3.6 Zephyr, but same question for Linux.  Would impact Bill for CI.
+** Bill: Would need to look at Zephyr more.  Planning to build latest Yocto 5.0 for meta-openamp.  So reference images would be based on latest (6.6 kernel).  
+* Freezing the release
+** First stage would be freezing  libmetal & openamp libraries, then freeze system reference, then update CI build & then freeze demo images.
+** We can release system reference & docs 1-2 weeks later, if needed, similar to last time.  Let's do that.
+* Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
+** Bill: For a couple releases, we've been integrating a kernel patch into kernel build so that the system reference sample as-is works 100%.  We can do that again, or find a way to simplify the sample so it's not needed.
+** Arnaud: Like keeping this patch on top of kernel b/c allows to create endpoint from Linux.  Patch is not upstreamable today.  Also OK to remove it from the sample, but it means that we have to clean up the associated readme.
+** Nathalie: Bandwidth?
+** Bill: Don't have bandwidth until May 27, but could do it if release docs & meta openamp a bit later
+* Release name 2024.05
+** Based on code freeze date for the libraries not release date
+* Tanmay test coverage
+** Have to verify some of the Xilinx specific stuff (rpmsg in userspace & echo test demo) along w/ Zephyr
+** Developing CI to help do this faster w/ onboard script for QEMU to help test the demos
+** Planning to cover all the testing in automated way & next release can focus on other testing
+** Tanmay will also review patches that Arnaud sent. Have looked at Andrew's & some are still outstanding a 2nd approval.  Target end of week.
+* Can Tammy help review PR around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
+* Andrew will take whatever we have in Zephyr & make sure that works.  Can pull the frozen libmetal & openamp & test that.
+** Arnaud: Think system reference should work on TI, then if it does we can add that to the documentation.
+* Arnaud will ping Carlo Caione (co-maintainer of Openamp in Zephyr) if no movement on Andrew's patch by end of week
+* Tanmay working on testing latest openamp & libmetal
+
+
 = 2024-05-01 =
 == Attended  ==
 * Tanmay, Andrew, Bill, Tomas, Nathalie
