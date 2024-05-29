@@ -1,3 +1,62 @@
+= 2024-05-29 =
+== Attended ==
+* Tomas, Iulia, Andrew, Nathalie, Bill, Tanmay, Arnaud
+
+== Agenda ==
+* https://github.com/OpenAMP/open-amp/pull/593 and https://github.com/OpenAMP/libmetal/pull/298 and https://github.com/OpenAMP/openamp-system-reference/pull/43 are PRs for 2024.05 release
+** Any non-regression testing issues to discuss? (Hopefully no issues filed is a good sign?)
+* NR tests tracking v2024.06.xlsx - Google Sheets
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Trying for Yocto LTS 5.0 Scarthgap makes sense
+
+== Action items ==
+* Arnaud will check if Yocto Scarthgap is compatible for ST build 
+
+== Notes ==
+* Non-regression tests
+** Tanmay: 
+*** Don't have setup for FreeRTOS right now.  Also relies on some Xilinx-specific stuff.  So, skipping.
+*** System reference testing on QEMU & not KV260.  Think should be OK b/c kernel space is already passing.
+** Arnaud:
+*** Did not succeed to build the library w/ armcc.  Have issue w/ armcc license
+** Bill:
+*** These are not going to happen before end of may.  Targeting mid-late June.
+** Follow up w/ Ed on his non-regression test.
+** Arnaud:
+*** Remoteproc test: Have no platform to test
+**** Bill: ST H7?
+**** A: No, have to regularly flash both FW so don't need remoteproc
+**** Bill: Don't need, but could still test?
+**** A: Where to load & run it, not sure would have enough RAM to load & run.
+**** Bill: Better to do on a QEMU-supported board
+* Pull requests
+** Arnaud will merge the release PRs just before the release to update the version of the libs.  Ed or Tanmay already approved.
+** PR43 Tanmay built but hit some issues for QEMU.  WIP
+** PR43 Iuliana tested on NXP board w/ latest main branch Zephyr (3.6.x) & Arnaud on ST board w/ 3.6
+* Individual updates
+** Andrew: Waiting to get things merged
+*** Tanmay: For R5 support on Zephyr is it supported for both lockstep & split? 
+*** Andrew: Will be for both. Currently upstreaming split, but shouldn't look different from SW perspective.
+*** Tanmay: Split: Are you adding 2 diff machine support for the cores?
+*** Andrew: Will in future patch, once we have DDR support they will need different addresses & will require another machine config.
+*** Tanmay: 3rd machine for lockstep?
+*** Andrew: Gets same memory address as 1st machine.  Core 0 has same memory address in split and lockstep.
+*** Bill: How do the interrupt controllers work in lockstep?  Use just 1 or also in lockstep?
+*** Andrew: Not sure, would have to check.
+*** Bill: You have 2 instances of interrupt controller?
+*** Andrew: Think should be.  Configure for peripherals on that core.
+** Arnaud: No update
+** Bill: No update
+** Iulia: Started looking at it, but no progress so far. Let's keep in to do.
+** Tanmay: No updates. This week was mostly on reviews & testing of libs for release.
+* Arnaud: Saw we have new Yocto LTS.  Too late to migrate for this release?
+** Bill: Plan to update to the LTS 5.0 (Scarthgap).  Have some work to do there b/c generic arm64 has gotten upstream in poky so will have to drop the meta-arm layer.  Hopefully should be transparent.
+** Arnaud will check if Yocto Scarthgap is compatible for ST build 
+
+
+
 = 2024-05-15 = 
 == Attended ==
 * Arnaud, Andrew, Iulia, Tammy, Tanmay, Bill, Dan, Nathalie
