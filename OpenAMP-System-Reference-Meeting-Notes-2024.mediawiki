@@ -69,12 +69,13 @@
 
 == Action items ==
 * (DONE) Bill will look into adding Iulia to the openamp-dev discord channel
-* Arnaud to update system reference to point to latest release openamp & libmetal
+* (PR43 being tested) Arnaud to update system reference to point to latest release openamp & libmetal
 * Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
-* Tammy to help review PRs around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
-* Iulia to try testing frozen branches on NXP
+* (DONE) Tammy to help review PRs around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
+* (DONE) Iulia to try testing frozen branches on NXP
 * Andrew to test frozen branches on TI, especially Zephyr stuff
-* Arnaud will ping Carlo Caione (co-maintainer of Openamp in Zephyr) if no movement on Andrew's patch by end of week
+* (DONE) Arnaud will ping Carlo Caione (co-maintainer of Openamp in Zephyr) if no movement on Andrew's patch by end of week
+** PR merged in Zephyr
 
 == Decisions/conclusions ==
 * Will release system reference & docs 1-2 weeks later than openamp & libmetal
