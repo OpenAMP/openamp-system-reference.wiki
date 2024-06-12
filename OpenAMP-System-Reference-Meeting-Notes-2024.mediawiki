@@ -1,3 +1,93 @@
+= 2024-06-12 = 
+== Attended ==
+* Andrew, Arnaud, Dan, Iulia, Tammy, Tanmay, Nathalie, Bill
+
+== Agenda ==
+* v6.9 vs. v6.10 kernel for demo images
+* Does ST use Yocto Scarthgap LTS?
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Use West to make open-amp library sources available to demos for building (including for baremetal)
+* 1st preference for OpenAMP 2024.05 release is to use upstream v6.9 kernel + a few patches.  2nd preference is upstream v6.6 kernel + a few patches.  Don't want to ship release on RC kernel.  Could release the SD card images & not have Docker until v6.10 is released, but prefer not to do that.
+
+== Action items ==
+* Tanmay will work with Bill to bring up Ethernet on upstream 6.9 kernel (ideal) or 6.6 kernel (fall-back plan).  Something in v6.10-rc3 seems to fix it (unclear if intentionally)
+* Tanmay to look into using West to take care of open-amp library sources for application build
+* Tanmay & Bill to notify Dan if will use v6.9 or v6.6 kernel, once they get Ethernet working
+* Arnaud will review the comments in the open-amp doxygen items, circle back w/ Tammy & decide how to move forward on them
+* Andrew will look up TI infrastructure for latency measurement of RPMsg data transfer between 2 cores when Linux + remote running baremetal or RTOS & share with Iulia
+
+== Notes ==
+* v6.9 vs. v6.10 kernel for demo images
+** Bill prefers not to release OpenAMP with an RC kernel
+** Tanmay will work with Bill to bring up Ethernet on 6.9 kernel
+* Does ST use Yocto Scarthgap yet?
+** Staying on older version.  Not moving to Scarthgap yet.
+* Task Tracking sheet / individual updates
+** Andrew: 
+*** No update on tasks. Waiting for Zephyr
+*** Got new GSoC intern. Will have them working on Zephyr & may tie back into OpenAMP similar to Kendall - TBD.
+** Arnaud:
+*** No update on tasks.
+** Dan:
+*** Will have to sync w/ Bill & Tanmay about up-reving kernel for demo.  Have been using ancient kernel version.  (v6.9 will depend on if we can get Ethernet working)
+** Iulia
+*** No update on tasks.
+** Tanmay
+*** Started working on moving apps
+*** When we move the demos in System Reference, will we only provide OpenAMP build directory?  Won't provide lib openamp source directory?  How will link openamp library?
+**** Arnaud: Should first build the openamp sub project & then link as static or dynamic lib as you need.  Should have the makefile that generates the library in system reference.
+**** Tanmay: Current openamp lib seems to generate static?
+**** Arnaud: Depends on the platform, you can have dynamic if platform supports it.  Default is static.
+**** Tanmay: Will prebuild openamp lib & provide lib binary path to system ref demos?
+**** Arnaud: You can build lib as dynamic or static & link in the application. Already present in makefile for the application. Might have to download sources or update some paths.  Have not tried it.
+**** Bill: What side are you building? Linux?
+**** Tanmay: R5 baremetal
+**** Bill: For baremetal it would be a static lib
+**** Bill: Xilinx does it w/ Yocto?  
+**** Tanmay: Patching the BSP library binaries & linking them.
+**** Bill: Building BSP lib as binary & bringing over?  That can work.  You can build libs for that environment & then build the applications using those libraries.
+**** Nathalie: What about Tanmay's question regarding providing the sources or instructions on downloading & specifying path?
+**** Arnaud: Build method could also fetch the sources, or could have in README that you have to start build of openamp library & 
+**** Bill: West manifest will clone everything for you.  Even w/ baremetal, can still use West to initialize everything & sets up a known directory structure.  Lets us control the version in 1 place.
+**** Arnaud: Good idea.
+**** Tanmay to look into using West to take care of open-amp library sources for application build
+** Bill:
+*** Working on the 2024.05 release. Upstream kernel on Xilinx QEMU is the rough spot.
+*** Trying to find a released kernel that will work with QEMU.
+*** Tanmay: Can boot?
+*** Bill: Yes, can boot, but the demos need Ethernet.  Ethernet works in U-Boot (can TFTP boot).  It's trying to use the 1588 precision time stamp, but that doesn't work on QEMU (works on HW).  In Xilinx version of kernel, something makes it work.
+*** Tanmay: You mean 6.6?
+*** Bill: Xilinx 6.6 works but not upstream 6.6 with same config.  There's 994 Xilinx patches on top of v6.6.
+*** Tanmay: Will give it a shot with 6.9 and see what's the difference & ask some internal folks about Ethernet.
+*** Bill: Something queued for 6.10 seems to fix it, so it must be relatively recent (whether intentional or not).  Didn't see any intentional fixes in 6.10 commits.
+*** Tanmay: If can fix 6.9 w/ some patches is first preference for 2024.05?
+*** Bill: Yes, 1st preference for OpenAMP 2024.05 release is to use upstream v6.9 kernel + a few patches.  2nd preference is upstream v6.6 kernel + a few patches.  Don't want to ship release on RC kernel.  Could release the SD card images & not have Docker until v6.10 is released, but prefer not to do that.
+** Bill: 
+*** Tasks 19, 28, 29 are priorities for next couple weeks
+** Tammy:
+*** No updates
+*** Arnaud: Have a few doxygen issues on GitHub in open-amp
+*** Tammy: 
+**** Went through the tickets & commented on them b/c needed review for current release.
+**** If the issues are not relevant or important to the community, then can close.  Siemens isn't working on OpenAMP too much.  
+**** Tammy can work on some OpenAMP docs items in near term, but not likely to have bandwidth to work on code & do all the setup for testing.  
+*** Arnaud will review the comments in the open-amp doxygen items, circle back w/ Tammy & decide how to move forward on them
+* Tanmay: Docker setup is a good setup.  Good idea to use it for Zephyr development?  Tried & ran out of space.
+** Bill: Demo lite was to just run the things.  Full demo was to be able to rebuild things.  We could make improvements to make it better as a developer tool.  Not sure why you'd run out of space b/c Docker usually expands as you use it, so you might be running out of space on root partition.
+** Tanmay: Was on native machine
+** Bill: All in /var, so need a lot of space wherever /var is mounted.
+* Iulia
+** NXP trying to do latency measurements between 2 cores.  Has anyone done it for RPMsg data transfer between 2 cores?
+** Arnaud: Long time ago, Kumar Gala had done w/ Zephyr on both cores.  Have not seen any measurements in recent years.
+** Bill: Interested in Linux to remote core?
+** Iulia: Linux to start the 2nd core, which will probably run Zephyr Firmware
+** Andrew: Have for TI mainly to profile the Linux side.  Can use w/ baremetal or RTOS.  
+** Andrew will look up TI infrastructure for latency measurement of RPMsg data transfer between 2 cores when Linux + remote running baremetal or RTOS & share with Iulia
+
+
+
 = 2024-05-29 =
 == Attended ==
 * Tomas, Iulia, Andrew, Nathalie, Bill, Tanmay, Arnaud
