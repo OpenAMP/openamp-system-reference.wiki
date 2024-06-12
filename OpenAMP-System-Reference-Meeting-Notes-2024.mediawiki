@@ -101,8 +101,8 @@
 == Decisions/conclusions ==
 * Trying for Yocto LTS 5.0 Scarthgap makes sense
 
-== Action items ==
-* Arnaud will check if Yocto Scarthgap is compatible for ST build 
+== Actions ==
+* (DONE) Arnaud will check if Yocto Scarthgap is compatible for ST build 
 
 == Notes ==
 * Non-regression tests
@@ -159,7 +159,7 @@
 
 == Action items ==
 * (DONE) Bill will look into adding Iulia to the openamp-dev discord channel
-* (PR43 being tested) Arnaud to update system reference to point to latest release openamp & libmetal
+* (PR43 approved by Tanmay) Arnaud to update system reference to point to latest release openamp & libmetal
 * Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
 * (DONE) Tammy to help review PRs around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
 * (DONE) Iulia to try testing frozen branches on NXP
@@ -233,7 +233,7 @@
 
 == Action items ==
 * All: Help review AI64 initial patches to Zephyr from Andrew
-* (IN PROGRESS) Nathalie to check w/ Arnaud, Dan & Tammy.  Keep if >3 ppl can join.  Andrew & Tanmay could join.
+* (DONE) Nathalie to check w/ Arnaud, Dan & Tammy.  Keep if >3 ppl can join.  Andrew & Tanmay could join.
 * Tanmay to update readme for Xilinx user space demos that rely on Xilinx kernel & not expected to work with upstream kernel.
 
 == Notes ==
@@ -377,7 +377,7 @@
 
 == Action items ==
 * Bill will add Andrew to the openamp-rp series
-* Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
+* (OBSOLETE) Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
 * (DONE) Arnaud will propose to the mailing list that we delay this release to May
 
 == Notes ==
@@ -628,7 +628,7 @@ https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 * (DONE) Bill will share draft AMP Virtio proposal & submit to Embedded Open Source Summit CFP (Jan 14 deadline)
 ** https://events.linuxfoundation.org/embedded-open-source-summit/program/cfp/#eoss-2024-events-and-suggested-topics
 * Tomas to find someone to work on getting System DT to work for System Reference, in context of HPP.
-* Stewart will check w/ Stefano if was already existing or would be new work: app example w/ performance measurement on AMD HW that Linaro can build upon to show real-time capabilities of Xen on generic HW with Zephyr as DomU
+* (OBSOLETE) Stewart will check w/ Stefano if was already existing or would be new work: app example w/ performance measurement on AMD HW that Linaro can build upon to show real-time capabilities of Xen on generic HW with Zephyr as DomU
 * Arnaud will learn more about GitHub security policies
 * (DONE) Nathalie to make 2024 task tracking sheet & send for others to populate
 * (DONE) Nathalie to send an email to TSC list about GitHub main branch security policies & Ben to ask for suggestions on policies to implement
