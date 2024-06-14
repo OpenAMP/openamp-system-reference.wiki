@@ -280,10 +280,11 @@
 * Suggest that 1st step is to get platform-specific demos into system reference instead of living in openamp. Then 2nd step would be to satisfy Bill's ask & make them generic
 ** Need ACK from Bill before we proceed
 
-== Action items ==
+== Actions ==
 * (DONE) Bill: Please comment on if OK for Tanmay to take 1st step to help unblock Andrew
 * (DONE) Tanmay will propose to downstream management b/c will need support for Yocto recipe.  
-* Arnaud & Tanmay: Put in May release notes to warn that we plan to make application migration change in October release
+* (OBSOLETE) Arnaud & Tanmay: Put in May release notes to warn that we plan to make application migration change in October release
+** Not done, but not critical
 
 == Notes ==
 * OpenAMP application migration to System Reference
@@ -333,8 +334,8 @@
 == Decisions/conclusions ==
 * Nothing planned for OpenAMP for ELC at OSS Europe CFP
 
-== Action items ==
-* Dan will provide commit on Discord to Arnaud for creating virtio branch
+== Actions ==
+* (DONE) Dan will provide commit on Discord to Arnaud for creating virtio branch
 
 == Notes ==
 * EOSS & next week’s System Reference: Keep or cancel?  
@@ -375,8 +376,8 @@
 == Decisions/conclusions ==
 * Probably need to delay 2024.04 OpenAMP release
 
-== Action items ==
-* Bill will add Andrew to the openamp-rp series
+== Actions ==
+* (DONE) Bill will add Andrew to the openamp-rp series
 * (OBSOLETE) Bill will email Stefano & Michal O. to see if they want to submit a talk related to Xen real-time performance & Zephyr
 * (DONE) Arnaud will propose to the mailing list that we delay this release to May
 
@@ -553,8 +554,9 @@ https://github.com/OpenAMP/open-amp/issues?q=is%3Aopen+is%3Aissue+label%3AStale
 * OpenAMP is no longer just about rpmsg and remoteproc, but our messaging is lacking around the expansion up the stack (Virtualization, Safety) & recent focus on Virtio work.  Once we have demos/presentations, we should try to get the word out on OpenAMP's wider scope.
 * It doesn't make sense to do much work on doc cleanup right now if we're considering bringing in a contractor to make big changes.
 
-== Action items ==
-* Arnaud will check with Ed if it would make more sense to reduce his ownership level to certain repos instead of full GitHub org.
+== Actions ==
+* (OBSOLETE) Arnaud will check with Ed if it would make more sense to reduce his ownership level to certain repos instead of full GitHub org.
+** Decision is to keep Ed as full member. We can have 10. Prefer to shuffle out others with smaller/inactive roles if needed.
 
 == Notes ==
 * Github main branch security policies
