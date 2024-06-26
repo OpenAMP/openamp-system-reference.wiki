@@ -1,3 +1,99 @@
+= 2024-06-26 =
+== Attended  ==
+* Tanmay, Bill, Arnaud, Iulia, Nathalie, Bruce
+
+== Agenda ==
+* https://github.com/OpenAMP/open-amp/pull/596 
+** Additional changes by Arnaud awaiting review by Carlo, Tanmay & Ed
+** Any volunteers for non-regression test?
+* Bill & Tanmay: Is the decision to go with v6.6 kernel (not v6.9, not v6.10-rc) for demos?
+* Arnaud, Bill, Tammy: Any demo feedback from Sipke to discuss with System Reference group?
+* Task Tracking sheet / individual updates
+	
+== Decisions/conclusions ==
+* Kernel version to use: https://github.com/OpenAMP/linux-openamp-staging/tree/openamp-staging-6.6.y-rebase
+
+== Action items ==
+* Bill to document how to use the config fragments to build
+* Arnaud will send pull request to point to meta-ST layers for Scarthgap
+* Tanmay to reply on https://github.com/OpenAMP/open-amp/issues/506
+* Bill will look into adding OpenAMP contributor access for Iulia & Andrew (generates billing to Linaro/OpenAMP) & give an update next time about billing above 10 contributors
+* Nathalie: put on agenda to discuss with TSC how to define project roles for OpenAMP (can probably borrow a lot from [https://docs.zephyrproject.org/latest/project/project_roles.html Zephyr's governance])
+
+== Notes ==
+* https://github.com/OpenAMP/open-amp/pull/596 
+** We got a couple reviews now (Ed & Iulia)
+** New patch release needed on 2024.05 to fix issue w/ Zephyr
+** Found 2 regressions.  Not found w/ RPMsg multi-protocol.  
+*** Nordic simulation test using OpenAMP in driver failed
+*** Iulia tested Zephyr samples that rely on OpenAMP
+** Many different ways to use OpenAMP.
+*** Would be good to have pre-integration w/ Zephyr for next release to get full Zephyr CI (better test coverage than OpenAMP CI) – send PR for openamp & libmetal module & West manifest
+*** Would be good to update the System Reference applications to cover
+* Bill & Tanmay: Is the decision to go with v6.6 kernel (not v6.9, not v6.10-rc) for demos?
+* Likely to go with v6.6 kernel b/c have a combination that works on both KV260 HW & QEMU
+* Tanmay:
+* Dan was looking for what kernel version to use
+** https://github.com/OpenAMP/linux-openamp-staging/tree/openamp-staging-6.6.y-rebase
+* Will we publish defconfig for this release?
+** Bill: The config fragments are in the metadata, so published in Yocto Project way.  
+** Bill to document how to use the config fragments to build
+* Arnaud:
+* If needed, we have released meta-ST layers for Scarthgap.  Won't make it into openamp 2024.05, just FYI if you need it.
+* Arnaud will send pull request to point to meta-ST layers for Scarthgap
+* Bill can change from Nanbield to Scarthgap and should work.
+* https://github.com/OpenAMP/open-amp/issues/506 and other doc items
+* Mainly discussion w/ Tammy
+* Also looking for Tanmay's opinion.  Tanmay to reply on https://github.com/OpenAMP/open-amp/issues/506
+* Arnaud, Bill, Tammy: Any demo feedback from Sipke to discuss with System Reference group?
+* Sipke making good progress & expects to be mostly done by next meeting in 2 weeks
+** Has pushed his notes to the private repo openamp-docs-notes
+* Contributors
+* Don't have to pay for outside contributors
+* We have paid for 10 contributors & have 9 ppl officially in
+* Added Sipke as private contributor to openamp-docs-notes, which used our 10th license
+* Bill will look into adding OpenAMP contributor access for Iulia & Andrew (generates billing to Linaro/OpenAMP) & give an update next time about billing above 10 contributors
+* Currently adding contributors ad hoc.  Could propose to mailing list some governance around GitHub organization member & contributor status & merge access to TSC mailing list, or have a TSC meeting to discuss.  Default policy is that each repo has 2-3 ppl who can push to branches & anyone can send PRs.  Affects expenditures by OpenAMP project. 
+** Iulia: Zephyr governance document on how people get GitHub organization roles.
+*** https://docs.zephyrproject.org/latest/project/project_roles.html
+** Nathalie: put on agenda to discuss with TSC how to define project roles for OpenAMP (can probably borrow a lot from Zephyr)
+				
+* Task Tracking sheet / individual updates
+* Arnaud
+** Still discussing w/ Mathieu on remoteproc integration in Linux
+** Virtio-mmio: Need to find time to work on it.  Will try to clean up work from intern in Linux staging branch.
+* Bill
+** Working on the release
+** Got hung up on kernel configuration for a few days
+* Iulia
+** Was OOO for a bit
+** Working on adding support in Zephyr for OpenAMP resource table sample for M7 core in i.MX 8M Plus (https://www.nxp.com/products/processors-and-microcontrollers/arm-processors/i-mx-applications-processors/i-mx-8-applications-processors/i-mx-8m-plus-arm-cortex-a53-machine-learning-vision-multimedia-and-industrial-iot:IMX8MPLUS) & stuck on some other issue
+** Using official EVK board.  Has multiple cores.  Have run OpenAMP on DSP, now trying on M7.  Linux is running on A core.
+* Tanmay
+** Created draft PR to move demos to openamp system reference repo
+** Not using West as of now.  Expecting user will provide the directories.  Will switch to West & sync openamp & libmetal libraries.
+** Arnaud: Using West will ensure compatibility between system reference & libraries
+** What if user wants to link in pre-built libraries when building application?
+** Arnaud: User gets sample, does cmake & make & all built in 1 step.  If we ask them to first put openamp libs & libmetal and build them separately w/ proper options, it is more work & harder to do CI.  User can customize the makefile if they want.
+** Bill: Prefer that we all build the same way.  What is reason for prebuilt libs?
+** Tanmay: Prebuilt for openamp & libmetal. Don't want to assume that the app will have openamp & libmetal source code available.  Do we want to issue 1 cmake to configure all 3 repos for system reference demos?
+** Bill: Doesn't apply to Zephyr b/c everything builds from source w/ Zephyr.  For baremetal, it could be a use case, but more likely you'd have a BSP library that is pre-built & don't want to add how to build it.  Would need to see the code...  Having something in cmake that looks in a spot & uses it, could make sense for BSP.
+** Arnaud: If have dependencies in cmake and subproject is already linked & it finds the library, it should not try to regenerate it.  Maybe have to test it out.  Also have case of dynamic library - can support for Linux, but other OS and baremetal are just static libraries
+** Tanmay: Build system: Library is separate target, demo is separate target.  Want to make sure library is same version that demo is compiled with.  If have separate targets, have to maintain the target versions manually.  If manage as dependency, can make sure same version is installed in system & compiled for demos.  Is there a way to make West optional?
+** Arnaud: West is interesting - if you want to install your environment you use West.  If you have your own environment, you'd do in 2 steps.  You can download package in cmake, but better to do in West b/c West is optional & could define per-platform.  West gets the package, gets the branch & puts in your environment - there is no build mechanism.  You can get own package by giving URL & branch to check out.  Quite flexible.
+** Bill: Building baremetal w/ YP is a Xilinx SDK thing & not upstream openamp thing, but that can still be compatible.  Cmake can figure out if the libs are already there & build if not.  OpenAMP System Reference view will be using West & building the libs, but you could do it a different way in the Yocto flow.
+** Arnaud has example where integrated Tanmay's PRs
+** Iulia: Referring to West YML file or West doing the build & everything.  West is based on cmake, so if don't want to use west update, etc. can use cmake b/c based on cmake.  Using West command?
+** Arnaud: Calling west init w/ YAML file & setting up environment
+** Bill: 
+*** West build command comes from Zephyr repo. If you don't include Zephyr, West doesn't know how to build, it is just a repo set tool.
+*** At one time you couldn't build BSP without Xilinx tool stack.  That could be a reason to bring in BSP as a pre-built.  That should be possible.  For ease of integration & development, the default system reference flow should be to build the libraries.
+** https://github.com/arnopo/openamp-system-reference/tree/legacy_app/examples/legacy_apps
+* Do we want to keep demos in OpenAMP library for 1 release?
+** Arnaud: Yes.  After we integrate in System Reference, will need to update CI.  Can remove after we update.  1st step to just move openamp.  2nd step to move libmetal.
+
+
+
 = 2024-06-12 = 
 == Attended ==
 * Andrew, Arnaud, Dan, Iulia, Tammy, Tanmay, Nathalie, Bill
