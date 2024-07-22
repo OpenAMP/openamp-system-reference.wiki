@@ -1,3 +1,54 @@
+= 2024-07-10 =
+== Attended ==
+* Bill, Tanmay, Arnaud, Dan, Andrew, Nathalie, Tomas
+
+== Agenda ==
+* Anything to discuss regarding 2024.05 release for System Reference?
+* Arnaud, Dan, Andrew: Virtio_mmio – Andrew’s patch (I don’t have the link) and Dan’s patch as potential alternative
+* Arnaud, Bill: Any demo feedback from Sipke to discuss with System Reference group?
+* Task Tracking sheet / individual updates
+
+== Action items ==
+* Bill to reply documenting the unified config fragment
+* All: Please give Bill's provisional Docker image a try
+
+== Notes ==
+* Don't need meeting for Lopper. Fixed up old demo for this release. Would be good to get it updated in next release.  
+** Bill will reply to Bruce's email
+** Tomas will bring it up in next 1:1 with Bruce
+* Docs feedback can go at the end
+* Actions from last time
+** Bill to document how to use the config fragments to build
+*** Need to make sure it's up to date w/ latest.  Made a unified config fragment & pushed it into the kernel repo.  Can document that.  Bill will reply & I'll put in notes.
+** (DONE) Arnaud will send pull request to point to meta-ST layers for Scarthgap
+*** https://github.com/OpenAMP/openamp-docs/pull/35
+** Tanmay to reply on  https://github.com/OpenAMP/open-amp/issues/506
+*** Tanmay: We are pointing to Tammy's work in our OpenAMP docs, which reduces duplication in AMD release.
+* Andrew
+** Got a GSOC intern but doesn't look like he'll work on this
+** Waiting for that to go upstream.  
+* Bill
+** Still working on release
+* Tanmay: If I sync to latest Docker image, will it pick up previous release?
+** Bill: Haven't pushed Docker images since 2022 & haven't pushed WIP.  Would push that under a WIP tag when ready for ppl to test.
+* Anything to discuss regarding 2024.05 release for System Reference?
+** Bill: Expect to publish draft SD card image for KV260, ST & ZCU102 images by end of week.  May have provisional Docker image by then.  Would like help from folks to test when they're out.
+* Arnaud, Dan, Andrew: Virtio_mmio – Andrew’s patch (I don’t have the link) and Dan’s patch as potential alternative
+** Andrew updated his patch based on Dan's & it is merged.  Does the same thing now.
+** Dan's wasn't a PR so can just ignore
+* Docs feedback
+** Next release
+* Arnaud
+** Ongoing discussion w/ Mathieu for OP-TEE wrt error management
+** Is anyone else using OP-TEE's remoteproc?
+*** Don't believe so
+* Dan
+** No update
+* Tanmay
+** No update. Working on System reference demos.
+
+
+
 = 2024-06-26 =
 == Attended  ==
 * Tanmay, Bill, Arnaud, Iulia, Nathalie, Bruce
