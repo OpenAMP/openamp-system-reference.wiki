@@ -1,3 +1,80 @@
+= 2024-07-24 =
+
+== Attended ==
+* Tammy, Bill, Andrew, Arnaud, Dan, Tanmay, Nathalie
+
+== Agenda ==
+* Action items from last time:
+** Bill to reply documenting the unified config fragment
+** All: Please give Bill's provisional Docker image a try
+* Bill’s proposal for 2024.05 release and getting volunteers for testing
+** Testing of sd card images by others
+** Testing of docker images by others
+*** Especially anyone with an Arm based macbook
+* Arnaud, Tammy: Doxygen item https://github.com/OpenAMP/open-amp/issues/506
+* Arnaud, Tammy: Any warnings remaining after https://github.com/OpenAMP/open-amp/issues/458 ?
+* Task Tracking sheet / individual updates
+* Docs committee: Please stay on the line to discuss next steps with DE
+
+== Decisions/conclusions ==
+* Can close https://github.com/OpenAMP/open-amp/issues/458 
+* Discuss at RP call: Ben's pull request for restructuring platforms & projects https://github.com/OpenAMP/libmetal/pull/302
+
+== Action items ==
+* Tanmay will test QEMU & KV260 docker images (try for next week)
+* Arnaud will test docker on Ubuntu machine
+* Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
+
+== Notes ==
+* Tammy: No more Nucleus, but more focus on emulation - OpenAMP fits in.  
+** Tammy having a lot of meeting conflicts b/c new role.  
+** Siemens wants to stay active w/ OpenAMP.
+** Tammy will find out if another Siemens person can engage more actively w/ OpenAMP.
+* Action items from last time:
+** (DONE) Bill to reply documenting the unified config fragment
+** All: Please give Bill's provisional Docker image a try
+*** Tanmay will test QEMU & KV260 docker images (try for next week)
+*** Arnaud will test docker on Ubuntu machine
+*** When do we want to tag?  
+**** Getting test results sooner the better in case re-work is needed.
+**** Bill will aim to tag on Tuesday
+*** Bill hasn't tested on macbook, but on Arm
+*** Tanmay: Do we have testcase list to verify the images?
+*** Bill: the SD card & Docker walks you through what you can do.  Try all 3 options for ZynqMP & all the demos at login.
+* Arnaud: Suggest to release by end of this month. Can make minor update later if needed.
+* Can close https://github.com/OpenAMP/open-amp/issues/458 . 
+* Arnaud: Ben's pull request for restructuring platforms & projects https://github.com/OpenAMP/libmetal/pull/302
+** AMD has platforms w/ several cores
+** OpenAMP & libmetal libs are structured w/ associated 1 directories for things
+** Each platform has to regenerate to the directory
+** Should we structure the libraries & System Reference to have a hierarchy that would be similar to Linux hierarchy
+*** SOC vendor folder
+*** SOC folders for each platform
+*** Folder for each core
+** Tanmay: In multicore systems, some cores have different configs & need to be able to tell which core this libmetal is being built.  Currently have something Xilinx specific where we mention each platform & core w/ variable PROJECT_MACHINE
+** Arnaud: Would be nice to apply same rule for all libs & docs, so users can refer to same hierarchy.  Will probably need in OpenAMP & System Reference & CI & docs
+** Would be good to have Ed in the call - he's usually on Thur RP call
+** Bill: Don't have a well-informed opinion yet.  So far, SOC platform sounds good & coalescing lots of individual platforms into a common structure sounds good.
+** Arnaud: Do we want to sort by vendor, as is done in Linux DT?  Do we want to sort by platform or platform family?
+** Bill: Platform families tend to be associated to a vendor?  And then could have a generic "vendor".  Maybe can keep things flexible underneath vendor? 
+** Arnaud: SOC family won't change but name of vendor company may change
+** Bill: Kernel still uses Freescale even if bought by NXP
+** Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
+*** Arnaud won't be able to attend 8/8. Will follow the decision. Just want common solution for all the repos, otherwise have no strong opinion.
+* Individual updates
+** Andrew: 
+*** Kendal got hired back by TI. Some of her work might come back up to enable System Reference on TI platforms, but she has not been assigned that work at this time.
+** Arnaud: no update
+** Bill: Already updated the tracking sheet
+** Dan: No update
+** Tanmay: 
+*** Have been addressing comments & moving examples to System Reference
+*** On Linux apps, sending some patches
+*** Working on openamp System reference demos mainly
+*** In kernel, sending last part of OCM support. Would like to see this get upstream. Will be able to get back to U-Boot after that.  
+
+
+
 = 2024-07-10 =
 == Attended ==
 * Bill, Tanmay, Arnaud, Dan, Andrew, Nathalie, Tomas
@@ -9,8 +86,8 @@
 * Task Tracking sheet / individual updates
 
 == Action items ==
-* Bill to reply documenting the unified config fragment
-* All: Please give Bill's provisional Docker image a try
+* (DONE) Bill to reply documenting the unified config fragment
+* (IN PROGRESS) All: Please give Bill's provisional Docker image a try
 
 == Notes ==
 * Don't need meeting for Lopper. Fixed up old demo for this release. Would be good to get it updated in next release.  
