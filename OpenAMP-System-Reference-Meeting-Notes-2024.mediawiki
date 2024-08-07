@@ -1,3 +1,89 @@
+= 2024-08-07 =
+== Attended ==
+* Bill, Iulia, Nathalie, Andrew, Tanmay, Dan
+
+== Agenda ==
+* Bill/Bruce: Did you want to discuss updating Lopper demo in system reference, or was email discussion sufficient?
+* Tanmay: Requesting 2nd reviewer on these 2 PRs.  Can we get any volunteers, or does anyone have questions to discuss?
+** https://github.com/OpenAMP/openamp-system-reference/pull/44
+** https://github.com/OpenAMP/openamp-system-reference/pull/45
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Would be nice if System Reference had some generic code that could use on multiple RTOS & platforms, but currently a weak spot for project.  Have to provide some hooks so each platform can implement in their BSP, so that demo can be generic & portable, but it isn't the case for all demos right now.  
+* Release images are tagged but no release email yet due to doc update outstanding
+
+== Action items ==
+* Tanmay: Add feedback to https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
+* Iulia will review https://github.com/OpenAMP/openamp-system-reference/pull/44
+* Bill will ACK https://github.com/OpenAMP/openamp-system-reference/pull/45
+* Tanmay to check w/ Ed if he plans to review the PRs & if not, can go ahead & merge it once have the 2nd review
+* Tanmay will ask Ben to join next RP call to continue discussion on https://github.com/OpenAMP/libmetal/pull/302
+
+== Notes ==
+* Lopper demo update
+** Bill created a GitHub issue for it.  To do item for next release.
+*** https://github.com/OpenAMP/openamp-demo/issues/8
+** Tanmay also had some suggestions that should get folded in
+** That demo is pulling from a 2yr old commit & Lopper has moved on a lot
+** Bruce has action to update demo to work on current Lopper & that is necessary before Tanmay's feedback can be incorporated
+* Tanmay's pull requests
+** Already had multiple review cycles & edits w/ Arnaud
+** Policy requires 2nd reviewer
+** 44: Moving apps dir
+*** Able to get it to build out of system reference repo
+*** Iulia will review https://github.com/OpenAMP/openamp-system-reference/pull/44
+** 45: Unbind
+*** Might be only on AMD Xilinx platforms
+*** Tanmay to create an issue for switch to ioctl & assign to himself.  Here it is:
+**** https://github.com/OpenAMP/openamp-system-reference/issues/50
+*** R/W access still requires root.  Would like check w/ just read & if need to make change then request write.  That would allow non-privileged user to check & just use it if OK.  But if will switch to ioctl method, then can use as-is.
+*** Bill will ACK PR 45 once Tanmay creates the ioctl issue
+*** Tanmay to check w/ Ed if he plans to review & if not, can go ahead & merge it
+* Andrew
+** Kendall hasn't yet been reassigned to the internship work
+** Still waiting on progress on Zephyr side to get base support in
+** Waiting on System Reference demos to be moved over before taking new work
+* Bill
+** Released demo images and tagged
+* Dan
+** No update
+* Iulia
+** Enabling more platforms w/ OpenAMP. Have done i.MX 8 QuadXP , working on i.MX 8 Quad Max
+** First goal is to add them in Zephyr b/c need for CI, then might be able to check System Reference 
+** Just Zephyr & Linux sufficient for system ref?
+** Bill: 
+*** We do build tests for baremetal & FreeRTOS.  
+*** Integrated demos: Xilinx has a baremetal demo, but that is hard to reproduce w/o whole build flow.  ST has own build flow.  
+*** Would be nice to have other demos here if can do in semi-portable way & not have to carry bunch of platform-specific code.
+*** Zephyr demo is Zephyr specific
+*** There are simple demos that Xilinx has that run on Baremetal & FreeRTOS
+** Is the code specific for platform or for OS?  Sounds like system reference shouldn't be specific to OS, should work on multiple
+** Bill: 
+*** There is a Zephyr directory in system reference & all that will be Zephyr-specific.  
+*** Tanmay working on demos in System reference & should be more portable, but only ever tried on Xilinx platform.  
+*** Would be nice if we had some generic code that could use on multiple RTOS & platforms, but currently a weak spot for project.
+** Have some simple examples (e.g. ping pong, RPMsg) & will check if they can be ported to OpenAMP
+** Tanmay: 
+*** Have to provide some hooks so each platform can implement in their BSP, so that demo can be generic & portable, but it isn't the case right now.  
+*** Currently the AMD Xilinx demos do in the demo or libmetal & planning to remove that.  
+*** We want to move to System DT flow to generate platform-specific info & can use in these demos, but not there yet.
+* Tanmay
+** Been working on demos 
+** Got ACK from Arnaud on PRs & waiting for 2nd ACK
+* Prev action: https://github.com/OpenAMP/libmetal/pull/302
+** Did some discussion at last RP call, but didn't conclude
+** Tanmay will ask Ben to join next RP call to continue discussion on https://github.com/OpenAMP/libmetal/pull/302
+* Prev action: Arnaud will test docker on Ubuntu machine
+** Docker only has the Xilinx stuff & no ST stuff, Bill just wanted a 2nd set of eyes
+** Tanmay tested on Ubuntu machine
+** Arnaud didn't send any feedback so Bill released based on Tanmay's feedback
+* Tanmay: Did Bill send release email?
+** Bill needs to update OpenAMP docs to match the demos, but the images are released.  Need to edit docs & tag it.  Deferred for now b/c have to work on different project.  
+	
+
+
+
 = 2024-07-24 =
 
 == Attended ==
@@ -21,9 +107,9 @@
 * Discuss at RP call: Ben's pull request for restructuring platforms & projects https://github.com/OpenAMP/libmetal/pull/302
 
 == Action items ==
-* Tanmay will test QEMU & KV260 docker images (try for next week)
-* Arnaud will test docker on Ubuntu machine
-* Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
+* (DONE) Tanmay will test QEMU & KV260 docker images (try for next week)
+* (OBSOLETE) Arnaud will test docker on Ubuntu machine
+* (IN PROGRESS) Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
 
 == Notes ==
 * Tammy: No more Nucleus, but more focus on emulation - OpenAMP fits in.  
