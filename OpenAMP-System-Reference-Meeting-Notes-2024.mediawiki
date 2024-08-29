@@ -1,3 +1,63 @@
+= 2024-08-21 =
+== Attended ==
+* Tanmay, Bill, Nathalie
+
+== Agenda ==
+* Discuss action items from last call
+* AMP Virtio/HVAC
+* Task Tracking sheet / individual updates
+* Any topics for docs committee to stay on the line for?  E.g. anything to discuss about table of contents ahead of next week’s docs meeting?
+
+== Action items ==
+* Arnaud to merge 
+* https://github.com/OpenAMP/openamp-system-reference/pull/44 since Tanmay was the developer
+* Tanmay will give Bill the names to add to 8/29 public HVAC meeting
+
+== Notes  ==
+* Discuss action items from last call:
+** Tanmay: Add feedback to  https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
+*** Bruce is on vacation until 9/3
+*** He is working on this task in background but September release is due first
+*** Ben also knows a lot about this & could pull him in if need earlier
+*** Libraries will freeze in Sept but demos will freeze in Oct.  Ideally would like fixed by late Sept/early Oct.
+*** Tanmay tried with latest tip of Lopper but it failed w/ some filename changes.  Have rough idea of how to set up, but much faster w/ Ben or Bruce level of knowledge.
+*** Bill & Tanmay can update demo side after the issue is resolved
+** Tanmay to check w/ Ed if he plans to review the PRs & if not, can go ahead & merge it once have the 2nd review
+*** Ed hasn’t had a chance to review
+** (DONE) Iulia will review  https://github.com/OpenAMP/openamp-system-reference/pull/44
+*** PR is approved and waiting to be merged (her review is 2nd ACK)
+*** Can’t build the demos without the Xilinx BSP, but Tanmay has tested that part
+*** This is a copy of the sources + some mods to make it work with cmake infrastructure
+*** Merging this doesn’t remove these from openamp library.  Will give at least 1 release before removing.
+*** Will need to update the CI test to be multi-repo after we merge this.
+*** Not required for the upcoming AMD release (45 was)
+*** Arnaud to merge 
+*** https://github.com/OpenAMP/openamp-system-reference/pull/44 since Tanmay was the developer
+** (DONE) Bill will ACK  https://github.com/OpenAMP/openamp-system-reference/pull/45
+*** Bill merged the PR
+** (DONE) Tanmay will ask Ben to join next RP call to continue discussion on  https://github.com/OpenAMP/libmetal/pull/302
+*** Bill merged PR  
+* AMP Virtio
+** Edgar will be the AMD architect
+** More ppl in Tanmay’s team are also working on the CES demo & Tanmay will stay in the loop.  They will be leveraging the code base without Xen.  They will be helping w/ OpenAMP kernel, can help with code reviews.
+** Xen doesn’t play much of a role in the end solution anyway, so it can be included or left out
+** Tanmay will give Bill the names to add to 8/29 public HVAC meeting
+** (the alternating Wed OpenAMP Virtio call got rolled into HVAC)
+** Using virtio-msg transport layer.  Edgar most interested in virtio-net as top level.  Bill expects we’ll test with net, rng, i2c
+*** RPMsg is a top level protocol like virtio-net
+*** Virtio-msg is a transport layer like virtio-mmio
+**** Bill will propose that we use RPMsg under virtio-msg as the mechanism for transporting messages, specific virtio-msg bus implementation
+** More info at: https://linaro.atlassian.net/wiki/spaces/HVAC/overview 
+** Some folks at Linaro are also looking at FFA transport to secure world
+** Does the project have a min data speed requirement between the 2 cores?
+*** First step is to make it functional & prove that the concept/spec works.  Then can start looking at performance.
+*** Edgar has something going achieving decent bandwidth (on the optimistic side).  Assumption is the packet buffers can go anywhere in memory.
+*** Throughput will vary depending on where the buffers are located & how much copying is involved
+* Docs committee
+** Likely will push the DE sync out a week b/c OOOs
+
+
+
 = 2024-08-07 =
 == Attended ==
 * Bill, Iulia, Nathalie, Andrew, Tanmay, Dan
