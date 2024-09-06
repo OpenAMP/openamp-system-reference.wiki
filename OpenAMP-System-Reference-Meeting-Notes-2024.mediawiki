@@ -1,3 +1,91 @@
+= 2024-09-04 =
+== Attended ==
+* Bill, Andrew, Arnaud, Dan, Iulia, Tanmay, Nathalie, Tomas
+
+== Agenda ==
+* Removing apps from OpenAMP library
+* Do TI or NXP have new reference boards for 2024.10 release?
+* Deprecation of Zynq-7000 support
+* Update of Lopper demo
+* [https://docs.google.com/spreadsheets/d/1J0fRanLA3QXM3lLnigltnPR399dtNoOxoNVUwyzi5vU/edit?usp=sharing Task Tracking sheet] / individual updates
+
+== Decisions/conclusions ==
+* Will remove demos from old location in 2025.04 release. Any demo changes need to go in system-reference.
+* Aiming for i.MX 8M Plus to be the NXP platform for System Reference, hopefully at least resource table sample can be part of 2024.10 release
+* Deadline for 2024.10 release changes is mid-October.  Last 2 weeks of October are for non-regression tests.
+* Dropping Zynq-7000 support officially in 2024.10 release
+
+== Action items ==
+* Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
+
+== Notes ==
+* Removing apps from OpenAMP library
+** In progress, need to make the CI point to the System Reference
+** Will maintain current demos in old location for 1 release & remove in 2025.04
+** Will tell users that we will not accept changes to demos in open-amp, just System Reference & then they have 1 release to update their pointers to the new location
+* Do TI or NXP have new reference boards for 2024.10 release?
+** Andrew: Won't have for 2024.10.  Would need some fixes in examples, which are blocking.
+** Bill: We're not freezing examples in system-reference
+** Andrew: Will send a PR for a couple fixes, but don't think will make the timing for this upcoming release
+** Iulia: Currently only NXP person working on this.  Focusing on adding new board support in Zephyr for OpenAMP resource table sample: i.MX 8M Plus for DSP core & working on M7 and QuadMax and QuadXP, but haven't tested OpenAMP System Reference samples.
+** Bill: Even if resource table works, we can start talking about it in release notes
+** Iulia: 
+*** It works now, but have to make PR for QuadMax & QuadXP.  Need to make sure no code duplication before send for review.
+*** RPMsg multi-services seems very similar to OpenAMP resource table from Zephyr.  Will it just work if I run w/ 8M Plus?
+**** Arnaud: It should.  Multi-service RPMsg is extension of Zephyr OpenAMP resource table example.  If you can run on your target w/ OpenAMP resource table, the System Reference one should work - may need some overlay.
+*** What will be the deadline?  Wouldn't want to block to add NXP board?
+**** Arnaud: Mid-October.  Last 2 weeks of Oct are for non-regression tests.
+*** Will try to get it to work then & look at the others later
+* Tanmay: Deprecation of Zynq-7000 support
+** We have decided to remove Zynq-7000 support from OpenAMP and libmetal, but still getting new issues filed.
+** Pretty sure that code isn't being maintained or tested.  
+** Is it OK to say we're in progress of deprecating this platform & won't support further?
+*** Arnaud: Dropping support of the platform will be official in 2024.10, in the release notes?
+*** Tanmay: Changes should be in for 2024.10 release
+*** Arnaud: There is already a PR
+*** Tanmay: Didn't announce for 2024.05 release but sent email after the release.
+*** Bill: People using it are probably also using old versions of OpenAMP libraries
+*** Tanmay: Agree 
+*** Bill, Arnaud: OK to drop support in 2024.10
+*** Tanmay: Will rebase & then push new revision
+* Anything to discuss about [https://github.com/OpenAMP/openamp-demo/issues/8 “Update lopper demo to work on current code base”]?
+** Bruce/Bill and Tanmay need to discuss
+** Bruce should be back from vacation this week, so Tanmay will reach out to him
+** Tanmay will be OOO but have a couple weeks between return and release - timing should be OK?
+** Bill: Demo won't be cut til Nov & doesn't intersect the libraries, so by end of Oct should be fine
+* [https://docs.google.com/spreadsheets/d/1J0fRanLA3QXM3lLnigltnPR399dtNoOxoNVUwyzi5vU/edit?usp=sharing Task Tracking sheet] / individual updates
+** Tanmay: "Provide apps directory in OpenAMP system reference" is done will start on split mode support in Zephyr
+** Andrew: Still waiting on Zephyr folks for the PR & once it's accepted everything should start working automatically. Our PRs have been stalled on Zephyr for months.
+*** Iulia: 
+**** Do have this problem w/ Zephyr too.  
+**** Can use #PR-help discord channel to see if anyone can look at it.  
+***** Join their discord: https://chat.zephyrproject.org/
+***** The specific channel link: https://discord.com/channels/720317445772017664
+**** If CI is not green, no one will look at it.  
+**** Can ping the assignee b/c it is required for merge. 
+*** Andrew: Have green CI, but do need more reviews
+** Arnaud: no update on these items
+** Bill: 
+*** Working on the dockerhub item 
+*** Also working on adding another seat for GitHub $17 for rest of this year and $44 for next year, but having issue w/ CC
+*** Dockerhub usage is much less than GitHub.  Upgrade is to have other admins, or could figure out how to mitigate risk of bus factor.
+*** Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
+*** Bill: Will wait to pull trigger
+** Dan: trying to get started on upreving kernel version for demo. Will discuss w/ Tanmay & Bill.
+** Iulia: i.MX 8M plus will be the first choice.  Have 2 other possible boards.
+*** Bill: i.MX 8M plus makes sense
+*** Iulia: DSP as secondary core & some examples w/ Cortex-M7 but not w/ OpenAMP
+*** Looked at what samples we have & upstream. Have i.MX RPMsg ping-pong & TTY, but both using RPMsg lite samples.  Not sure if makes sense to port to system reference.  Looks like already have echo sample, which is similar to ping-pong.  TTY is also similar to multi-services sample w/ TTY.
+*** Arnaud: Do you use RPMsg TTY upstream driver?
+*** Iulia: Using NXP driver, so don't think should port example b/c already have examples in OpenAMP that also work on other boards.
+*** Arnaud: There is a patch in Linux staging branch that is needed to be able to create end-point from Linux for remote side.  It is explained in the readme of the example.  Required to run last part of RPMsg multi-services example.
+*** Bill: kernel built for last release might work if you give it the right DTB.  Good part of the demo will run even without the patch.
+** Andrew: Kendall not working on OpenAMP yet, but she started doing related work w/ remoteproc.
+* Docs project
+** Bill: Docs contractor happy to re-engage for Phase 2 and will send contract reflecting that
+
+
+
 = 2024-08-21 =
 == Attended ==
 * Tanmay, Bill, Nathalie
@@ -8,10 +96,9 @@
 * Task Tracking sheet / individual updates
 * Any topics for docs committee to stay on the line for?  E.g. anything to discuss about table of contents ahead of next week’s docs meeting?
 
-== Action items ==
-* Arnaud to merge 
-* https://github.com/OpenAMP/openamp-system-reference/pull/44 since Tanmay was the developer
-* Tanmay will give Bill the names to add to 8/29 public HVAC meeting
+== Actions ==
+* (DONE) Arnaud to merge https://github.com/OpenAMP/openamp-system-reference/pull/44 since Tanmay was the developer
+* (DONE) Tanmay will give Bill the names to add to 8/29 public HVAC meeting
 
 == Notes  ==
 * Discuss action items from last call:
@@ -75,10 +162,10 @@
 
 == Action items ==
 * Tanmay: Add feedback to https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
-* Iulia will review https://github.com/OpenAMP/openamp-system-reference/pull/44
-* Bill will ACK https://github.com/OpenAMP/openamp-system-reference/pull/45
-* Tanmay to check w/ Ed if he plans to review the PRs & if not, can go ahead & merge it once have the 2nd review
-* Tanmay will ask Ben to join next RP call to continue discussion on https://github.com/OpenAMP/libmetal/pull/302
+* (DONE) Iulia will review https://github.com/OpenAMP/openamp-system-reference/pull/44
+* (DONE) Bill will ACK https://github.com/OpenAMP/openamp-system-reference/pull/45
+* (DONE) Tanmay to check w/ Ed if he plans to review the PRs & if not, can go ahead & merge it once have the 2nd review
+* (DONE) Tanmay will ask Ben to join next RP call to continue discussion on https://github.com/OpenAMP/libmetal/pull/302
 
 == Notes ==
 * Lopper demo update
@@ -166,10 +253,10 @@
 * Can close https://github.com/OpenAMP/open-amp/issues/458 
 * Discuss at RP call: Ben's pull request for restructuring platforms & projects https://github.com/OpenAMP/libmetal/pull/302
 
-== Action items ==
+== Actions ==
 * (DONE) Tanmay will test QEMU & KV260 docker images (try for next week)
 * (OBSOLETE) Arnaud will test docker on Ubuntu machine
-* (IN PROGRESS) Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
+* (DONE) Bill will put https://github.com/OpenAMP/libmetal/pull/302 on the agenda of the RP call
 
 == Notes ==
 * Tammy: No more Nucleus, but more focus on emulation - OpenAMP fits in.  
@@ -231,9 +318,9 @@
 * Arnaud, Bill: Any demo feedback from Sipke to discuss with System Reference group?
 * Task Tracking sheet / individual updates
 
-== Action items ==
+== Actions ==
 * (DONE) Bill to reply documenting the unified config fragment
-* (IN PROGRESS) All: Please give Bill's provisional Docker image a try
+* (DONE) All: Please give Bill's provisional Docker image a try
 
 == Notes ==
 * Don't need meeting for Lopper. Fixed up old demo for this release. Would be good to get it updated in next release.  
@@ -291,7 +378,7 @@
 == Action items ==
 * Bill to document how to use the config fragments to build
 * Arnaud will send pull request to point to meta-ST layers for Scarthgap
-* Tanmay to reply on https://github.com/OpenAMP/open-amp/issues/506
+* (DONE) Tanmay to reply on https://github.com/OpenAMP/open-amp/issues/506
 * Bill will look into adding OpenAMP contributor access for Iulia & Andrew (generates billing to Linaro/OpenAMP) & give an update next time about billing above 10 contributors
 * Nathalie: put on agenda to discuss with TSC how to define project roles for OpenAMP (can probably borrow a lot from [https://docs.zephyrproject.org/latest/project/project_roles.html Zephyr's governance])
 
@@ -530,8 +617,8 @@
 
 == Action items ==
 * (DONE) Bill will look into adding Iulia to the openamp-dev discord channel
-* (PR43 approved by Tanmay) Arnaud to update system reference to point to latest release openamp & libmetal
-* Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
+* (DONE) Arnaud to update system reference to point to latest release openamp & libmetal (PR43)
+* (DONE) Bill & Arnaud to discuss if can get by without Arnaud's 1 patch or if need to import it.
 * (DONE) Tammy to help review PRs around doxygen update by Friday?  1 in openamp-library & 1 in libmetal.
 * (DONE) Iulia to try testing frozen branches on NXP
 * Andrew to test frozen branches on TI, especially Zephyr stuff
