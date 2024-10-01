@@ -1,3 +1,42 @@
+= 2024-09-18 =
+
+== Attended ==
+* Iqra, Andrew, Arnaud, Nathalie, Dan
+
+== Agenda ==
+* Welcome to Iqra & introductions. Quick overview of System Reference, Virtio & RP calls.
+* Iulia submitted pull requests to add support for NXP i.MX8M Plus board in system-reference & Arnaud has reviewed.  Could an additional person review?
+** https://github.com/OpenAMP/openamp-zephyr-modules/pull/3
+** https://github.com/OpenAMP/openamp-system-reference/pull/53
+* Anything to discuss for 2024.10 release prep? 
+* Task Tracking sheet / individual updates – do we need to track any tasks for 2024.10 release milestone?
+
+== Decisions/conclusions ==
+* If Iulia's example is doing cache ops for each message, then it's a good one to include in the test regressions
+
+== Action items ==
+* Bill will add review comments to Iulia's PRs
+
+== Notes ==
+* Welcome & intros
+** Nathalie: Program Manager
+** Arnaud: maintainer of libs, at ST focused on interaction between processors in system (STM32 families
+** Iqra: 7rs at Siemens/Mentor. Used to work on Mentor Embedded Multicore Framework, which worked on old OpenAMP.  Then updated to 2018.01 & have been updating - last is 2022.10.
+** Dan: Windriver. Working on forms of more complex IPC/services based on lib openamp, based native virtio on libopenamp, which could be used by Zephyr, etc. to be virtio guests.  Hypervisorless virtio allows heterogeneous runtimes to communicate & share resources on top of virtio w/o hypervisor framework present
+** Bill: Linaro. Docs, automation for CI, release images, demo images. Focus on virtio-msg which will help us do the things Dan talked bout.
+** Andrew: trying to get open amp libs in condition to work with highly heterogeneous multiprocessing SOC. Have in-house solution, but would like to join openamp fold.
+* Iulia's PRs
+** Bill has looked at the PRs but not commented in them.  Has the HW so will try to test on board in October
+** OK to merge if Arnaud is OK with it
+*** Arnaud: Also, it's less strict than openamp lib & libmetal, so can introduce it & fix if issues found later
+** DSP is using the cache flushing configuration. Do we have another platform doing that?
+*** Arnaud: They introduce it for Zephyr, platform dependent (can choose to use or not)
+** If doing cache ops for each message, then it's a good one to include in the test regressions
+** Bill will add some comments to the PR
+* 2024.10 release prep
+** Arnaud: Sent the code freeze announcement email this morning.  Zynq-7000 was discussed last time. Just waiting for review on libmetal from Tanmay before integrating both openamp & libmetal PRs.  Ok if he replies when he returns from OOO.
+* Bill: Will complete the Docker & readthedocs items in the next several weeks
+
 = 2024-09-04 =
 == Attended ==
 * Bill, Andrew, Arnaud, Dan, Iulia, Tanmay, Nathalie, Tomas
