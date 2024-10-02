@@ -17,10 +17,10 @@
 
 == Action items ==
 * Andrew will modify #41 to be specifically about the rpmsg_multi_services example
-* Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
+* (DONE) Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
 ** https://github.com/OpenAMP/openamp-system-reference/issues/55
 ** https://github.com/OpenAMP/openamp-system-reference/issues/54
-* Arnaud & Andrew to share links to presentations
+* (DONE) Arnaud & Andrew to share links to presentations
 ** https://lpc.events/event/18/contributions/1697/
 ** https://www.youtube.com/watch?v=6yNXXSnMSS4
 * All: Please review & comment on PRs ahead of 2024.10 release
@@ -127,8 +127,8 @@
 == Decisions/conclusions ==
 * If Iulia's example is doing cache ops for each message, then it's a good one to include in the test regressions
 
-== Action items ==
-* Bill will add review comments to Iulia's PRs
+== Actions ==
+* (DONE) Bill will add review comments to Iulia's PRs
 
 == Notes ==
 * Welcome & intros
@@ -168,7 +168,7 @@
 * Dropping Zynq-7000 support officially in 2024.10 release
 
 == Action items ==
-* Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
+* (IN PROGRESS) Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
 
 == Notes ==
 * Removing apps from OpenAMP library
@@ -528,10 +528,10 @@
 * https://github.com/OpenAMP/linux-openamp-staging/tree/openamp-staging-6.6.y-rebase
 
 == Action items ==
-* Bill to document how to use the config fragments to build
+* (DONE) Bill to document how to use the config fragments to build
 * Arnaud will send pull request to point to meta-ST layers for Scarthgap
 * (DONE) Tanmay to reply on https://github.com/OpenAMP/open-amp/issues/506
-* Bill will look into adding OpenAMP contributor access for Iulia & Andrew (generates billing to Linaro/OpenAMP) & give an update next time about billing above 10 contributors
+* (IN PROGRESS) Bill will look into adding OpenAMP contributor access for Iulia & Andrew (generates billing to Linaro/OpenAMP) & give an update next time about billing above 10 contributors
 * Nathalie: put on agenda to discuss with TSC how to define project roles for OpenAMP (can probably borrow a lot from [https://docs.zephyrproject.org/latest/project/project_roles.html Zephyr's governance])
 
 == Notes ==
