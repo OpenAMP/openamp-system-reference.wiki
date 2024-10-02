@@ -1,3 +1,116 @@
+= 2024-10-02 =
+
+== Attended ==
+* Tomas, Bill, Iulia, Andrew, Nathalie, Arnaud
+
+== Agenda ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/53
+** Discuss Andrew's comment (Under GitHub ID glneo)
+* Updating to Zephyr 3.7 LTS
+* Andrew’s presentation on IPC through UART at ELC
+* 2024.10 release prep
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Don't think we should have a general policy of all examples going upstream, but can talk about specific ones being migrated to Zephyr when stable.
+* Target merging a solution for https://github.com/OpenAMP/open-amp/pull/541 in 2025.04 release timeframe
+
+== Action items ==
+* Andrew will modify #41 to be specifically about the rpmsg_multi_services example
+* Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
+** https://github.com/OpenAMP/openamp-system-reference/issues/55
+** https://github.com/OpenAMP/openamp-system-reference/issues/54
+* Arnaud & Andrew to share links to presentations
+** https://lpc.events/event/18/contributions/1697/
+** https://www.youtube.com/watch?v=6yNXXSnMSS4
+* All: Please review & comment on PRs ahead of 2024.10 release
+* All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
+* Andrew: Check maintainer file to see if assignee looks correct for https://github.com/zephyrproject-rtos/zephyr/pull/71527.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
+
+== Notes ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/53
+** Andrew: The rpmsg_multi_services demo is already in upstream Zephyr.  There's also another Zephyr demo in System Reference repo, can't we put these examples in upstream Zephyr so we don't duplicate work?
+** Arguments for keeping Zephyr-related samples in OpenAMP: 
+*** Upstream examples in Zephyr should be kept simple (enforced by Zephyr maintainers)
+**** In system reference, can have just 1 firmware.  Merges all things in one.
+*** Putting examples upstream would make it harder for us to work on it
+*** OpenAMP System Reference is also good place for where example also works on FreeRTOS (has no upstream)
+*** Bill: For a whole range of samples, you need DT overlay for each board. Thinking should opt in on project basis. Overlay for each board is a pain in Zephyr
+*** Iulia: Can add board per-project.  For DT can add snippets & include in compilation, or put in Zephyr path where it looks for snippets. Did for QuadMax & QuadXP example.
+** Arguments for submitting Zephyr-related examples to Zephyr: 
+*** Don’t want OpenAMP examples to become a dumping ground / second class for examples "not good enough" to be accepted upstream. Pushing to upstream forces quality & standardization.  Zephyr will force us to use stock kernels & stock Zephyr.  Things that should work without patches & experimental should go upstream.
+**** However, there are some things that are good enough to show but not good enough for upstream
+**** Things that rely on experimental barnch should not go upstream
+**** It's a process: As technologies mature, can have examples go upstream.  
+** Specific to #53 example
+*** Arnaud: The char device is not implemented in Zephyr.  Would need new sample in Zephyr for char device.  Also cannot have Linux that is __ on RPMsg channel for remote processor - today, need a patch in Linux that we have in OpenAMP Linux repo. To be able to upstream this patch in Linux, need more work b/c only ACK today. (has been pending for a year)
+*** Arnaud: Resource table is getting complex. If we add RPMsg char on top of it, that adds complexity.  Not in favor of increasing complexity of upstream resource table b/c would have to create RPMsg char.
+*** Andrew: This example already has that complexity. Specifically for this demo, things are 1:1.  This fix in #53 is already is in the upstream.
+*** Bill: Want to show this capability, but still have this patch that is pending for a year
+*** Arnaud: 
+**** Yes, it's a blocker.  
+**** Also, is it OK to have separate examples for TTY example, char example, or 1 demo to show all with 1 binary
+** Arnaud: 
+*** Also maintain openamp libmetal library in Zephyr. If they need a fix, we merge first in openamp lib & then update Zephyr openamp module to align to last commit of OpenAMP. 
+*** Only exception is when there is a blocker issue (today, ST RN? copy function) and then merge fix directly in OpenAMP module & then will rebase in next release.  It's manual process b/c both have their own lifecycles.
+** Bill: 
+*** OpenAMP sample is a "kitchen sink" sample, so should reside here & not upstream. 
+*** Dual QEMU will not go up to Zephyr b/c it's a weird configuration & not sure what Felipe tested.  Will need to fix anything that breaks b/c need for my other work.
+*** Don't think we should have a general policy of all examples going upstream, but can talk about specific ones being migrated to Zephyr when stable.
+** Andrew will modify #41 to be specifically about the rpmsg_multi_services example
+* Iulia: When added 8M+ saw we are using 3.6 Zephyr but latest is 3.7 LTS. Should we update version here?
+** Bill: CI has been updated to use 3.7, but System Reference hasn't been updated yet
+** Iulia: Means we'll have to update filename of overlays & config names b/c Zephyr 3.7 has Hw model 2 where they change SOC & board configuration.
+** Bill: Would probably do that with symlinks so can work with both 3.6 and 3.7
+** Iulia: Can test with 8M+ and see if that's the only change needed
+** Bill: We don't have CI for System Reference yet. CI for libmetal is updated to 3.7 and tests against tip weekly. Will change openamp library to do same.
+** Arnaud: For 2024.10 release, would be nice to have 3.7
+** Bill: Yes, will do. Libraries will freeze in mid-Oct &r est takes a while longer
+** Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
+*** https://github.com/OpenAMP/openamp-system-reference/issues/55
+*** https://github.com/OpenAMP/openamp-system-reference/issues/54
+* Andrew’s presentation on IPC through UART in ELC
+** Arnaud: Made related presentation in 2019 ELC. Did Andrew look at virtio-msg protocol?  May answer some of his use cases & possible to reuse virtio driver & device instead of creating new protocol
+** Andrew: Did look at prev topics & fast RPC over UART.  We actually want to go the other way, we have complex protocols & want app to see simple protocol over UART.  
+** Arnaud: 
+*** Our demo was to read sensor & reuse IIO driver for sensor, so we needed something more complex.
+*** Savor-faire Linux pinged Arnaud about Andrew's presentation & asked about RPMsg development. Interested in possibility to plug Linux driver on top, as we had done w/ RPMsg
+** Andrew; 
+*** Have been looking at virtio
+*** Beagle products, beagle connect, grey bus
+*** Same goals: Reuse drivers for remote devices
+*** Some spots where we can collaborate
+*** But, this presentation, was the other direction for how to walk to simpler
+** Arnaud: Need both directions
+** Andrew: Yes, layering complex on & back to simple
+** Arnaud & Andrew to share links to presentations
+*** https://lpc.events/event/18/contributions/1697/
+*** https://www.youtube.com/watch?v=6yNXXSnMSS4
+* 2024.10 release
+** Arnaud: Some pull requests & some review on OpenAMP. Waiting for Tanmay or Ed to review.  No issues blocking.
+** Discussed w/ Bertrand Marquis about management of capability to allocate memory from virtio devices.  He feels should not be part of virtio-msg protocol & managed by OS.  Means OpenAMP needs some way to manage that (e.g. baremetal or default memory allocator).  So, that's blocking https://github.com/OpenAMP/open-amp/pull/541
+*** All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
+*** Bill: Target merging a solution in April & not in 2024.10
+*** Will need common solution for transport layer
+** All: Please review & comment on PRs
+** Arnaud called attention to https://github.com/OpenAMP/open-amp/pull/619 for updating CI to point to apps in system reference ahead of removing in 2025.04 release. Only affects Linux build
+* Andrew: Still waiting on Zephyr PR. Did get a couple more ppl to approve it, but not sure what is process to get merged.  https://github.com/zephyrproject-rtos/zephyr/pull/71527
+** Bill: Is Kevin Townsend still the Arm32 maintainer?  Not sure if he kept that role when he moved from Linaro to ADI.
+** Andrew: Andy Ross got assigned
+** Iulia: Andy is with extensa arch.  Maybe you have wrong assignee.  If Assignee doesn't approve, then it won't get merged.
+** Bill: Only addressing R5 or DSP?
+** Andrew: R5
+** Andrew: Have been pinging tejlmand to re-review unsuccessfully
+** Bill: Assignee should be able to bypass the unresponsive reviewer if can explain that it has been resolved
+** Andrew: Check maintainer file to see if assignee looks correct.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
+* Arnaud:
+** OP-TEE item: Mathieu & Bertrand not aligned and still need to discuss tomorrow
+* Bill: Marked 2 items as in progress
+* Iulia: Item is done now. What other samples to try next on NXP?
+** Bill: Work done so far is sufficient to be listed as a reference platform. Would be good if 2nd person can replicate.  Think I'm the only one with an NXP board (i.MX 8M plus) 
+
+
+
 = 2024-09-18 =
 
 == Attended ==
