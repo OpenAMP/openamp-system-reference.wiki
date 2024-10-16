@@ -1,3 +1,70 @@
+= 2024-10-16 =
+
+== Attended ==
+* Arnaud, Iulia, Bill, Dan, Tomas, Tanmay, Nathalie
+
+== Agenda ==
+* 2024.10 release prep
+* 2025 Google Summer of Code details will be available in Nov.  Do we think there’s any project that could be doable by a student in the summer & someone available to mentor?
+* Review of recent action items:
+** Andrew will modify https://github.com/OpenAMP/openamp-system-reference/issues/41 to be specifically about the rpmsg_multi_services example
+** Looks like  https://github.com/zephyrproject-rtos/zephyr/pull/71527 did indeed have wrong assignee & lots of activity since our last meeting. 
+** All: Please review & comment on PRs ahead of 2024.10 release
+** https://github.com/OpenAMP/open-amp/pull/541 needs first review from either Ed or Tanmay.  Dan & Bill are also listed as reviewers.
+** Tanmay: Add feedback to  https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* 2024.10 release: 
+** Target to freeze library code end of this week
+** Target to complete docs and System Reference in late Dec (due to resourcing)
+* Google Summer of Code: We still have some time to decide about projects, but should prepare starting from November schedule announcement that we might need to have material ready for submission in January if OpenAMP wants to be a sponsoring organization.
+* Update System Reference to use Zephyr 3.7
+
+== Action items ==
+* Arnaud will send spreadsheet of 2024.10 release test plan & notify email list when it's time to start non-regression tests
+* Iulia to send email or put in discord the difference in naming between Zephyr 3.6 and 3.7 and will look at NXP board & let others know.
+* Tanmay and Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
+* Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
+* Iulia to create an issue & reference the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 with the temporary patch and notify this group
+* Arnaud will approve the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 
+
+== Notes ==
+* 2024.10 release prep
+** Hoping to freeze library code end of this week
+** A couple pull requests remaining.  Bill has reviewed & commented on Arnaud’s.
+*** Verbose gives more info when things go wrong but blocks warnings when things go right.
+** Bill working on a PR to bring OpenAMP Zephyr testing to same state that libmetal was (latest Zephyr SDK & known good).  Target to test today & then submit PR.
+** Arnaud will be OOO last week of Oct, so will do non-regression tests next week.  Will do Excel of test plan and send.
+** If any issues found, may have to release in 1st week of Nov, but expect low risk b/c no major features introduced.
+** Bill OOO first 2 weeks of November.  Target to release System Reference & Docs late Dec b/c other deliverables.
+** Should we bump OpenAMP System Reference to Zephyr 3.7?  Yes.
+*** Will require updating names of configs and overlays b/c HW model 2
+*** Iulia to send email or put in discord the difference in naming between 3.6 and 3.7 and will look at NXP board & let others know.
+* 2025 Google Summer of Code details will be available in Nov.  Do we think there’s any project that could be doable by a student in the summer & someone available to mentor?
+** TI went via Beagleboard.org as the organization
+** Iulia has proposed topic for NXP under Linux Foundation
+** We would put OpenAMP (if possible) or Linaro as the organization
+** If we want to be a sponsoring organization, we probably have to get involved earlier (Jan deadline) compared to the internship project idea submission which happens in March.
+*** https://summerofcode.withgoogle.com/programs/2024
+* Review of recent action items:
+** Reminder to all: Please review & comment on PRs this week, ahead of 2024.10 freeze
+** https://github.com/OpenAMP/open-amp/pull/541 needs first review from either Ed or Tanmay.  Dan & Bill are also listed as reviewers.
+*** Tanmay & Dan will take a look
+*** Suggestion is to merge it after 2024.10 release & then we have 6 months to move the API.
+*** Arnaud: Know for virtio-msg will need separate allocator (allocate/deallocate/register memories)
+*** Dan: Think there’s value in the PR & could use the API. Dan & Felipe wanted basic memory allocator long time ago.
+*** Could be via libmetal?
+** Tanmay: Add feedback to  https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
+*** Tanmay will follow up with Bruce
+* Task Tracking sheet / individual updates
+** Iulia: In Zephyr having problem w/ shell.  When it is fixed, should put the support into OpenAMP System Reference?
+*** Iulia to create an issue & reference the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 with the temporary patch and notify this group
+*** Arnaud will approve the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 , which may help it along
+*** Arnaud: IPC subsystem maintainer (Carlos) is no longer maintainer and Arnaud has dropped from helper maintainer to collaborator. So, there will be a new maintainer.
+
+
+
 = 2024-10-02 =
 
 == Attended ==
