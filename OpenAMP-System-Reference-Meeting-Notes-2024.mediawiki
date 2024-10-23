@@ -22,12 +22,14 @@
 * Update System Reference to use Zephyr 3.7
 
 == Action items ==
-* Arnaud will send spreadsheet of 2024.10 release test plan & notify email list when it's time to start non-regression tests
-* Iulia to send email or put in discord the difference in naming between Zephyr 3.6 and 3.7 and will look at NXP board & let others know.
-* Tanmay and Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
+* Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
 * Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
-* Iulia to create an issue & reference the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 with the temporary patch and notify this group
-* Arnaud will approve the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 
+* (DONE) Arnaud will send spreadsheet of 2024.10 release test plan & notify email list when it's time to start non-regression tests
+* (DONE) Iulia to send email or put in discord the difference in naming between Zephyr 3.6 and 3.7 and will look at NXP board & let others know.
+* (DONE) Tanmay will add review comments to https://github.com/OpenAMP/open-amp/pull/541
+* (DONE) Iulia to create an issue & reference the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 with the temporary patch and notify this group
+** https://github.com/zephyrproject-rtos/zephyr/issues/79970
+* (DONE) Arnaud will approve the PR https://github.com/zephyrproject-rtos/zephyr/pull/79428 
 
 == Notes ==
 * 2024.10 release prep
@@ -83,16 +85,16 @@
 * Target merging a solution for https://github.com/OpenAMP/open-amp/pull/541 in 2025.04 release timeframe
 
 == Action items ==
-* Andrew will modify #41 to be specifically about the rpmsg_multi_services example
+* Andrew will modify https://github.com/OpenAMP/openamp-system-reference/issues/41 to be specifically about the rpmsg_multi_services example
 * (DONE) Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
 ** https://github.com/OpenAMP/openamp-system-reference/issues/55
 ** https://github.com/OpenAMP/openamp-system-reference/issues/54
 * (DONE) Arnaud & Andrew to share links to presentations
 ** https://lpc.events/event/18/contributions/1697/
 ** https://www.youtube.com/watch?v=6yNXXSnMSS4
-* All: Please review & comment on PRs ahead of 2024.10 release
-* All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
-* Andrew: Check maintainer file to see if assignee looks correct for https://github.com/zephyrproject-rtos/zephyr/pull/71527.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
+* (IN PROGRESS) All: Please review & comment on PRs ahead of 2024.10 release
+* (IN PROGRESS) All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
+* (DONE) Andrew: Check maintainer file to see if assignee looks correct for https://github.com/zephyrproject-rtos/zephyr/pull/71527.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
 
 == Notes ==
 * https://github.com/OpenAMP/openamp-system-reference/pull/53
@@ -235,7 +237,7 @@
 * Dropping Zynq-7000 support officially in 2024.10 release
 
 == Action items ==
-* (IN PROGRESS) Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
+* (DONE) Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
 
 == Notes ==
 * Removing apps from OpenAMP library
