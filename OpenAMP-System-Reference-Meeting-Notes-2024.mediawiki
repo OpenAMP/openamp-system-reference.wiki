@@ -1,3 +1,40 @@
+= 2024-10-30 =
+
+== Attended ==
+* Bill, Tanmay, Dan, Tomas, Nathalie
+
+== Agenda ==
+* Non-regression test status
+* Pending action item status
+* Task Tracking sheet / individual updates
+
+== Decisions/conclusions ==
+* Would like to get rid of systemdt-linaro-demo branch in Lopper upstream once we have updated system reference to use Lopper  master branch
+
+== Action items ==
+* Arnaud to reopen sharing of NR spreadsheet.  Tanmay & Nathalie had trouble accessing. 
+* Bill to reply to Tanmay's question in https://github.com/OpenAMP/openamp-system-reference/pull/57
+
+== Notes ==
+* Non-regression test status
+** Iulia tested libmetal/main and open-amp/main on NXP targets and posted results here  – all pass
+** Tanmay: Doing regression testing & ETA to complete is end of week.  Arnaud will release once he comes back to office next week.
+* Pending action item status
+** https://github.com/OpenAMP/open-amp/pull/541 has approvals & can wait until Arnaud comes back for him to merge
+** Lopper demo:
+*** Bruce is busy w/ a release right now
+*** Tanmay made 1st demo work w/ upstream lopper master & working on Xen demo.  Missing some files, need to sync w/ Bruce.
+*** Tanmay to create PR in openamp-demo repo to change the submodule reference & script
+*** What to do about systemdt-linaro-demo branch in Lopper?  Would like to get rid of it once we are updated to master branch.
+* Task spreadsheet status
+** Iulia: 
+*** Updated Zephyr to 3.7 in openamp-system-reference - https://github.com/OpenAMP/openamp-system-reference/pull/57 
+*** Tanmay has a question open to Bill, which is gating Tanmay's approval of the PR. After that we would have 2 approvals.
+*** Updated readme to include NXP support (Merged) - https://github.com/OpenAMP/openamp-system-reference/pull/59/
+** Dan, Bill: No updates
+** Tanmay: No updates, busy w/ non-regression testing & Lopper demo
+
+
 = 2024-10-16 =
 
 == Attended ==
