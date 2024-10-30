@@ -12,7 +12,6 @@
 * Would like to get rid of systemdt-linaro-demo branch in Lopper upstream once we have updated system reference to use Lopper  master branch
 
 == Action items ==
-* Arnaud to reopen sharing of NR spreadsheet.  Tanmay & Nathalie had trouble accessing. 
 * Bill to reply to Tanmay's question in https://github.com/OpenAMP/openamp-system-reference/pull/57
 
 == Notes ==
