@@ -59,8 +59,8 @@
 * Update System Reference to use Zephyr 3.7
 
 == Action items ==
-* Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
-* Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
+* (DONE) Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
+* (IN PROGRESS) Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
 * (DONE) Arnaud will send spreadsheet of 2024.10 release test plan & notify email list when it's time to start non-regression tests
 * (DONE) Iulia to send email or put in discord the difference in naming between Zephyr 3.6 and 3.7 and will look at NXP board & let others know.
 * (DONE) Tanmay will add review comments to https://github.com/OpenAMP/open-amp/pull/541
@@ -130,7 +130,7 @@
 ** https://lpc.events/event/18/contributions/1697/
 ** https://www.youtube.com/watch?v=6yNXXSnMSS4
 * (IN PROGRESS) All: Please review & comment on PRs ahead of 2024.10 release
-* (IN PROGRESS) All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
+* (DONE) All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
 * (DONE) Andrew: Check maintainer file to see if assignee looks correct for https://github.com/zephyrproject-rtos/zephyr/pull/71527.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
 
 == Notes ==
@@ -273,7 +273,7 @@
 * Deadline for 2024.10 release changes is mid-October.  Last 2 weeks of October are for non-regression tests.
 * Dropping Zynq-7000 support officially in 2024.10 release
 
-== Action items ==
+== Actions ==
 * (DONE) Nathalie: Need to set up board meeting for end Sept early Oct & could ask then if dockerhub spend needs a board vote
 
 == Notes ==
@@ -349,7 +349,7 @@
 * Tanmay, Bill, Nathalie
 
 == Agenda ==
-* Discuss action items from last call
+* Discuss open actions from last call
 * AMP Virtio/HVAC
 * Task Tracking sheet / individual updates
 * Any topics for docs committee to stay on the line for?  E.g. anything to discuss about table of contents ahead of next week’s docs meeting?
@@ -359,7 +359,7 @@
 * (DONE) Tanmay will give Bill the names to add to 8/29 public HVAC meeting
 
 == Notes  ==
-* Discuss action items from last call:
+* Discuss open actions from last call:
 ** Tanmay: Add feedback to  https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
 *** Bruce is on vacation until 9/3
 *** He is working on this task in background but September release is due first
@@ -419,7 +419,7 @@
 * Release images are tagged but no release email yet due to doc update outstanding
 
 == Action items ==
-* Tanmay: Add feedback to https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
+* (IN PROGRESS) Tanmay: Add feedback to https://github.com/OpenAMP/openamp-demo/issues/8 & work with Bruce to get it resolved.
 * (DONE) Iulia will review https://github.com/OpenAMP/openamp-system-reference/pull/44
 * (DONE) Bill will ACK https://github.com/OpenAMP/openamp-system-reference/pull/45
 * (DONE) Tanmay to check w/ Ed if he plans to review the PRs & if not, can go ahead & merge it once have the 2nd review
@@ -495,7 +495,7 @@
 * Tammy, Bill, Andrew, Arnaud, Dan, Tanmay, Nathalie
 
 == Agenda ==
-* Action items from last time:
+* Actions from last time:
 ** Bill to reply documenting the unified config fragment
 ** All: Please give Bill's provisional Docker image a try
 * Bill’s proposal for 2024.05 release and getting volunteers for testing
@@ -521,7 +521,7 @@
 ** Tammy having a lot of meeting conflicts b/c new role.  
 ** Siemens wants to stay active w/ OpenAMP.
 ** Tammy will find out if another Siemens person can engage more actively w/ OpenAMP.
-* Action items from last time:
+* Actions from last time:
 ** (DONE) Bill to reply documenting the unified config fragment
 ** All: Please give Bill's provisional Docker image a try
 *** Tanmay will test QEMU & KV260 docker images (try for next week)
