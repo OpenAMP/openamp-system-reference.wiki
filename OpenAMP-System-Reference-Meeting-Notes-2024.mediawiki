@@ -55,8 +55,8 @@
 == Decisions/conclusions ==
 * Would like to get rid of systemdt-linaro-demo branch in Lopper upstream once we have updated system reference to use Lopper  master branch
 
-== Action items ==
-* Bill to reply to Tanmay's question in https://github.com/OpenAMP/openamp-system-reference/pull/57
+== Actions ==
+* (DONE) Bill to reply to Tanmay's question in https://github.com/OpenAMP/openamp-system-reference/pull/57
 
 == Notes ==
 * Non-regression test status
@@ -101,9 +101,9 @@
 * Google Summer of Code: We still have some time to decide about projects, but should prepare starting from November schedule announcement that we might need to have material ready for submission in January if OpenAMP wants to be a sponsoring organization.
 * Update System Reference to use Zephyr 3.7
 
-== Action items ==
+== Actions ==
 * (DONE) Dan will add review comments to https://github.com/OpenAMP/open-amp/pull/541
-* (IN PROGRESS) Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
+* (DONE) Tanmay will follow up with Bruce on https://github.com/OpenAMP/openamp-demo/issues/8
 * (DONE) Arnaud will send spreadsheet of 2024.10 release test plan & notify email list when it's time to start non-regression tests
 * (DONE) Iulia to send email or put in discord the difference in naming between Zephyr 3.6 and 3.7 and will look at NXP board & let others know.
 * (DONE) Tanmay will add review comments to https://github.com/OpenAMP/open-amp/pull/541
@@ -172,7 +172,7 @@
 * (DONE) Arnaud & Andrew to share links to presentations
 ** https://lpc.events/event/18/contributions/1697/
 ** https://www.youtube.com/watch?v=6yNXXSnMSS4
-* (IN PROGRESS) All: Please review & comment on PRs ahead of 2024.10 release
+* (DONE) All: Please review & comment on PRs ahead of 2024.10 release
 * (DONE) All: Please comment on https://github.com/OpenAMP/open-amp/pull/541
 * (DONE) Andrew: Check maintainer file to see if assignee looks correct for https://github.com/zephyrproject-rtos/zephyr/pull/71527.  If correct, ping assignee for approval and explain how review comment was addressed but person who gave the feedback is unresponsive.
 
