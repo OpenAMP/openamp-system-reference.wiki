@@ -1,3 +1,47 @@
+= 2024-11-13 =
+
+== Attended ==
+* Tomas, Arnaud, Iulia, Nathalie, Tanmay
+
+== Agenda ==
+* Tanmay has prepared https://github.com/devicetree-org/lopper/pull/404 and it has positive review from Ben.  
+** Who else’s review(s) required for merge?
+** Just to confirm: Is this addressing issue https://github.com/OpenAMP/openamp-demo/issues/8 ?
+* Iulia has updated https://github.com/OpenAMP/openamp-system-reference/pull/57 and it has positive review from Arnaud.  Tanmay’s review pending.  Does anyone else need to review?
+* Is there anything to discuss around Sipke’s latest docs updates?
+* Pending action item status
+* Task Tracking sheet / individual updates
+
+== Action items ==
+* (DONE) Tanmay: Review & approve openamp-system-reference PR #57
+* Arnaud: Final check & merge Iulia's PR https://github.com/OpenAMP/openamp-system-reference/pull/57
+* Iulia: Reach out to Bill on Discord to get added to the openamp-rp meeting series
+
+== Notes ==
+* https://github.com/devicetree-org/lopper/pull/404
+** Got merged
+** Tanmay needs to update a script in OpenAMP demo to finish addressing openamp-demo issue #8.  Will create a PR in OpenAMP demo repo & then see what Bill has to say about it.
+* Tanmay will review & approve https://github.com/OpenAMP/openamp-system-reference/pull/57
+* Is there anything to discuss around Sipke’s latest docs updates?
+** Arnaud did some review & looks like it's going in the right direction
+** The form & content is good, just a few details to discuss in the docs meeting organized by Bill
+* Don’t need to discuss NR tests: Remaining items are system reference or lacking HW/simulation platform
+* Arnaud: Zephyr
+** Sent PR to integrate the new OpenAMP release
+** But there is no maintainer in OpenAMP part of Zephyr.  Discussing with the Zephyr maintainers to see if someone can review.
+** This is not blocking for System Reference b/c we have our own fork of Zephyr to be able to use our OpenAMP & libmetal repos
+* Arnaud:
+** OPTEE remote proc still waiting mathieu review
+** Focused on virtio item. Testing probe w/ Linux
+*** https://github.com/arnopo/linux/tree/virtio_mmio_i2c
+* Tanmay:
+** Added task for openamp-demo issue #8 completion w/ script update
+* Iulia's item:
+** Will be completed once Arnaud merges it (probably tomorrow)
+* Arnaud: Cancel remoteproc meeting tomorrow?
+** Tanmay: OK to cancel
+** Iulia: Would like to get the invitation. -> Ask Bill on Discord to add
+
 = 2024-10-30 =
 
 == Attended ==
