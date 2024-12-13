@@ -103,7 +103,7 @@
 
 == Action items ==
 * (DONE) Tanmay: Review & approve openamp-system-reference PR #57
-* Arnaud: Final check & merge Iulia's PR https://github.com/OpenAMP/openamp-system-reference/pull/57
+* (DONE) Arnaud: Final check & merge Iulia's PR https://github.com/OpenAMP/openamp-system-reference/pull/57
 * Iulia: Reach out to Bill on Discord to get added to the openamp-rp meeting series
 
 == Notes ==
@@ -253,8 +253,8 @@
 * Don't think we should have a general policy of all examples going upstream, but can talk about specific ones being migrated to Zephyr when stable.
 * Target merging a solution for https://github.com/OpenAMP/open-amp/pull/541 in 2025.04 release timeframe
 
-== Action items ==
-* Andrew will modify https://github.com/OpenAMP/openamp-system-reference/issues/41 to be specifically about the rpmsg_multi_services example
+== Actions ==
+* (DONE) Andrew will modify https://github.com/OpenAMP/openamp-system-reference/issues/41 to be specifically about the rpmsg_multi_services example
 * (DONE) Bill will create GitHub issues for updating OpenAMP system reference to Zephyr 3.7 LTS
 ** https://github.com/OpenAMP/openamp-system-reference/issues/55
 ** https://github.com/OpenAMP/openamp-system-reference/issues/54
