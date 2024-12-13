@@ -1,3 +1,92 @@
+= 2024-12-11 =
+
+== Attended ==
+* Arnaud, Bill, Tomas, Nathalie, Tanmay
+
+== Agenda ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/60 
+* Do we want to submit a System Reference session for Linaro Connect CFP?  Deadline: 13 Feb 2025  
+* Task Tracking sheet / individual updates
+* Next meeting: When are folks back from winter holidays?  Will cancel 12/25.
+* Wrapping up 2024 & kicking of 2025: Move incomplete 2024 tasks to a new 2025 sheet?
+* Difficulty to merge OpenAMP release in Zephyr (no maintainer for IPC subsystem)
+* Sipke docs update
+
+== Decisions/conclusions ==
+* Bill will submit a session for virtio-msg and virtio-amp to Linaro Connect CFP
+** Would include AMP, use of libraries, Zephyr
+* OpenAMP System Reference story of 4 different vendors with reference boards for Arm64 might be more realistic for ELC NA 
+* Tanmay might consider RPMsg support in U-Boot for Linaro Connect CFP
+* System Reference release plan: Rebuild with new libraries.  Update demo SD card images & not update container.  Test NXP.  Probably 6.6 kernel.  
+** Container can get updated in April 2025 release (similar to last round).
+* Winter holidays: OK to reconvene on Jan 8th, everyone who was on the call today should be back.
+
+== Action items ==
+* Arnaud will follow up in January with NXP and TI to see if they can confirm OpenAMP release in Zephyr works, since there is no maintainer for IPC subsystem/framework in Zephyr at the moment.
+* Bill will submit a session for virtio-msg and virtio-amp: Would include AMP, use of libraries, Zephyr
+
+== Notes ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/60 
+** Thanks, Iulia for reviewing.  Arnaud merged it.
+* Linaro Connect CFP
+** Bill will submit a session for virtio-msg and virtio-amp: Would include AMP, use of libraries, Zephyr
+** Nice message: 4 different vendors with reference boards for Arm64
+*** If we had TI reference board --> reach out to Andrew & Nishanth
+**** What is status of Andrew's Zephyr's PRs
+*** We have NXP reference
+*** ST has 32-bit platform and looking into MP2 (64-bit)
+**** Linux part is ready
+**** ST intern is working on it, so likely would be working on ST tree mid-May
+**** Not sure if would be available in upstream Zephyr by mid-May
+**** Probably would not be in the April OpenAMP release
+*** AMD is there
+*** Possibility of ST virtio-msg, virtio-i2c with baremetal
+*** Looking like won't be ready in time for a dedicated OpenAMP talk for Connect
+* ELC NA is June 23-25
+** Bill is planning to submit virtio-msg there
+** OpenAMP session might make more sense here
+* Arnaud updated the task tracking
+** Discussing w/ Bjorn & Mathieu a lot. Involves some re-work of remoteproc in Linux, so not simple discussion.
+** Virtio-msg: Arnaud pushed some work to arnopo repo.  Will update again when have something working
+* Bill: 
+** System Reference release plan: Rebuild with new libraries.  Update demo SD card images & not update container.  Test NXP.
+*** Can do a 2024.10.1 release later if needed
+** Didn't update container in 2nd release of 2023 either
+** Container can get updated in April 2025 release
+** Maybe could keep 6.6 kernel
+*** Requires forward-porting a patch.
+*** Not sure if NXP needs next kernel.  Think NXP has everything needed upstream for basic RPMsg.
+** Let's see what can be accomplished in the next week… will post update on Discord
+** Tanmay upstreamed to 6.12 kernel
+*** TCM represented in DT and hard-coding not needed in newer platform.  Won't affect demos.
+*** Don't have firmware using attach/detach right now.
+*** 6.12 is probably the new LTS --> April 2025 OpenAMP release
+* Tanmay:
+** Have updated Lopper to latest in demo
+** Haven't had a chance to update openamp demo w/ latest Lopper README yet. Will try to spend some time on this.
+** RPMsg support in U-Boot is parked. Posted patches, but haven't been able to work on lately.
+*** Maybe a topic for Linaro Connect?
+**** Bill: Could stand alone as its own presentation
+* Winter holidays: OK to reconvene on Jan 8th, everyone who was on the call today should be back.
+* Difficulty to merge OpenAMP release in Zephyr (no maintainer for IPC subsystem/framework)
+** Arnaud is one of the ppl with more expertise on this, but no maintainer is there
+** Sent PR to upstream OpenAMP release & asked someone to ACK or approve the PR to update West files, but no one is there to approve the PRs in Zephyr.
+** New guy is from Nordic & Carles Culfi said they don't use OpenAMP
+** Is there anyone in Linaro who works on Zephyr who could help to approve this?  No.
+** Is there anyone who can test it w/ OpenAMP resource table & say it's working on their HW?  If that is the case, then Arnaud could ask maintainers of Zephyr to approve after having another confirmation - it worked for the modules.
+*** NXP or TI might make sense b/c they are involved w/ Zephyr
+*** Arnaud will follow up in January with NXP and TI to see if they can confirm OpenAMP release in Zephyr works, since there is no maintainer for IPC subsystem/framework in Zephyr at the moment.
+* Documentation update by Sipke - he pushed a bunch of commits about 30 days ago
+** https://github.com/OpenAMP/openamp-docs/pull/37
+** Should we merge or wait?  The longer we wait, the more there is to review.  No one has been giving feedback.
+*** Arnaud thinks the direction is OK, would be good if someone else could take a look.
+** Do we need tasks in the tracking sheet or have a docs sprint?
+** Otherwise, could merge it in a branch & look at it directly in the documentation.
+** The GitHub action auto-generates the readthedocs
+** Where should we start the review/sprint?  Let's discuss in January when we have more folks on the call.
+
+
+
 = 2024-11-13 =
 
 == Attended ==
