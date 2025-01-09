@@ -1,3 +1,6 @@
+= 2025 notes =
+[[OpenAMP-System-Reference-Meeting-Notes-2025|OpenAMP System Reference Meeting Notes 2025]]
+
 = 2024 notes =
 [[OpenAMP-System-Reference-Meeting-Notes-2024|OpenAMP System Reference Meeting Notes 2024]]
 
