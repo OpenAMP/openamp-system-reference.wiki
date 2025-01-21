@@ -1,3 +1,78 @@
+= 2025-01-21 = 
+
+== Attended ==
+* Tanmay, Bill, Dan, Tomas, Andrew, Nathalie, Iulia
+
+== Agenda ==
+* Upcoming conference CFPs: 
+** Nice message: 4 different vendors with reference boards for Arm64
+*** To get TI as reference board: What is status of Andrew's Zephyr's PRs?
+** Linaro Connect due Feb 13 (too soon for system reference), 
+*** Registration is now open
+** Open Source Summit CFP is now open. (Embedded Linux Conference & Zephyr tracks) 
+*** CFP Closes: Monday, February 17 at 12:00 AM MST (UTC-7) / Sunday, February 16 at 11:00 PM PST (UTC -8)
+*** IMPORTANT NOTE: The Call for Proposals for ELC & Zephyr will use this form exclusively for both the OSS North America and Europe events. Please indicate which event you would like your submission to be considered for.
+* GSOC 2025 is now posted. https://developers.google.com/open-source/gsoc/resources/ 
+** Does anyone have bandwidth/plans to mentor any GSOC students?
+** Jan 27-Feb 11: Mentoring organization application window
+* https://github.com/OpenAMP/openamp-docs/issues/38 tag the tasks indicating which ones are blocker and need to be addressed first for next release.
+* Individual updates / 2025 Task tracker
+
+== Decisions/conclusions ==
+* Getting Andrew's patches merged into Zephyr & having TI platform supported via Zephyr might be enough for April release - West manifest.
+* Target TI platform AI64 (more likely) or Beagley AI
+* Let's take the GSOC conversation to Discord to decide if OpenAMP should apply to be a mentoring organization.  Deadline to apply as an organization is Feb 11.
+* Suggested docs priorities for April release (without Arnaud's input) 
+** Proxy and RPC cleanup 
+** Adding new platform support in documentation
+
+== Action items ==
+* All: read the GSOC resources and discuss in Discord if OpenAMP should sign up as a mentoring organization
+** https://developers.google.com/open-source/gsoc/resources/ https://wiki.linuxfoundation.org/gsoc/google-summer-code-2025
+** https://gsoc.beagleboard.org/
+** Has some info on what the students are to do: https://gsoc.beagleboard.org/guides/contributor.html#gsoc-contributor-guide
+		
+
+== Notes ==
+* Nice message: 4 different vendors with reference boards for Arm64
+** To get TI as reference board: What is status of Andrew's Zephyr's PRs?
+*** Andrew: Have some patches merged. Mailbox support is still missing.  Some movement, think it's getting close to be taken. Then can have OpenAMP support in Zephyr repo -> TI platform supported via Zephyr instead of via System Reference project
+*** Bill: 
+**** Getting Andrew's patches merged into Zephyr & having TI platform supported via Zephyr might be enough for April release.  Usually, OpenAMP makes a release & Zephyr picks it up a while later.  So, TI platform will be using a different library from the other platforms at release time.
+**** If you use the West manifest from OpenAMP, it glues the 2 together & that might be all we need
+**** Nice to have OpenAMP copy so can innovate without waiting for Zephyr, which can be slow to get accepted.  Will matter more with virtio work.
+*** Andrew: If you use ivshmem demo, if you pull in Zephyr it would work for free, unless you need an overlay for the board.  Would probably need for ivshmem demo.  But other demo might be same DT defines as upstream.
+*** Target TI platform AI64 (more likely) or Beagley AI
+**** Beagley AI is newest & just got support into Zephyr https://www.beagleboard.org/boards/beagley-ai 
+* GSOC details are finally released
+** Andrew has been a mentor before.  Usually go through Beagleboard.org folks & TI selects the project.  Depends on the project that student proposes.  Choosing the project allows you to manage the workload.  Usually weekly or biweekly standup.  Reasonable work.
+*** Many projects were proposed
+*** TI said what could be mentored
+*** Then overlap was sent to Google & Google did final filtering
+** Iulia was a mentor via Linux Foundation
+*** Google selected LF & projects proposed by LF 
+*** Last year they selected a lot & year before they selected <50%
+*** Google selects # projects (but mentoring organization can have input)
+*** Was told it's best if there's multiple mentors for project
+** Who selects the student?
+** Organization application deadline is Feb 11, but the form won't be open until Jan 27
+** https://wiki.linuxfoundation.org/gsoc/google-summer-code-2025
+** https://gsoc.beagleboard.org/
+** Has some info on what the students are to do: https://gsoc.beagleboard.org/guides/contributor.html#gsoc-contributor-guide
+** Let's take the GSOC conversation to Discord to decide if OpenAMP should apply to be a mentoring organization.  Deadline to apply as an organization is Feb 11.
+* Docs issue #38: What are priorities for April release?
+** Andrew: Proxy and RPC cleanup would be a priority
+** Tanmay: Adding new platform support in documentation
+*** Bill: Would like to see separate issues for those b/c won't be something that Sipke does on his own. Will require contribution from OpenAMP project member.
+* Individual updates
+** Andrew: Still waiting on mailbox piece.  Working state, need final review by Zephyr code owner.
+** Bill: no updates.  Was helping Cambridge lab to debug production SOM setup on KV260 starter kit & think what they did for thermal solution should be OK.
+** Dan: Added new tasks & they are still to-do
+** Iulia: Opened issue in Zephyr & talked to Arnaud.  He proposed to talk to Mathieu on how to fix & will talk at the openamp-rp call.
+** Tanmay: Helping Ben on line 26
+
+
+
 = 2025-01-08 =
 == Attended ==
 * Bill, Tanmay, Arnaud, Iulia, Nathalie, Dan
