@@ -1,3 +1,66 @@
+= 2025-02-05 =
+
+== Attended  ==
+* Tanmay, Tomas, Dan, Nathalie, Arnaud
+		
+
+== Agenda ==
+* PR & issue filed by Iulia
+* GSOC: Do we have bandwidth to support as an org?
+* Documentation improvement project
+* Individual updates
+		
+
+== Decisions/conclusions ==
+* OpenAMP team doesn't have enough bandwidth to support the org admin + mentorship for GSOC
+		
+
+== Action items ==
+* Arnaud will put removal of Application Services Sub-Group page to the list of tasks for Sipke
+* All: Please review Sipke's PRs as they come in
+* Tanmay will review Iulia's https://github.com/OpenAMP/libmetal/pull/322
+* All: Please take a look at issue filed by Iulia https://github.com/OpenAMP/libmetal/issues/323
+		
+
+== Notes ==
+* Tanmay will review Iulia's https://github.com/OpenAMP/libmetal/pull/322
+* All: Please take a look at issue filed by Iulia https://github.com/OpenAMP/libmetal/issues/323
+* GSOC: Do we have bandwidth to support?
+** Nathalie:
+*** Aside from having project ideas for proposal, the labour needed to support GSOC as an organization is 2 Organization Administrators + mentors for each of the project ideas
+** Arnaud: 
+*** Will not have bandwidth for a GSOC student b/c have ST intern to mentor 
+*** Experience from ST interns: If it's a good student, less than 1 day / week to support intern.  If student needs a lot of help, can be big load.
+** Tanmay:
+*** Won't have bandwidth for summer 2025 to support an intern
+*** https://developers.google.com/open-source/gsoc/help/responsibilities suggest minimum 2x per week interaction + review of the work & helping the student.  Estimate minimum time required would be 4h/week.
+** Arnaud, Tanmay:
+*** Can discuss projects in Oct/Nov to consider for 2026, if team will have bandwidth to mentor
+*** There are many items that could be addressed: 
+**** libmetal in Rust
+**** Libmetal lite w/o Linux content for memory managing
+**** Virtio demos
+** Tomas:
+*** Feasibility hinges on available mentorship bandwidth
+** Dan:
+*** Agree w/ prior discussion
+* Documentation
+** Propose to remove the Application Services Sub-Group page in the documentation
+*** Tanmay & Dan: Agree.  These topics are being handled in System Reference subgroup now.
+*** Arnaud will put removal of Application Services Sub-Group page to the list of tasks for Sipke
+** All: Please review Sipke's PRs as they come in
+* Arnaud
+** Demo for Linux-baremetal for virtio-msg.  
+** Discussion ongoing for the virtio spec & expect virtio working group to post RFC in mid-Feb.  Bertrand has posted for internal review in WG.
+* Dan
+** No update
+* Tanmay
+** Waiting for Ben to update his PR on demos (#26) to address Tanmay's feedback
+* Iulia update by email
+** I’ve created this PR that needs review: https://github.com/OpenAMP/libmetal/pull/322 (Thank you, Arnaud!)
+** I’ve added this issue: https://github.com/OpenAMP/libmetal/issues/323 (let me know if I’m missing something)
+** I have no ideas for GSoC & OpenAMP
+
 = 2025-01-21 = 
 
 == Attended ==
