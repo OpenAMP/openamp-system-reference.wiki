@@ -1,3 +1,57 @@
+= 2025-02-19 =
+
+== Attended ==
+* Bill, Dan, Tanmay, Iulia, Andrew, Nathalie, Tomas
+
+== Agenda ==
+* Any recent PRs to discuss?
+* Anything to discuss for OpenAMP docs improvement project?
+* Demo testing issues
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Move the doc/readthedocs_conf.py file to /.readthedocs_conf.py (in the root dir and with a leading dot)
+
+== Action items ==
+* Andrew: Beagle Play support is not in Zephyr yet, but it could be a quicker path.  Have M4 support on AM-62SK, so would just have to send patch to turn on support.  Will think it over & get back to us
+* (DONE) Bill will update https://github.com/OpenAMP/openamp-system-reference/pull/65 with the decision
+
+== Notes ==
+* TI board update: 
+** AI64, AI-Y are somewhat upstream in Zephyr
+** Don't have a lot of RAM until enable DDR.  R5's were expected to run from DDR.  So, run out of space
+** AM-64 & AM-62 (Beagle Play) have more RAM can run OpenAMP demos OOB now, using mailbox driver (got merged)
+** Don't have M4's w/ Beagle platforms.  The R-cores are light on memory.
+** R5 setup of DDR is a bit hacky.  Currently have springboard.
+** Bill: Could we do something on Beagle Play for April release?
+** Andrew: Beagle Play support is not in Zephyr yet, but it could be a quicker path.  Have M4 support on AM-62SK, so would just have to send patch to turn on support.  Will think it over & get back to us.
+* Docs project
+** Tanmay looking at docs directory in openamp library, can probably move to openamp-docs directory.  Will move apps READMEs to openamp-system-reference.  Much of the docs are obsolete though.  In System DT flow, everything will be Yocto-based.  Propose to remove apps part from library & then add the System DT flow READMEs in system-reference with the example code.
+** Bill: Does doc dir need to really exist in system-reference?
+** Tanmay: Not really.  Could move general architecture content out of system-reference and into openamp-docs.
+** Bill: If not being used in the Doxygen, then should move to openamp-docs.
+** Tanmay: Will have to take a deeper look at the docs directory usage to confirm.  Can remove apps docs from openamp library.
+** Bill will update https://github.com/OpenAMP/openamp-system-reference/pull/65 with the decision
+* Demo testing 
+** The issues that Dan found are fixed in main & regression tested.  Thanks, Dan!
+** Bill has in a branch: Can now build & run on Arm64 hosts 
+* Andrew
+** Waiting on DDR support for R5 now
+* Bill
+** Docker hub should go back to "To Do"
+** HW demo: Ran what Edgar has.  Have nto shown it to others yet but it works -> Done
+** Release item -> back to To do
+* Dan
+** Still to do, but closer to starting
+* Iulia
+** 8ULP started getting issues. Working on address translation driver in Zephyr.  Waiting for Arnaud's review.
+** Remoteproc is still to do & don't know when will start.
+* Tanmay
+** Demo upstreaming is blocked b/c internal issues in BSP libraries.  Ben working on fixing.
+** 5, 14, 23 can move back to "To Do" b/c not able to work on right now
+
+
+
 = 2025-02-05 =
 
 == Attended  ==
