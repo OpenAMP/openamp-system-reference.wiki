@@ -37,6 +37,7 @@
 ** https://github.com/OpenAMP/openamp-docs/pull/39
 *** Arnaud will close b/c the fixes are in PR40
 * Andrew's suggestion sounds reasonable
+** "Plan is to enable OpenAMP support for SK-AM62 in Zephyr. Will also work with BeagleBoard.org folks to get BeaglePlay M4 support into upstream Zephyr. If this happens in time will enable the same, else stick with SK-AM62 for first reference board."
 ** If Andrew needs help w/ Zephyr reviews, he should ping on the Linaro OpenAMP discord to rally help b/c there are many Zephyr patches going by & ppl may miss Andrew's.
 ** There is an OpenAMP channel on Zephyr chat too.  Arnaud & Iulia are following that chat too.
 * Iulia: March 7 will be release 4.1 of Zephyr & merge window will open so will be able to post PRs.  Currently, it is in stabilization.  
