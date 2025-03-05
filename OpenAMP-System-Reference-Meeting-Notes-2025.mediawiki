@@ -1,3 +1,62 @@
+= 2025-03-05 = 
+
+
+== Attended ==
+* Bill, Arnaud, Dan, Iulia, Tomas, Nathalie
+
+== Agenda ==
+* Any recent PRs to discuss?
+* https://github.com/OpenAMP/openamp-system-reference/pull/65 Did Arnaud have any questions before he weighs in on the PR?
+* Anything else to discuss for OpenAMP docs improvement project?
+* Discuss Andrew's response on thoughts on getting Beagle Play support into Zephyr -> OpenAMP April release
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Docs: will be easier to review on a clean baseline
+* Andrew's suggestion for TI board support sounds good.  
+
+== Action items ==
+* Arnaud will merge PR40 to main-next & ask Sipke to rebase 41, so that it is easier to review
+* If Andrew needs help w/ Zephyr reviews, he should ping on the Linaro OpenAMP discord to rally help b/c there are many Zephyr patches going by & ppl may miss Andrew's.
+
+== Notes ==
+* Any PRs to discuss?
+** What is status of doc PR fixes?
+*** Waiting for Arnaud to weigh in on System Reference one
+*** Bill will update PR65 and close it out
+* Anything related to docs to discuss?
+** Still have PR from Sipke
+*** https://github.com/OpenAMP/openamp-docs/pull/40 
+**** Needs 1 more approval to merge.  
+**** Bill: Suggest to merge to main-next
+**** Arnaud will merge PR40
+*** https://github.com/OpenAMP/openamp-docs/pull/41
+**** Needs approvers, but they should wait until after rebase
+**** Will ask Sipke to rebase PR41 b/c patches common to PR40
+** Dan: Agree, will be easier to close these out & start with clean baseline
+** https://github.com/OpenAMP/openamp-docs/pull/39
+*** Arnaud will close b/c the fixes are in PR40
+* Andrew's suggestion sounds reasonable
+** If Andrew needs help w/ Zephyr reviews, he should ping on the Linaro OpenAMP discord to rally help b/c there are many Zephyr patches going by & ppl may miss Andrew's.
+** There is an OpenAMP channel on Zephyr chat too.  Arnaud & Iulia are following that chat too.
+* Iulia: March 7 will be release 4.1 of Zephyr & merge window will open so will be able to post PRs.  Currently, it is in stabilization.  
+* Arnaud: No updates
+* Bill: No updates
+* Dan: No updates
+* Iulia: Still in progress.
+** If add 8ULP in Zephyr, could add to system reference
+** Has different values for device & shared memory.  Different use case from what we have right now in system reference.
+** Would only work with specific Zephyr version b/c needs address translation driver that Iulia is trying to add to Zephyr
+** Arnaud: When it is upstream, will be able to add to documentation or point to OpenAMP documentation resource table example from Zephyr to show how to set up.  
+* Linaro Connect
+** Will have informal virtio sprint the day before Connect
+** If Dan or Arnaud can make it, they are welcome to join.  Unfortunately, travel approval would likely be hard for them to get.
+* ELC
+** Bill has submitted virtio-msg presentation for Denver
+** Iulia will be submitting to ELCE CFP for Amsterdam in August, not likely to be able to go to Denver
+** No conference plans for Dan
+
+
 = 2025-02-19 =
 
 == Attended ==
@@ -12,8 +71,8 @@
 == Decisions/conclusions ==
 * Move the doc/readthedocs_conf.py file to /.readthedocs_conf.py (in the root dir and with a leading dot)
 
-== Action items ==
-* Andrew: Beagle Play support is not in Zephyr yet, but it could be a quicker path.  Have M4 support on AM-62SK, so would just have to send patch to turn on support.  Will think it over & get back to us
+== Actions ==
+* (DONE) Andrew: Beagle Play support is not in Zephyr yet, but it could be a quicker path.  Have M4 support on AM-62SK, so would just have to send patch to turn on support.  Will think it over & get back to us
 * (DONE) Bill will update https://github.com/OpenAMP/openamp-system-reference/pull/65 with the decision
 
 == Notes ==
