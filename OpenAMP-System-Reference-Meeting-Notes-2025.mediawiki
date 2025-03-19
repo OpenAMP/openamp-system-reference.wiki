@@ -1,5 +1,79 @@
-= 2025-03-05 = 
+= 2025-03-19 =
 
+== Attended ==
+* Arnaud, Iulia, Nathalie, Bill
+
+== Agenda ==
+* Anything to discuss ahead of 4/18 feature freeze for v2025.04 release?
+* Any recent PRs to discuss?
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+** https://github.com/OpenAMP/openamp-demo/pulls
+** https://github.com/OpenAMP/openamp-docs/pulls
+* Anything else to discuss for OpenAMP docs improvement project?
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Bill will update the demos for this release
+* Bill will update the kernel to 6.12 (Yocto is using & it's LTS for this year)
+* Let's use newest Zephyr 4.1 for this release, we know it builds OK
+* Let's focus on NXP DSP support for April release, M will come later
+* Would be good to get a global review of the updated documentation.  Can target end of May for docs release incorporating Sipke's work since it is more up-to-date.
+
+== Action items ==
+* Iulia to ping Arnaud when Zephyr PR is ready to review
+* Arnaud will send a PR to remove the applications from open-amp & can either include in this release or add it just after the release.
+* Tanmay to reply on Arnaud's PR if removing the applications from open-amp now will impact the AMD Yocto CI
+* Nathalie and Bill to discuss OpenAMP sticker order for spring conferences via email or Discord
+
+== Notes ==
+* NXP board has address translation from driver to device
+** Arnaud had advised not to use reg property
+** Trying to use DMA ranges but it is not in Zephyr
+** Iulia to ping Arnaud when Zephyr PR is ready to review
+* Anything to discuss ahead of 4/18 feature freeze for v2025.04 release?
+** Only remaining OpenAMP & libmetal PRs are in stale state
+** Expect may receive a few PRs prompted by this week's feature freeze email
+** Bill will update the demos for this release
+** Virtio-msg: Not ready yet
+** Virtio-mmio + QEMU demo would be cool to show
+*** The pieces we need should be in place
+*** Zephyr running on A53 on QEMU using Virtio-mmio
+*** Arnaud: Will Dan's work be sufficient, or need doorbell?
+**** Bill: We have what we need.  Don't need doorbell/mailbox.  Can do w/ the way MMIO works & will have IRQ.
+*** TBD if will have to build Zephyr from a branch for this demo
+** Bill will update the kernel to 6.12 (Yocto is using & it's LTS for this year)
+** Nov release of Zephyr is LTS, last week was non-LTS release 4.1
+*** Let's use newest Zephyr 4.1 if it works.  
+*** CI has picked up 4.1 but no PR submitted yet
+*** https://github.com/OpenAMP/open-amp/actions/runs/13880207994/job/38837793887 is showing that latest Zephyr built OK
+* Migration from openamp applications to system reference
+** Arnaud: Can we update CI to use system reference applications instead of system reference applications?  
+** Bill: Yes
+** Arnaud: Would like West mechanism to get system reference applications, build & run some Linux tests.
+** Arnaud will send a PR to remove the applications from open-amp & can either include in this release or add it just after the release.
+** Tanmay to reply on Arnaud's PR if removing the applications from open-amp now will impact the AMD Yocto CI
+* Zephyr on M4
+** NXP has some M4 support (older iMX.8), M7 is supported w/ OpenAMP in Zephyr
+** NXP freedom board ~$80 don't yet have upstream Linux support. Better to support with iMX.8 EVK
+** Iulia to look into adding M4, M7 or M33 support, but probably will not be ready for April release
+** Let's focus on NXP DSP support for April release, M will come later
+* Should we integrate Sipke's latest work into April release?
+** Getting close to merging to next branch
+** Breathe: If we can change build procedure to support, without necessarily having to use it yet.  Doing full integration is probably too big of a change for April.  Doxy-linking
+** Even if partially finished, these docs are more up-to-date than what we have, so can release with this
+** Would be good to get a global review of the updated documentation.  Can target end of May for docs release incorporating Sipke's work since it is more up-to-date.
+* Virtio-msg
+** Has Viresh updated?  Not yet
+** Bill trying to get Edgar to update the QEMU side.  Suspect Viresh's change will get in ahead of that.
+** This/next week, Bill will be trying out on ST board.
+** Arnaud has updated recently so that West YAML will build the Zephyr part.  Linux will require Arnaud's GitHub branch.
+* Arnaud: Discussing w/ Mathieu to get alignment w/ Bjorn.  Will continue discussion tomorrow.
+* Iulia working on some Zephyr PRs & will ping Arnaud when ready for review
+* Bill was at Embedded World doing a demo, so no updates
+* Dan email update: reviewed the docs PR
+
+
+= 2025-03-05 = 
 
 == Attended ==
 * Bill, Arnaud, Dan, Iulia, Tomas, Nathalie
