@@ -1,3 +1,61 @@
+= 2025-04-02 = 
+
+== Attended ==
+* Dan, Iulia, Nathalie, Arnaud, Andrew
+
+== Agenda ==
+* Anything to discuss ahead of 4/18 feature freeze for v2025.04 release?
+** Arnaud will push a PR with OpenAMP application changes and can discuss if should be in this release or next once Tanmay is back tomorrow
+** Beagle Play & Zephyr patches 
+* Any recent PRs to discuss?
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** Any update on Ben’s progress?
+** https://github.com/OpenAMP/openamp-demo/pulls
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/41 is supposedly pending a requested change from Dan but seems like it was addressed?  If Ed & Arnaud reviewed, is that ready to merge?
+*** https://github.com/OpenAMP/openamp-docs/pull/42 Ed reviewed & Arnaud approved.  Waiting on 41 to get merged first?
+*** https://github.com/OpenAMP/openamp-docs/pull/43 Arnaud approved & Ed reviewed.  Is this dependent on 41 & 42?
+*** https://github.com/OpenAMP/openamp-docs/pull/44 Arnaud approved & Ed reviewed.  Is this independent of the other changes?
+* Anything else to discuss for OpenAMP docs improvement project?
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* This release: TI BeaglePlay, Zephyr 4.1
+* After release: Breathe for docs
+
+== Action items ==
+* (DONE) Dan to post that the change is OK in https://github.com/OpenAMP/openamp-docs/pull/41
+* (DONE) Iulia will submit PR to system reference for Zephyr 4.1
+* (DONE) Iulia will share link on OpenAMP discord for PRs in Zephyr for OpenAMP resource table sample for i.MX8ULP
+* (DONE) Arnaud will review https://github.com/zephyrproject-rtos/zephyr/pull/85617 and ask Benjamin Cabe to merge
+
+== Notes ==
+* Iulia: Will we update in system reference the Zephyr version to 4.1?
+** Bill had tried the newer versions in CI
+** Arnaud suggests to submit PR, which will trigger CI
+** Iulia will push PR
+* Andrew & beagle play
+** Have everything we need in Zephyr except for https://github.com/zephyrproject-rtos/zephyr/pull/85617
+** Iulia and a few others have given their approval
+** You need approval from Assignee (doki-nordic) to get it merged.  Carlos is no longer the default assignee.
+** Arnaud will review tomorrow & ping Benjamin Cabe on Discord to get it merged
+** The other PR is not strictly needed as it is more of a cleanup & can continue on after https://github.com/zephyrproject-rtos/zephyr/pull/85616
+* Sipke's PRs
+** Stable enough to merge into main branch for the release
+** Arnaud was leaving them open to give more chance for ppl to review & will merge late next week.  Deadline to review is Thur of next week
+** Breathe will be addressed after the release
+* Andrew
+** Instead of AI64 R5 will attempt Beagle Play for this release -> added line item
+* Arnaud
+** CI task is done
+** Add task for removing application
+* Dan
+** No updates
+* Iulia
+** Need Arnaud's review on 2 PRs in Zephyr for OpenAMP resource table sample for i.MX8ULP
+** Iulia to share the link in discord
+
+
 = 2025-03-19 =
 
 == Attended ==
