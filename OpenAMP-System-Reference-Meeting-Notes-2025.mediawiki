@@ -1,3 +1,68 @@
+= 2025-04-16 =
+
+== Attended  ==
+* Tomas, Tanmay, Dan, Arnaud, Iulia, Nathalie, Bill
+
+== Agenda ==
+* Anything to discuss ahead of 4/18 feature freeze for v2025.04 release?
+** Looks like https://github.com/zephyrproject-rtos/zephyr/pull/85617 got merged.  Does it mean TI Beagleplay made it into 2025.04 OpenAMP release?
+* Any recent PRs to discuss?
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/69 Arnaud & Tanmay approved
+*** https://github.com/OpenAMP/openamp-system-reference/pull/68 Ed & Tanmay approved
+*** https://github.com/OpenAMP/openamp-system-reference/pull/64 is not going into 2025.04 release, but any update on Ben’s progress?
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/42 Ed & Arnaud approved.  41 is merged.  Conflicts to resolve.
+*** https://github.com/OpenAMP/openamp-docs/pull/43 Ed & Arnaud approved.  41 is merged.  Conflicts to resolve.
+*** https://github.com/OpenAMP/openamp-docs/pull/44 Ed & Arnaud approved.  Conflicts to resolve.
+*** https://github.com/OpenAMP/openamp-docs/pull/45 will not go into 2024.05 release
+*** https://github.com/OpenAMP/openamp-docs/pull/46 needs reviews
+* Anything else to discuss for OpenAMP docs improvement project?
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Need to discuss if should backport any Zephyr patches & update the OpenAMP docs to introduce the board for demos.
+
+== Action items ==
+* (DONE) Bill will make a PR for updating open-amp CI for Zephyr known good version
+** https://github.com/OpenAMP/open-amp/pull/645 
+* (DONE) Bill to add Beleswar to the openamp-rp call
+* Nathalie: Ask Beleswar for github account
+* Nathalie to start email thread with Andrew & Beleswar about enabling Beagleplay in 2025.04 release & we can discuss having them file the Zephyr bug for back-port
+* Arnaud will consolidate into release candidate on Tuesday & will send an email to let people know to start non-regression tests and include a spreadsheet to track
+
+== Notes ==
+* Looks like https://github.com/zephyrproject-rtos/zephyr/pull/85617 got merged.  Does it mean TI Beagleplay made it into 2025.04 OpenAMP release?
+** Arnaud: It's merged.  This should be enough to enable TI board now as a reference board.  But, that version of Zephyr might not be in the OpenAMP release (we are using 4.1).  Need to discuss if should backport any Zephyr patches & update the OpenAMP docs to introduce the board for demos.
+** Iulia: If we create a bug w/ tag and backport for 4.1 label, might be able to ask Anas or Carles.  Can be considered a bug b/c without it the larger board won't work.
+** Nathalie to start email thread with Andrew & Beleswar about enabling Beagleplay in 2025.04 release & we can discuss having them file the Zephyr bug for back-port
+* PRs
+** https://github.com/OpenAMP/openamp-system-reference/pull/21 is pending on open-amp examples moving first before we look at the libmetal ones. Let's look at after the release.
+** https://github.com/OpenAMP/openamp-system-reference/pull/64 Ben hasn't had a chance to address some of the review comments.  Should not block the removal of apps from open-amp library
+** https://github.com/OpenAMP/openamp-system-reference/pull/68 is ready to be merged by Arnaud
+** https://github.com/OpenAMP/openamp-system-reference/pull/69 is waiting on Bill's feedback & should make it into 2025.04
+** https://github.com/OpenAMP/openamp-docs/pulls 42, 43, 44 are waiting on Sipke to resolve the merge conflicts
+** https://github.com/OpenAMP/openamp-docs/pull/46 needs deeper review because it involves contribution guidelines
+* Anything else to discuss for OpenAMP docs improvement project?
+** Removing open-amp application: Arnaud will bring up in the openamp-rp call.  Ed prefers to wait for after the release & need to decide together.
+* OpenAMP CI
+** Bill: Looks like we need to update open-amp CI for Zephyr known good version as well:
+*** https://github.com/OpenAMP/open-amp/blob/main/.github/actions/build_ci/entrypoint.sh#L7C1-L7C22
+** Iulia: Check if need to update the sdk version:
+*** ZEPHYR_SDK_VERSION=v0.17.0 - already is being used
+*** ZEPHYR_VERSION=v4.1.0
+* Release
+** Deadline is Friday for PRs
+** Arnaud will consolidate into release candidate on Tuesday & will send an email to let people know to start non-regression tests and include a spreadsheet to track
+* Updating GitHub org membership
+** Need to add Iulia to collaborators on open-amp repo (she is in the org)
+** Can maybe move Andrew and Tammy to external collaborators & swap in Iulia and Beleswar
+** Nathalie: Ask Beleswar for github account
+
+
+
 = 2025-04-02 = 
 
 == Attended ==
