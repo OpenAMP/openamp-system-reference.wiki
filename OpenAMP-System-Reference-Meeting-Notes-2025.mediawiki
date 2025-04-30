@@ -1,3 +1,79 @@
+= 2025-04-30 = 
+
+== Attended  ==
+* Tanmay, Iulia, Dan, Bill, Nathalie, Arnaud
+
+== Agenda ==
+* [https://docs.google.com/spreadsheets/d/162tYKQxq9kMVqNXnwF4pIr2Dhs4Va_OG/edit?gid=846680695#gid=846680695 Non regression tests tracking sheet]
+* Recent PRs
+* OpenAMP docs project
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* You can see the doc generation in the GitHub action of the PR
+* Arnaud plans to release the libraries & system reference on Mon/Tue next week, if no blocking issues
+* Labour Day in Europe tomorrow -> Bill will cancel RP call tomorrow
+* 8 May is a holiday in France
+* Cancel the call in 2 weeks
+
+== Action items ==
+* Tanmay and Iulia to update [https://docs.google.com/spreadsheets/d/162tYKQxq9kMVqNXnwF4pIr2Dhs4Va_OG/edit?gid=846680695#gid=846680695 Non regression tests tracking sheet]
+* Bill will review the Docker page in https://github.com/OpenAMP/openamp-docs/pull/54
+* Tanmay will review https://github.com/OpenAMP/openamp-docs/pull/56
+* (DONE) Nathalie to file GitHub issues for adding How To Contribute sections to the READMEs
+** https://github.com/OpenAMP/openamp-docs/issues/58
+** https://github.com/OpenAMP/openamp-system-reference/issues/73
+
+== Notes ==
+* Arnaud plans to release the libraries & system reference on Mon/Tue next week, if no blocking issues
+** If any blocking issues, email Arnaud to ST or gmail address
+* [https://docs.google.com/spreadsheets/d/162tYKQxq9kMVqNXnwF4pIr2Dhs4Va_OG/edit?gid=846680695#gid=846680695 Non regression tests tracking sheet]
+** Tanmay plans to update the sheet by tomorrow for the Xilinx & Zephyr. Build is passing. 6.12 upstream only kernel and system reference.  Also testing Rob's latest patches (memory regions).
+** Mathieu asked for feedback on Rob's patch, so Tanmay can Ack after testing
+** Iulia ran the RPMSG multi service test demo on 8M+ with 4.1 Zephyr and all updates and 6.12 NXP Linux.  Made some changes in DTS, so would use 6.14 kernel.  From OpenAMP perspective, it's all good.
+** Bill won't get a chance to do those tests.  Were nice to haves
+* Arnaud reviewed Andrew's PR for Zephyr and it is not blocking for the release 
+* https://github.com/OpenAMP/openamp-system-reference/pull/64
+** Ben is not working on it right now.  Either Ben or Tanmay will address in next release
+* https://github.com/OpenAMP/openamp-docs/pull/46
+** Only last 2 commits need to be reviewed b/c rest are from rebase
+** Arnaud would like to see that we don't duplicate info between OpenAMP website and the docs page and the repo
+** Nathalie to file a GitHub issue to flesh out the system-reference README to include contribution guidelines
+* https://github.com/OpenAMP/openamp-docs/pull/49
+** Andrew answered in the PR, so we can merge it
+** Arnaud will merge it in main
+* https://github.com/OpenAMP/openamp-docs/pull/54
+** Targeting the release
+** Docker image page isn't getting properly generated.  This fixes that.
+*** Bill will review the Docker page
+** All the other pages appear to generate the same
+* https://github.com/OpenAMP/openamp-docs/pull/56
+** Needs a second review
+** Tanmay will review
+* You can see the doc generation in the GitHub action of the PR
+* https://github.com/zephyrproject-rtos/zephyr/pull/89016
+** We have 2 reviews.  Arnaud will ping the maintainer next week if he doesn't merge it.
+** IPC, MBOX, OpenAMP: Iulia raised this problem with not getting reviews & slow adoption.  Asked if Zephyr guys can add ppl.  They indicated that Iulia can add herself as maintainer or collaborator.  Iulia can also add Arnaud as collaborator (no time to be maintainer).  Will ping Arnaud in Discord.
+* Docs project
+** Breathe for docs generation: After the release
+** Bill probably won't get a chance to look at it until after Connect
+** Arnaud will try to ramp up on Breathe
+** Will we completely restructure to rely on it, or just add a bit of flavor?  Bill would like to define a clear goal for what we intend to do with Breathe when we integrate it.  Can discuss w/ Sipke.
+** Doxygen is generating the documentation, then Breathe is going to the reference of structure and function.
+*** Bill & Arnaud are OK with this level of integration.  Probably don't want to restructure.
+* Individual updates
+** Arnaud
+*** Waiting for Bjorn & pinging him to review.  Will discuss with Mathieu.
+*** Bill: Someone from Qualcomm is presenting at Connect about a secure remoteproc.  Conflict of interest?
+**** https://www.linaro.org/connect/schedule/ LIS25-141 Wednesday 16:30 QCOM secure remoteproc solution for Linux host at EL2"
+** Dan
+*** Updating virtio support in OpenAMP w/ latest Zephyr & latest OpenAP playing nice together & doing legacy virtio.  That's the first step to introduce 1.0+
+** Tanmay
+*** Working on testing the release right now
+* Cancel the call in 2 weeks
+
+
+
 = 2025-04-16 =
 
 == Attended  ==
