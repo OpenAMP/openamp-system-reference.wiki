@@ -1,3 +1,135 @@
+= 2025-05-28 =
+
+== Attended ==
+* Dan, Arnaud, Bill, Andrew, Beleswar, Iulia, Tanmay, Ben, Nathalie
+
+== Agenda ==
+* https://github.com/OpenAMP/libmetal/pull/332 Amd upstreaming commits may 7 2025. discussion around the extension of demos dedicated to the AMD platforms. Is OpenAMP the good place for such demos?
+* https://github.com/OpenAMP/libmetal/pull/335 Just to mention that someone propose to improve libmetal tests
+* https://github.com/OpenAMP/openamp-docs/pull/45 Any concerns about using breathe for doc reference generation?
+* Need a second review on some other pending PRs in libmetal, system-reference and openamp-docs
+* https://github.com/OpenAMP/openamp-system-reference/pulls
+** https://github.com/OpenAMP/openamp-system-reference/pull/74 Arnaud approved & need 1 more reviewer
+** https://github.com/OpenAMP/openamp-system-reference/pull/75 pending reviews
+** https://github.com/OpenAMP/openamp-system-reference/pull/76 Arnaud approved
+*** Need 1 more reviewer
+*** Is the question to Bill still relevant: does this generate some regression in your CI?
+* https://github.com/OpenAMP/openamp-docs/pull/45 
+** Sipke needs to rebase.
+** Ed had approved before Sipke added 12 more commits.  
+* https://github.com/OpenAMP/openamp-docs/pull/46 Approved by Arnaud and Nathalie
+* https://github.com/OpenAMP/openamp-docs/pull/60 Arnaud requested changes that need to be addressed
+* https://github.com/OpenAMP/openamp-docs/pull/61 needs reviewers
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Libmetal is abstraction interface & common API, designed with open-amp in mind
+* If Libmetal is a little bit lacking, can propose to extend it with the necessary features
+
+== Action items ==
+* Ben & Beleswar to send Bill their Discord IDs
+* Bill to add Ben & Beleswar to our Discord
+* Ben to split up the libmetal PR 332 to be addressed feature-per-feature & demo-per-demo
+* Bill will handle readthedocs for OpenAMP 2025.04 release  
+* Arnaud will provide commit ID to Bill for 2025.04 release of OpenAMP docs repo
+* Dan will add tasks to the [https://docs.google.com/spreadsheets/d/1XCHz_5Cmxzs-0boUxQTdGFqozQC4YeD9kz45Wbv0hPE/edit?usp=sharing task tracking sheet]
+* Iulia will ask Arnaud on Discord & can do the update to have Zephyr use 2025.04 open-amp 
+* Tanmay will open PR in system-reference and Ben will send new libmetal demo
+* Nathalie: Help Iulia get access to task tracking sheet
+
+== Notes ==
+* https://github.com/OpenAMP/libmetal/pull/332
+** Arnaud: Thought were not going to extend application for specific machine (maintain legacy ok)
+** Ben: Not adding new application.  It is a big PR.  Can split it up.  It's extending support & robustness.
+** Arnaud: Looks like a lot of C files added (e.g. ipi-mb.c)
+** Ben to split up the libmetal PR 332 to be addressed feature-per-feature & demo-per-demo
+* Bill: Thought we were going to do similar to open-amp where we moved the applications to system reference.  Is there an old PR to move them?
+** Tanmay: By Sergei, who's not at AMD.  Thinking is to preserve the commit history where we upstream the code first, then move between repos.
+* Andrew: TI had some updates & new demos & we held off until it got moved to system reference & then will continue.  These look new & independent - could be made in new location?  TI platform support, fixes, new demos for libmetal is being held back.
+** Tanmay: Could add platform support regardless of demos.  We want to update existing demos to pending changes.
+** Andrew: You're updating & adding, TI would like to do same if allowed.
+* Arnaud: Should we only accept demos that are multi-platform w/ platform layer to adapt the demo?  Should we have specific repo (similar to Zephyr) 1-per platform?  
+* Andrew: Wouldn't we want to move the platform agnostic demos to system-reference too, not libmetal?  
+** Arnaud: There is a new PR on libmetal 335 for demos & tests for libmetal IPI.  This is model that we could have on system-reference to have generic libmetal demo using libmetal API w/ implementation for different platforms
+** Andrew: Looks like unit tests?
+** Arnaud: Same principle
+** Andrew: Tests are fine, but demos have to be platform-specific b/c you run on a platform.  Using libmetal as abstraction layer
+** Arnaud: But the top-level API should be common
+** Ben: Could we have stub reference that is template-platform specific w/ an AMP focus?  Guessing TI would also have a host & remote w/ some simple libmetal demo?
+** Andrew: OpenAMP demo is best for showing libmetal, so would want to put the demos in higher layers.  Not much value in doing libmetal standalone, it's built to run OpenAMP.
+** Ben: Can ignore my suggestion :)
+* Arnaud: Who else uses libmetal without OpenAMP, just AMD?
+** Andrew: TI doesn't use libmetal standalone.  Have demos & were going to push to libmetal, but held off
+** Tanmay: Our demo uses libmetal in a standalone fashion. 
+** Andrew: How are the standalone demos useful for AMD?
+** Ben: AMD sees requests for OpenAMP & also requests for a lighter weight solution, which is standalone libmetal
+** Tanmay: We are doing b/c we have use case w/ libmetal used standalone w/ Linux and other RTOSes.
+* Andrew: Should example of standalone libmetal go in system reference?
+** Tanmay: Yes, do want to move it there. Learned when moving from open-amp to system-reference, it's hard to upstream other features & lose commit history b/c different directory structure.  Would like to modify the existing demos where they live & then move everything over at some fixed point.
+** Andrew: To have downstream consistency?  Assume the downstream is public if user wanted to get the history.
+** Arnaud: Could you have model where everything specific to platform his hosted by vendor & in system-reference we have West .yml that points to vendor repo for platform-specific stuff.  Then we could expose each platform implementation & system-reference is the entry point.  Each vendor supports its own.
+** Andrew: libmetal becomes pure interface & each vendor has its own downstream? Could work.
+** Bill: Zephyr & FreeRTOS have enough abstraction to make portable. Bare metal is problem.
+** Arnaud: FreeRTOS is still problematic b/c have to set up mailbox
+** Tanmay: Have been able to remove xilinx dirs, would like to maintain some downstream repo in BSPs that implement libmetal interfaces.  Will be pushing patches.  Maybe there is a way that we can develop demos that will operate only on libmetal devices or open-amp devices & each BSP will overwrite the device ops based on their needs.  Libmetal doesn't currently have device ops, but could do.
+* Andrew: Libmetal is that abstraction interface & common API.  We can't go the other way & put TI demos into libmetal.  Putting libmetal interface in our BSP works better.
+** Tanmay: How to make sure makes same for all BSPs?
+** Bill: Testing & header files.  Header files tells how it should be implemented. Don't need runtime indirection.  Maybe some flavors of libmetal need to be defined w/ platform header that tunes the libmetal header (full vs. lightweight version).  Issue is we only have 1 vendor's example.  Would be great to have TI & AMD examples, then we can see what's common & what's different.
+** Andrew: We have & tried posting a hint of it a couple years back.  The interfaces were fine, didn't need specialty platform stuff, but had to re-do under the hood.  We kept the headers & under the hood got changed.
+** Bill: Libmetal for Zephyr is fairly common & provides value
+** Andrew: Yes, it's what we're using
+** Bill: FreeRTOS - depends how much of the ecosystem you pull in
+** Ben: For baremetal, we have xlnx in core in library.  So would have xlnx & ti subdirectories?
+** Bill: Xilinx directory in libmetal should disappear.  Should be in vendor dir or system reference.  Could write the demos in a portable fashion where they sit in system reference & show libmetal & rely on vendor-supplied BSP for the low-level hooks. 3 pieces: library, portable demos, vendor implementation.
+** Tanmay: For now, will maintain xilinx dir as part of Xilinx BSP, but if we move to system-reference, it's not a hard task.  Will send a PR to remove xilinx directory.  Need to make sure infrastructure to build the demos is available in the Xilinx BSP first to remove from libmetal.
+** Bill: Can we do it first?
+** Arnaud: Adding vendor lower layer can be difficult even if in system-reference.  We could have several thousand lines of code that are just for the porting layer for each platform.
+** Bill: Tanmay has in Xilinx BSP
+** Arnaud: Will be good to see it in PR before taking decision
+** Bill: If you can write a demo that shows libmetal & exercises the API in a particular way without being super-vendor-specific - would be interesting to have in openamp-system-reference.
+** Arnaud: Ben's work on OpenAMP FreeRTOS demo is going this direction.  PR #76: See last 3 commits
+*** Generic subfolder
+*** Machine subfolder
+** Arnaud: Baremetal & FreeRTOS have some task defined.  We try to have demo as platform agnostic & vendor specific.
+** Ben: So machine/synqmp_r5 -> TI could have machine similarly
+** Andrew: The last few things would be good candidates to go into libmetal & abstract away those last bits like IRQ init
+** Ben: Don't disagree. Libmetal has certain type of init.  It's OK if you only have set of global interrupts, but GIC mapping interrupts to CPUs doesn't quite fit.
+** Andrew: So, extend it.  If we need more in libmetal, let's add it.
+* Documentation
+** Sipke updated some schematic and Arnaud needs group's feedback before he extends to other schematics -> #60
+*** https://github.com/OpenAMP/openamp-docs/pull/60/commits/71bb57e082fe430be2f2cd0fc28a4de20dcc3436
+** Bill: How are we with release?
+** Arnaud: Not sure how we release the docs, it's ready.  Not sure how Bill freezes on readthedocs side.
+** Bill will handle readthedocs for OpenAMP 2025.04 release  
+** Arnaud will provide commit ID to Bill for 2025.04 release of OpenAMP docs repo
+* Anything outstanding for 2025.04 besides docs release?
+** System reference builds
+** Demo builds
+** Container update
+** Bill will try to make update
+* Tanmay submitted DT work for 6.12 new bindings
+** Bill will take a look
+* #46 has 2 reviews, good enough to merge -> Arnaud can merge when he gets back
+* Dan
+** Can use improved driver support to run Edgar's demo 
+** Need to get rid of proxy
+** Bill was saying would replace one of the instances of Linux w/ Zephyr
+** If Dan's stuff works, can re-use in Bill's demo
+** Dan will add tasks to the [https://docs.google.com/spreadsheets/d/1XCHz_5Cmxzs-0boUxQTdGFqozQC4YeD9kz45Wbv0hPE/edit?usp=sharing task tracking sheet]
+* Iulia
+** Zephyr has 2024.10 open-amp.  Should update to latest release.  June the next release cycle starts b/c testing
+*** Andrew: Agree
+*** Bill: Makes sense.  They usually get updated in Zephyr after our release, so they're due.
+** Iulia will ask Arnaud on Discord & can do the update to have Zephyr use 2025.04 open-amp 
+** Bill: Zephyr changes open-amp, they don't take as-is
+*** Iulia: Yes, have to be careful not to miss some file
+* Tanmay will open PR in system-reference and Ben will send new libmetal demo
+* Nathalie: Help Iulia get access to task tracking sheet
+
+
+= 2025-05-14 = 
+Cancelled due to Linaro Connect that week
+
 = 2025-04-30 = 
 
 == Attended  ==
