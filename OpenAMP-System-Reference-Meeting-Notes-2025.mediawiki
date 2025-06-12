@@ -1,3 +1,120 @@
+= 2025-06-11 =
+
+== Attended ==
+* Ben, Andrew, Dan, Iulia , Beleswar, Arnaud, Tanmay, Bill, Nathalie
+
+== Decisions/conclusions ==
+* Architecture overview diagram: we should lead w/ main being Linux kernel b/c that's what most ppl do.
+
+== Action items ==
+* Beleswar to send RFC to Kernel mailing list about firmware requesting carveouts to Linux in attach case
+* Arnaud will update diagram & share new to replace https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg
+* Arnaud & Bill to meet with Sipke to discuss https://github.com/OpenAMP/openamp-docs/pull/45 and effort estimate for Breathe conversion
+* Arnaud to put the OpenAMP 2025.04 update PR on Zephyr PR-help channel on Discord & contact Benjamin
+* Ben to ping Bill when he's on OpenAMP Discord so that Bill can add Ben
+
+== Agenda ==
+* Beleswar: how vendors handle firmware requesting carveouts to Linux in attach case
+* Arnaud: Documentation architecture diagrams - Based on last proposal from Sipke: https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg , I would like to propose this version: https://drive.google.com/file/d/1utHiL9iwFz1SY4uNVcsNq0GVOpEoPOUv/view?usp=drive_link
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/76 
+**** @Levinsky, Ben and @Arnaud POULIQUEN discussing requested changes
+*** https://github.com/OpenAMP/openamp-system-reference/pull/77
+**** Tanmay submitted as RFC / draft.  Arnaud reviewed.  Pending a 2nd review.
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/45 
+**** Sipke asking if the desire is
+***** change md to rst or
+***** delete docs and images  
+*** https://github.com/OpenAMP/openamp-docs/pull/60 
+**** Andrew gave feedback on the changes, so next action is for Sipke
+*** https://github.com/OpenAMP/openamp-docs/pull/61 
+**** Arnaud reviewed & requested change.
+**** Bill’s requested change is captured in Issue https://github.com/OpenAMP/openamp-docs/issues/62 and can be addressed separately from #61
+* Any Zephyr topics?
+* Anything else to discuss for OpenAMP docs improvement project?
+** In https://github.com/OpenAMP/open-amp/tree/main/doc we have some documentation – should it move to openamp-docs?
+* 2025 task tracker / individual updates
+
+== Notes ==
+* How vendors handle firmware requesting carveouts to Linux in attach case
+** Beleswar: 
+*** Remote processor booted by bootloader
+*** Why do we need to have rproc_handle_carevout?
+*** If processor is started by bootloader, it would have already parsed its resource table & carveouts & IOMMU mapping.  Why do we need to do this in the attach case?  Will zero stuff out.
+*** Do other vendors use?
+** Tanmay: We don't handle IOMMU.  On Linux side we have vrings and buffer.  Believe this will zero out all those regions & probably try to use it.  
+** Beleswar: See you have the carveouts statically in the DT, then not problem.  Same with TI case, K3, we don't this part of code.  In newer device, we will hit this part of code.  Do other vendors announce this carveout 
+** Tanmay: Maybe Qualcomm
+** Arnaud: Not ST
+** Iulia: NXP has own attach function that doesn't use carveouts.  We have memory regions in DT.
+** Bill: Not sure if Qualcomm supports late attach, suspect not.  You may be the first one encountering this problem.
+** Beleswar: Was discussing w/ vendor.  maybe no other 
+** Bill: IOMMU mappings won't survive between __ and __.  Think can't fully null out this function
+** Beleswar: Bootloader doing IOMMU mapping. Store page tables in reserved memory in DDR.  Pass reserved memory to Linux DT when starting Linux, so it is still reserved.  Then don't need to do the mapping.
+** Bill: Then what happens if you reload new Firmware when kernel is running.  Think you want to make this function aware of if you're doing attach or not.  If you do attach, then skip the zero.  May still be some more work to do.  Think that's cleaner than modifying DT dynamically to sync w/ resource table, which might change at runtime.  You're pointing out that this function needs to know that some of its work isn't appropriate when you do attach.  Would be bold to say not applicable to any vendor at any time.
+** Nathalie: Pratapc from Qualcomm is on OpenAMP RP list
+** Bill: They don't participate. Suggest on kernel mailing list w/ RFC. Would get Bjorn Andersen's attention - the other maintainer besides Mathieu & Bjorn is at Qualcomm
+* Arnaud: Documentation architecture diagrams - Based on last proposal from Sipke: https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg , I would like to propose this version: https://drive.google.com/file/d/1utHiL9iwFz1SY4uNVcsNq0GVOpEoPOUv/view?usp=drive_link
+** Tried to update the boxes on remote side to have OpenAMP that rely on libmetal to access w/ peripherals
+** Removed the RPC - not really used today, so prob shouldn't go in arch overview
+** Put resource table on remote side
+** On Main side: not sure if proposal matches w/ expectations or if you prefer first one
+*** Bill: Arnaud's is improvement. Would not try to show the main side being the open-amp library or the kernel on same diagram. Think we should lead w/ main being Linux kernel b/c that's what most ppl do.  Get rid of OpenAMP & libmetal on main side & just talk about kernel.  These diagrams are forming the initial understanding, s,o start w/ the simple case.  Later can show that open-amp is capable of being main side & can do in a separate diagram if we want to show it.
+*** Arnaud: Limitation on main side between kernel & user space?
+*** Bill: Yes & maybe showing application interacting w/ dev-rpmsg in intro diagram.
+*** Tanmay: Should we make Linux kernel main block & virtio-rpmsg in that?
+*** Bill:
+**** 1: Delete libmetal
+**** 2: delete OpenAMP/Linux kernel -> everything inside Linux kernel
+**** 3: Labels on arrow should go above arrow
+*** Arnaud: 
+**** 4: Rework the main part to make it a picture of the Linux implementation & label it main/Linux
+**** 5: Application box with /dev
+**** Should check in .svg files
+** Arnaud: Don't want to put too much detail in Linux about IVI b/c later may have net-ivi, filesystem-ivi depending on virtio device driver we support.  Can just limit to application & separating userspace from kernel.   
+*** Arnaud will update diagram & share new to replace https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg
+** Bill: Today, we have 3-node version of diagram & will come up with good picture 2-node diagram here.  Then we kind of repeat the same diagram under other sections where we highlight a particular element.  Not sure if those are necessary… would vote to delete the other diagrams.
+*** Arnaud: Could have overview diagram & then could focus on each part.  e.g. remoteproc based on ELF loader, rpmsg w/ virtio device & remoteproc virtio transport & virtio-msg.
+*** Bill: Concern about more diagrams to maintain
+*** Arnaud: OK to go with 1 diagram.  
+* https://github.com/OpenAMP/openamp-system-reference/pull/76 
+** Arnaud implemented some code to explain what see to manage suspend and resume of applications.  Waiting for feedback from Ben.  Easier to discuss w/ code than with words
+** Ben will look at it on Friday & test and reply back.
+* https://github.com/OpenAMP/openamp-system-reference/pull/77
+** It's a draft PR that depends on libmetal PR that removes Xilinx code
+** We'll discuss during tomorrow's RP call with Ed
+** This shows how will modify after xlnx bsp will be out of libmetal & how it would affect demos.  Will make the transition as smooth as possible - hoping will still work for ppl using old libmetal 
+* https://github.com/OpenAMP/openamp-docs/pull/45
+** Arnaud: We have some documentation in OpenAMP repo in doc folder.  Can't recall if we decided to move to openamp-docs repo instead of staying in open-amp library.  Would help to have reference to the code in the .rst file.  Sipke proposed to move to openamp-docs and add breathe references.  Should we migrate docs from open-amp to openamp-docs?
+** Bill: The API in the headers above the functions should stay
+** Arnaud: We keep all the doxygen generated (headers, structures) and move the architecture & design docs in open-amp to openamp-docs & link to readthedocs to access the documentation.
+** Bill: OK with that.  Wonder what shape that documentation is in… it's hidden in reference section.  It will probably take work to get it up to a higher standard if we put it in the main section.
+** Arnaud: Maybe let Sipke do it in openamp-docs branch & then we decide.
+** Bill: For integration, will need links from main documentation to doxygen generated info.
+** Arnaud: Agree. With breathe we don't point directly to the dox
+** Bill: Can go full in on Breathe & have TOC for reference. Are you suggesting that?
+** Think that Sipke references in one of the data structures & put it inline in the main docs, as one example.  Think it would take a lot of work to re-do this to work that way.
+** Arnaud: Think he's done more than 1 example
+** Bill: Need a meeting w/ Bill & Arnaud & Sipke to discuss this topic
+** Bill: If Sipke can do a full breathe conversion in 2/days mo in a couple mo, but don't think will be that easy
+* https://github.com/OpenAMP/openamp-docs/pull/60
+** This is the arch diagram that we discussed earlier
+** Andre's comments will go away w/ Arnaud's updated diagram
+* https://github.com/OpenAMP/openamp-docs/pull/61
+** Bill & Arnaud already sync'd on this one
+* Zephyr
+** Arnaud pushed 2025.04 release on Zephyr but there is no more maintainer able to review & merge it.
+*** Iulia tested on NXP board & commented.  Can ping Benjamin to help move it forward.
+*** Arnaud to put the OpenAMP 2025.04 update PR on Zephyr PR-help channel on Discord & contact Benjamin
+** Iulia proposed some time ago to become maintainer but haven't submitted the PR yet
+** Iulia: Can merge in libmetal together?
+*** Arnaud: Will check, think maybe not for libmetal
+
+
 = 2025-05-28 =
 
 == Attended ==
