@@ -1,3 +1,56 @@
+= 2025-06-25 =
+
+== Attended  ==
+* Tanmay, Ben, Nathalie, Arnaud, Iulia
+
+== Agenda ==
+* “[RFC] Proposal to add mailbox interface” sent to openamp-rp list
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pull/76 
+** https://github.com/OpenAMP/openamp-system-reference/pull/77
+** https://github.com/OpenAMP/openamp-docs/pull/45 
+** https://github.com/OpenAMP/openamp-docs/pull/60 
+* Anything else to discuss for OpenAMP docs improvement project?
+* Any Zephyr topics?
+* 2025 task tracker / individual updates
+
+== Action items ==
+* Nathalie to follow up with Linaro about docs contract signature (OpenAMP Board approved the spend already)
+
+== Notes ==
+* Ben & Arnaud to discsuss: “[RFC] Proposal to add mailbox interface” sent to openamp-rp list --> Need Bill & Andrew for the call, maybe discuss for tomorrow
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/76 
+**** Arnaud to do a final review & need someone else to review.  Tanmay can review it, but prefer if another company review?  Maybe Andrew would be a good 2nd reviewer.  Arnaud will ping Ed.
+*** https://github.com/OpenAMP/openamp-system-reference/pull/77
+**** Tanmay to reply to Arnaud’s question.
+**** Tanmay will rename the APIs to something platform-specific & will refactor libmetal patch accordingly.  Haven't had a chance to work on this yet.
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/45 
+**** Did Arnaud & Bill get a chance to meet with Sipke to discuss?
+**** Meeting is early next week
+**** Will also discuss next steps for documentation project for 2nd half of the year
+*** https://github.com/OpenAMP/openamp-docs/pull/60 
+**** Arnaud & Andrew gave feedback on diagram & Sipke to update (he usually works Mon/Tue on docs)
+* Anything else to discuss for OpenAMP docs improvement project?
+** Sipke contract renewal is pending Linaro signature
+* Any Zephyr topics?
+** Arnaud has to review a patch for Iulia.  Will try to look at it tomorrow.
+** Resource table update is merged.
+** Code freeze is this Friday for 4.2.  They asked about updates for libmetal & open-amp & let them know that Arnaud already made the updates for 2025.04.
+** ST pushed support for STM32MP2 coprocessor in Zephyr for 4.2 -> will try to get into OpenAMP System Reference for next OpenAMP release.  Bill interested in this b/c Cortex-A35 which is arm64.
+** ST looking into system with cortex-A & cortex-M running Zephyr w/ OpenAMP. Could be a nice topology to show & test remoteproc part of OpenAMP in Zephyr to load co-processor via OpenAMP remoteproc framework.  Cortex-A loading Cortex-M.  Have not started this work, but would like to.
+** Zephyr static vring example shows communication between 2 processors without remoteproc vdev or remoteproc virtio, just RPMsg layer & static memories w/ vring & buffers.
+** NXP
+* 2025 task tracker / individual updates
+** Tanmay: Looking at Xiaomi patch: Dynamic buffer allocation or fixed size buffers?
+*** Arnaud: Dynamic would be nice, but would be quite complex.  Will need to manage memory region w/ DMA allocation.
+*** Tanmay: Makes more sense to have static buffer size w/ virtio config space then.  Will raise in tomorrow's call.  Aiming to send new revision soon
+
+
 = 2025-06-11 =
 
 == Attended ==
