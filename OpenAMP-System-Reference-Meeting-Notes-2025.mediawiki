@@ -15,7 +15,7 @@
 * 2025 task tracker / individual updates
 
 == Action items ==
-* Nathalie to follow up with Linaro about docs contract signature (OpenAMP Board approved the spend already)
+* (IN PROGRESS) Nathalie to follow up with Linaro about docs contract signature (OpenAMP Board approved the spend already)
 
 == Notes ==
 * Ben & Arnaud to discsuss: “[RFC] Proposal to add mailbox interface” sent to openamp-rp list --> Need Bill & Andrew for the call, maybe discuss for tomorrow
@@ -61,10 +61,10 @@
 
 == Action items ==
 * Beleswar to send RFC to Kernel mailing list about firmware requesting carveouts to Linux in attach case
-* Arnaud will update diagram & share new to replace https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg
-* Arnaud & Bill to meet with Sipke to discuss https://github.com/OpenAMP/openamp-docs/pull/45 and effort estimate for Breathe conversion
-* Arnaud to put the OpenAMP 2025.04 update PR on Zephyr PR-help channel on Discord & contact Benjamin
-* Ben to ping Bill when he's on OpenAMP Discord so that Bill can add Ben
+* (DONE) Arnaud will update diagram & share new to replace https://raw.githubusercontent.com/OpenAMP/openamp-docs/26ee69935f7ea2b77e999559a0e03e5a2a1b7de1/images/architecture/overview-architecture.svg
+* (Week of June 30) Arnaud & Bill to meet with Sipke to discuss https://github.com/OpenAMP/openamp-docs/pull/45 and effort estimate for Breathe conversion
+* (DONE) Arnaud to put the OpenAMP 2025.04 update PR on Zephyr PR-help channel on Discord & contact Benjamin
+* (DONE) Ben to ping Bill when he's on OpenAMP Discord so that Bill can add Ben
 
 == Agenda ==
 * Beleswar: how vendors handle firmware requesting carveouts to Linux in attach case
@@ -197,13 +197,13 @@
 * If Libmetal is a little bit lacking, can propose to extend it with the necessary features
 
 == Action items ==
-* Ben & Beleswar to send Bill their Discord IDs
-* Bill to add Ben & Beleswar to our Discord
+* (DONE) Ben & Beleswar to send Bill their Discord IDs
+* (DONE) Bill to add Ben & Beleswar to our Discord
 * Ben to split up the libmetal PR 332 to be addressed feature-per-feature & demo-per-demo
 * Bill will handle readthedocs for OpenAMP 2025.04 release  
-* Arnaud will provide commit ID to Bill for 2025.04 release of OpenAMP docs repo
-* Dan will add tasks to the [https://docs.google.com/spreadsheets/d/1XCHz_5Cmxzs-0boUxQTdGFqozQC4YeD9kz45Wbv0hPE/edit?usp=sharing task tracking sheet]
-* Iulia will ask Arnaud on Discord & can do the update to have Zephyr use 2025.04 open-amp 
+* (DONE) Arnaud will provide commit ID to Bill for 2025.04 release of OpenAMP docs repo
+* (DONE) Dan will add tasks to the [https://docs.google.com/spreadsheets/d/1XCHz_5Cmxzs-0boUxQTdGFqozQC4YeD9kz45Wbv0hPE/edit?usp=sharing task tracking sheet]
+* (DONE) Iulia will ask Arnaud on Discord & can do the update to have Zephyr use 2025.04 open-amp 
 * Tanmay will open PR in system-reference and Ben will send new libmetal demo
 * Nathalie: Help Iulia get access to task tracking sheet
 
@@ -318,10 +318,10 @@ Cancelled due to Linaro Connect that week
 * 8 May is a holiday in France
 * Cancel the call in 2 weeks
 
-== Action items ==
-* Tanmay and Iulia to update [https://docs.google.com/spreadsheets/d/162tYKQxq9kMVqNXnwF4pIr2Dhs4Va_OG/edit?gid=846680695#gid=846680695 Non regression tests tracking sheet]
-* Bill will review the Docker page in https://github.com/OpenAMP/openamp-docs/pull/54
-* Tanmay will review https://github.com/OpenAMP/openamp-docs/pull/56
+== Actions ==
+* (DONE) Tanmay and Iulia to update [https://docs.google.com/spreadsheets/d/162tYKQxq9kMVqNXnwF4pIr2Dhs4Va_OG/edit?gid=846680695#gid=846680695 Non regression tests tracking sheet]
+* (DONE) Bill will review the Docker page in https://github.com/OpenAMP/openamp-docs/pull/54
+* (DONE) Tanmay will review https://github.com/OpenAMP/openamp-docs/pull/56
 * (DONE) Nathalie to file GitHub issues for adding How To Contribute sections to the READMEs
 ** https://github.com/OpenAMP/openamp-docs/issues/58
 ** https://github.com/OpenAMP/openamp-system-reference/issues/73
@@ -409,7 +409,7 @@ Cancelled due to Linaro Connect that week
 * (DONE) Bill to add Beleswar to the openamp-rp call
 * Nathalie: Ask Beleswar for github account
 * Nathalie to start email thread with Andrew & Beleswar about enabling Beagleplay in 2025.04 release & we can discuss having them file the Zephyr bug for back-port
-* Arnaud will consolidate into release candidate on Tuesday & will send an email to let people know to start non-regression tests and include a spreadsheet to track
+* (DONE) Arnaud will consolidate into release candidate on Tuesday & will send an email to let people know to start non-regression tests and include a spreadsheet to track
 
 == Notes ==
 * Looks like https://github.com/zephyrproject-rtos/zephyr/pull/85617 got merged.  Does it mean TI Beagleplay made it into 2025.04 OpenAMP release?
@@ -466,7 +466,7 @@ Cancelled due to Linaro Connect that week
 * This release: TI BeaglePlay, Zephyr 4.1
 * After release: Breathe for docs
 
-== Action items ==
+== Actions ==
 * (DONE) Dan to post that the change is OK in https://github.com/OpenAMP/openamp-docs/pull/41
 * (DONE) Iulia will submit PR to system reference for Zephyr 4.1
 * (DONE) Iulia will share link on OpenAMP discord for PRs in Zephyr for OpenAMP resource table sample for i.MX8ULP
@@ -521,10 +521,11 @@ Cancelled due to Linaro Connect that week
 * Would be good to get a global review of the updated documentation.  Can target end of May for docs release incorporating Sipke's work since it is more up-to-date.
 
 == Action items ==
-* Iulia to ping Arnaud when Zephyr PR is ready to review
-* Arnaud will send a PR to remove the applications from open-amp & can either include in this release or add it just after the release.
+* (DONE) Iulia to ping Arnaud when Zephyr PR is ready to review
+* (DONE) Arnaud will send a PR to remove the applications from open-amp & can either include in this release or add it just after the release.
+** https://github.com/OpenAMP/open-amp/pull/643
 * Tanmay to reply on Arnaud's PR if removing the applications from open-amp now will impact the AMD Yocto CI
-* Nathalie and Bill to discuss OpenAMP sticker order for spring conferences via email or Discord
+* (DONE) Nathalie and Bill to discuss OpenAMP sticker order for spring conferences via email or Discord
 
 == Notes ==
 * NXP board has address translation from driver to device
@@ -591,7 +592,7 @@ Cancelled due to Linaro Connect that week
 * Andrew's suggestion for TI board support sounds good.  
 
 == Action items ==
-* Arnaud will merge PR40 to main-next & ask Sipke to rebase 41, so that it is easier to review
+* (DONE) Arnaud will merge PR40 to main-next & ask Sipke to rebase 41, so that it is easier to review
 * If Andrew needs help w/ Zephyr reviews, he should ping on the Linaro OpenAMP discord to rally help b/c there are many Zephyr patches going by & ppl may miss Andrew's.
 
 == Notes ==
@@ -706,9 +707,9 @@ Cancelled due to Linaro Connect that week
 
 == Action items ==
 * Arnaud will put removal of Application Services Sub-Group page to the list of tasks for Sipke
-* All: Please review Sipke's PRs as they come in
-* Tanmay will review Iulia's https://github.com/OpenAMP/libmetal/pull/322
-* All: Please take a look at issue filed by Iulia https://github.com/OpenAMP/libmetal/issues/323
+* (DONE) All: Please review Sipke's PRs as they come in
+* (DONE) Tanmay will review Iulia's https://github.com/OpenAMP/libmetal/pull/322
+* (DONE) All: Please take a look at issue filed by Iulia https://github.com/OpenAMP/libmetal/issues/323
 		
 
 == Notes ==
@@ -778,8 +779,8 @@ Cancelled due to Linaro Connect that week
 ** Proxy and RPC cleanup 
 ** Adding new platform support in documentation
 
-== Action items ==
-* All: read the GSOC resources and discuss in Discord if OpenAMP should sign up as a mentoring organization
+== Actions ==
+* (DONE) All: read the GSOC resources and discuss in Discord if OpenAMP should sign up as a mentoring organization
 ** https://developers.google.com/open-source/gsoc/resources/ https://wiki.linuxfoundation.org/gsoc/google-summer-code-2025
 ** https://gsoc.beagleboard.org/
 ** Has some info on what the students are to do: https://gsoc.beagleboard.org/guides/contributor.html#gsoc-contributor-guide
@@ -847,7 +848,7 @@ Cancelled due to Linaro Connect that week
 == Action items ==
 * Iulia to send Zephyr PR to add herself w/ justification of why should be collaborator for OpenAMP in Zephyr & notify Arnaud on Discord to approve it
 * Iulia will create a GitHub issue regarding resource table sample for i.MX8ULP (Libmetal virtual to physical is where NXP sample crashes) & can discuss there
-* Dan, Tanmay, Iulia: Review Sipke's doc pull request in the next week or so, and share feedback in the PR or with Bill and Arnaud before the meeting with Sipke https://github.com/OpenAMP/openamp-docs/pull/37
+* (DONE) Dan, Tanmay, Iulia: Review Sipke's doc pull request in the next week or so, and share feedback in the PR or with Bill and Arnaud before the meeting with Sipke https://github.com/OpenAMP/openamp-docs/pull/37
 * Bill will try to take a look at Arnaud's POC (linked in the comments of row 7 in [https://docs.google.com/spreadsheets/d/1XCHz_5Cmxzs-0boUxQTdGFqozQC4YeD9kz45Wbv0hPE/edit?usp=sharing the new Google Sheet]) in the next week or so
 * Arnaud to bring this up his POC in virtio-msg meeting w/ Edgar
 	
