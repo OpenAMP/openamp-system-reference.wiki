@@ -1,3 +1,34 @@
+= 2025-07-09 = 
+
+== Attended ==
+* Andrew, Dan, Arnaud, Nathalie, Bill, Ben, Tanmay
+
+== Agenda ==
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project
+* 2025 task tracker / individual updates
+
+== Notes ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/77
+** Tanmay will close this PR - don't think need any more
+** Will work on the libmetal PR next week
+* https://github.com/OpenAMP/openamp-system-reference/pull/78
+** Arnaud added reviewers (including Copilot!)
+* https://github.com/OpenAMP/openamp-docs/pull/60
+** Waiting for Sipke update
+* Zephyr topics?
+** Arnaud: Someone pointed out Virtio FS PR https://github.com/zephyrproject-rtos/zephyr/pull/86768
+*** So there is activity in Zephyr around Virtio
+** Arnaud: Support in Zephyr of the Cortex-M33 of the stm32mp25x series: 
+*** stm32mp257F-ev1 board is integrated and the stm32MP257F-DK board is coming soon
+*** Arnaud will try to integrate before next OpenAMP release
+*** No support yet on the Linux part
+*** Waiting for Remoteproc TEE before integrating the driver so that merge is less complicated
+* Docs improvement project: Did Bill confirm to Linaro Accounts Payable that Docs invoice 93 is OK?
+** Confirmation was required for the first couple from new vendor - should be sufficiently vetted now.
+* No additional individual updates
+
 = 2025-06-25 =
 
 == Attended  ==
@@ -14,8 +45,8 @@
 * Any Zephyr topics?
 * 2025 task tracker / individual updates
 
-== Action items ==
-* (IN PROGRESS) Nathalie to follow up with Linaro about docs contract signature (OpenAMP Board approved the spend already)
+== Actions ==
+* (DONE) Nathalie to follow up with Linaro about docs contract signature (OpenAMP Board approved the spend already)
 
 == Notes ==
 * Ben & Arnaud to discsuss: “[RFC] Proposal to add mailbox interface” sent to openamp-rp list --> Need Bill & Andrew for the call, maybe discuss for tomorrow
