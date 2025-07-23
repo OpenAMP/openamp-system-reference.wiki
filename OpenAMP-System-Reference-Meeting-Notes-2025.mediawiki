@@ -1,3 +1,52 @@
+= 2025-07-23 =
+
+== Attended ==
+* Tanmay, Dan, Iulia, Arnaud, Ben, Nathalie, Beleswar, Bill
+
+== Agenda ==
+* Recent PRs
+* Zephyr topics
+* OpenAMP docs topics
+* Task tracker
+* Reducing redundancy between System Reference and RP call
+* Manish's question on Discord about Raspberry Pi
+
+== Decisions/conclusions ==
+* A platform would be considered "officially supported" if it has an OpenAMP Zephyr demo. 
+* OpenAMP-RP call will become kernel focused
+
+== Action items ==
+* (DONE) Nathalie: Cancel Aug calls. Resume in alternate weeks to RP call starting Sept 10. Invite Ed.
+* (DONE) Bill: Reply to Manish on Discord
+* Beleswar: Add task to task tracker
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/78
+**** Arnaud & Tanmay have approved the changes -> Arnaud merged it today
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/60 
+**** Tanmay approved 3 weeks ago
+**** One of Arnaud’s requested changes still pending Sipke’s update to diagram
+* Any Zephyr topics?
+** https://github.com/OpenAMP/libmetal/pull/341 -> discuss tomorrow in RP call
+* Should we invite Ed to this meeting and make RP just about kernel and/or move the calls to alternate weeks?  The only additional attendees Thur are Ed & Matthieu
+** Bill can't move RP b/c Virtio-msg call is on Thurs
+** Or, we can just merge them into 1
+*** Might not get enough time to discuss kernel, userspace, demos?
+**** RP rarely uses the full hour
+** Drop Aug System Ref & Pick up Sept 10.  Add Ed to invitation & let him know RP is optional for him b/c kernel focus. 
+* OpenAMP docs improvement project topics?  No updates since we only have Sipke 2 days/month.
+* Discord: Manish asks if OpenAMP officially supports Raspberry Pi.  Would “official support” = has a system reference platform, so not “officially”?
+** If a platform has a Zephyr demo, then we'd consider saying that's officially supported
+** Bill will reply - what Manish is trying is hard to do without a hypervisor
+* 2025 task tracker / individual updates
+** Beleswar will add his task to the tracker.  Waiting on a kernel dependency
+
+
 = 2025-07-09 = 
 
 == Attended ==
