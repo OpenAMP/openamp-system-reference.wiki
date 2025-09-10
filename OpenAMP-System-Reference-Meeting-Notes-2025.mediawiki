@@ -1,3 +1,57 @@
+= 2025-09-10 =
+
+== Attended ==
+* Bill, Tanmay, Ed, Andrew, Arnaud, Dan, Nathalie
+
+== Agenda ==
+* Pull requests
+* Docs project
+* Individual updates / task tracker
+
+== Decisions/conclusions ==
+* For Xiaomi pull request 632 in open-amp: Should be handled in libmetal. Would be good to find out if their use case is time-sensitive trace.
+* OpenAMP docs PR60 system diagram is a big improvement from what we had before & can be merged to main.
+* For OpenAMP docs: OK to merge incremental stuff to main & just have the big changes stage to main-next.
+* In AMD's Zoom configuration, it only seems to output transcript if it's activated during the meeting & explicitly saved, even though we get the automatic transcription notice at the start of the call.
+
+== Action items ==
+* Nathalie: Share system reference task tracker sheet with Ed
+* Arnaud will send PR to merge main-next to main for openamp-docs
+* Arnaud will reply on https://github.com/OpenAMP/open-amp/pull/632
+
+== Notes ==
+* Note: System Reference call is being extended to cover open-amp and libmetal libraries.  The Thursday RP call will focus on kernel.
+* Xiaomi https://github.com/OpenAMP/open-amp/pull/632
+** Want traces in circular buffer, similar to ftrace, to be able to debug race conditions, see if called API, etc.
+** Arnaud thinks need more traces in RPMsg. Do we need to address in libmetal or have specific function for ring buffers in open-amp library?
+** Tanmay: Can add more logs w/ existing framework. Don't see requirement for introducing whole new function for metal trace.  Can use RPMsg debug option & debug level functionality or metal debug. If they want to log into RAM they can use trace buffer functionality.  From Linux side, they can retrieve those logs.  Don't have to have to differentiate between UART & trace buffer.
+** Arnaud: So we'll let Xiaomi implement their own metal logs.
+** Ed: Issue is that metal log is inherently text based (involves printf & fair bit of computation for something that might be timing sensitive).  Prior experience doing kernel-level trace debug w/ timestamps & couple bits of payload - that can be very quick & examined offline & turned into text when needed.  So, that is a use case.  Not sure if Xiaomi is dealing w/ time constrained environment.
+** Arnaud: So you store ID & then you have parser convert to text, or some compressed trace.  Would be difficult to address in the library.  Requirement is to be able to trace the API, so should do in own environment when calling wrapper in NuttX.
+** Ed: Don't know that we could do in a good generic way in open-amp or libmetal, but it could be a valid use case that is different from logs.
+** Arnaud will reply on the PR 
+** Tanmay: Or maybe they can implement metal log handler based on log level.  Could introduce a log level called time sensitive that would not log on UART.
+** Arnaud: May be parallel traces here.  In libmetal would need 2 levels of traces: what we have today outputting to serial port & another for time sensitive traces.  Could introduce specific log that is out of the log level for sensitive & say need to set libmetal configuration to output it. 1st step may be to update the PR to say what is missing in the RPMsg layers.  Today, the PR is only to introduce trace callback & not really use it.
+** Tanmay: Could this slow down our current SW stack if introduced permanently?
+** Arnaud: Would be disabled by default.  But would slow down if enabled & especially if in text format.  Let's continue discussion on the PR.
+** Tanmay: Think each platform & project would need implementation.  Could provide callback in libmetal & user can implement however they want.
+** Arnaud: Yes, main point is it should be done in libmetal.
+* Docs improvement project
+** Arnaud: Did everyone see the updated diagram in https://github.com/OpenAMP/openamp-docs/pull/60/files . Have merged Sipke's PR & it's live in main-next at https://openamp.readthedocs.io/en/main-next/openamp/overview.html.
+** Bill: Lot better than what it was before
+** Tanmay: Agree
+** Bill: If incremental, can push it to main.  If big changes, should put in main-next.
+** Arnaud will send PR to merge main-next to main for openamp-docs
+* Individual updates
+** Andrew: no update
+** Arnaud: no progress. Some discussion on maing liss wrt OP-TEE remoteproc between Qualcomm & Arm.  That could help to integrate it in Linux.
+** Bill: call docs tagging done
+** Dan: No update
+** Tanmay: Done 19. Dong some demo changes to accommodate new plugin we developed.  For Oct release, Xilinx demos (especially baremetal & freeRTOS) will be broken b/c plug-in is in embeddedsw which is going in 2025.2 release that goes out in November.  Until that plugin is released, the demos won't work.  Will provide instructions to compile the plugin. #26 done, merged lots of downstream patches.  Next #4 - have to revive a patch from Xiaomi.  Also working on attach on recovery feature in Linux kernel.  In test
+** Arnaud: We can put something in release notes.
+** Ed: No update.  Will get caught up on what system-reference is up to.
+
+= August holiday break, no calls =
 = 2025-07-23 =
 
 == Attended ==
