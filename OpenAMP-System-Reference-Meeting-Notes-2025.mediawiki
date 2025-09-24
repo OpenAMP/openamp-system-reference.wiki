@@ -1,3 +1,64 @@
+= 2025-09-24 =
+
+== Attended ==
+* Iulia, Ed, Dan, Tanmay, Arnaud, Nathalie, Beleswar, Bill
+
+== Agenda ==
+* Active PRs for discussion
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* Any 2025.10 freeze topics? (Feature freeze 10/18)
+* 2025 task tracker / individual updates
+
+== Action items ==
+* Tanmay will spend some time to learn the test framework to be able to review libmetal PR 335
+
+== Notes ==
+* https://github.com/OpenAMP/openamp-system-reference/pull/82 
+** Ben's waiting for reviews
+* https://github.com/OpenAMP/open-amp/pull/661
+** Sipke gave thumbs up
+** Arnaud will send PR next -> main.  Will add task to tracking sheet
+* https://github.com/OpenAMP/open-amp/pull/655 
+** Iulia reviewed & Arnaud will merge
+** Tanmay will continue sending cleanup PRs to update docs in the repo
+* https://github.com/OpenAMP/libmetal/pull/287
+** Arnaud not convinced need this PR b/c doesn't fix anything & increase the footprint of the code & would like to see revision to move forward
+*** Tanmay: Agree.  OK to keep PR open until we see actual use case to see device use this ops.  On Zephyr usually doesn't make sense to use metal device & ppl usually prefer to use Zephyr's device.  If see someone trying to use it & overriding the bus ops or there's a demo, then can consider it.
+*** Arnaud: In Zephyr, it's not recommended to use metal device.
+* https://github.com/OpenAMP/libmetal/pull/335
+** Arnaud: Intention is to make some generic tests to be able to test libmetal independent of the platform itself.  Looks interesting & would like feedback from others.  Could run these tests on Linux PC or in QEMU or AMD platform - may be useful for libmetal CI.
+** Tanmay: Would have to spend some time to learn the test framework
+* Any Zephyr topics? No
+* OpenAMP docs improvement project topics? No
+* Any 2025.10 freeze topics? (Feature freeze 10/18) No
+* Individual updates
+** Arnaud: Remoteproc OP-TEE: Discussion w/ Sumit (Linux key contributor). Does anyone plan to use OP-TEE for signing firmware
+** Beleswar: Still waiting for patch by someone else to be merged.  It's in queue & just waiting for after 6.17 RC to complete to get into 6.18 kernel.
+** Bill: No updates
+** Dan: Virtio-msg in Linux device: Synchronizing to Bill's latest source trees
+** Iulia: NXP platform with M7 support done & will be in 2025.10 release.  Arm32 core: M7 w/ Zephyr, A core w/ Linux
+** Tanmay: Still working on Attach on recovery feature fix in Linux Kernel RPMsg
+* Beleswar: Looking into virtio & had some questions
+** Trying to compare open-amp vs. Linux implementations
+** When we initialize the shared variables, are we putting all the descriptors in the used ring?
+*** Today, yes.
+** Master put half buffer in used ring & half in available ring.  
+** Communication master to remote & remote to master.  
+** At initialization all the descriptor go in the memories & all the buffers are allocated.  When you send message from remote to master, you request an available ring buffer & feed it & put it in used ring buffer & send kick to master.
+** Master initializes & allocates all the buffers & feeds the vrings with all the buffers.
+** Resource table specifies # of buffers but not size
+** Having a fixed number of messages & pre-populating them at init time is RPMsg-specific, but used & available in use of rings is standard virtio stuff (e.g. take a look at virtio-net)
+** Available, used, tx, rx are defined from the driver's perspective (Linux side)
+** Used buffer on RX means it has data in it
+** Used buffer on TX means I'm done, I've transmitted the data & can discard it now
+** Currently, when you're talking to Linux, you’re the remote
+** On Linux side, have a memory allocator, so can allocate & free buffers in a dynamic way
+** In OpenAMP, we have no memory allocator
+** Discussed buffer recycling mechanism…You need to differentiate between master & remote AND TX & RX (you have 2 queues).
+** Virtio spec is a good resource to understand virtio, but there's a bunch of stuff in there that RPMsg doesn't use b/c it's for small processors
+** There are also some presentations from Linaro Connect on YouTube that may help demystify
+
 = 2025-09-10 =
 
 == Attended ==
