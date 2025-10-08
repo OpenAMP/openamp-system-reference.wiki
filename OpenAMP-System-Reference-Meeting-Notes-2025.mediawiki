@@ -1,3 +1,72 @@
+= 2025-10-08 =
+
+== Attended ==
+* Arnaud, Dan, Iulia, Tanmay, Ben, Bill, Nathalie, Andrew
+
+== Agenda ==
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+** Do we need to request OpenAMP Board to approve more funds for 1HCY26?
+* Any 2025.10 freeze topics? (Feature freeze 10/18)
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Health check errors in 2 open-amp PRs are not related to the PRs themselves, so can ignore
+* As we go through the October release, raise issues in docs GitHub repo & in parallel seek Board approval for the docs contracting spend
+
+== Action items ==
+* Arnaud will rerun the CI to see if it resolves the health check issue in open-amp repo
+* (DONE) Nathalie to tag the author of PR 335 to let them know feature freeze is coming up 10/18
+* Andrew will add couple more patches to libmetal PR 287 to clarify the big picture that it would reduce the binary size
+* Iulia will send email to introduce NXP colleague to OpenAMP contributors
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pull/82 and https://github.com/OpenAMP/openamp-system-reference/pull/83
+*** Ben aiming for changes by end of week
+** https://github.com/OpenAMP/openamp-system-reference/pull/84
+*** Tanmay will make fix suggested by Arnaud
+*** Arnaud & Iulia have approved
+** https://github.com/OpenAMP/open-amp/pull/631
+*** Need another reviewer
+** https://github.com/OpenAMP/open-amp/pull/661
+*** Should be merged for the October release. 
+*** Sipke just needs to make an update & expect would be early next week.
+** https://github.com/OpenAMP/open-amp/pull/632 
+*** They need to address it in another way.  Can still leave the PR open
+** Health check failure: we can ignore b/c Zephyr build issue & the PR is unrelated. Sometimes due to temp issue on main branch of Zephyr & rerunning the CI makes the tests pass
+*** Arnaud will rerun the CI to see if it resolves the health check issue in open-amp repo
+** https://github.com/OpenAMP/libmetal/pull/335
+*** This PR is OK but need to squash the commit to have something more readable for the review
+*** This creates some generic tests.  Arnaud ran on Linux and found issue with Libmetal, so that's good
+*** We could use these in CI to test libmetal
+*** Not sure if this will get merged for next release
+*** Nathalie to tag the person to let them know feature freeze is coming up 10/18
+** https://github.com/OpenAMP/libmetal/pull/287
+*** Tanmay also raised Arnaud's concern
+*** Arnaud: It is some improvement, but it is nice to have & increases the footprint of the open-amp library, so don't find strong argument to make it a "must"
+*** Andrew: 1st step in reducing the binary size b/c would like to get rid of DMA ops that are handled by the OSes
+*** Arnaud: Should integrate it so we have complete picture
+*** Andrew will add couple more patches to libmetal PR 287 to clarify the big picture that it would reduce the binary size
+* Zephyr topics
+** None
+* OpenAMP docs project
+** Bill would like to seek Board approval for contracting extension into 2026 at 2 days/month but Bill & Arnaud will authorize specific work
+*** Bill thinks a lot of demo write ups need to get updated & project members need to take the lead on those, but would like to see it get unified
+*** As we go through the October release, raise issues in docs GitHub repo & in parallel seek Board approval for the docs contracting spend
+** Arnaud merged main-next branch to main
+*** So Sipke can put PRs to main, unless it's a major refactoring
+* Feature freeze 10/18 topics
+** None
+* Individual updates
+** Arnaud: Docs done
+** Iulia: Don't think this task will be done soon due to upcoming leave.  Colleague will join the openamp-rp meeting & maybe system reference.  Will try to review openamp in Zephyr 1-2x/week, since in maintainer role. 
+*** Iulia will send email to introduce NXP colleague to OpenAMP contributors
+** Tanmay: No update on these tasks. Have task being discussed in openamp-rp call.
+
+
+
 = 2025-09-24 =
 
 == Attended ==
