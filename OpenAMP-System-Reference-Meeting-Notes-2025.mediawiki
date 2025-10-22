@@ -1,3 +1,78 @@
+= 2025-10-22 =
+
+== Attended ==
+* Bill, Ed, Arnaud, Andrew, Dan, Tanmay, Nathalie, Ben
+
+== Agenda ==
+* Define a target for the system-reference and openamp-doc repos release
+* Non-regression testing for 2025.10 release
+* Other 2025.10 release topics?
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* 2025 task tracker / individual updates
+
+== Decisions/conclusions ==
+* System-reference release: Target 1 month after libraries release
+* We should leave open-amp PR 632 open
+
+== Action items ==
+* Ed will check if Vitis on Arm Linux is still not working & share details about the issue to Tanmay.  
+* Arnaud & Tanmay to discuss in more detail in a new GitHub issue - Arnaud will file it
+* Tanmay will review libmetal PR 335 today
+
+== Notes ==
+* When should we release system-reference?  Is it OK to do 1 month after libraries release?
+** Bill, Tanmay & Ben are OK with 1 month later
+* Non-regression testing for 2025.10 release
+** Target is to finish the tests for end of next week
+** Ed, Tanmay will test this week
+** Tanmay: Demos won't work until we release the libmetal-xlnx in 2025.2 (~Nov)
+** Ed: I can't currently build Xilinx b/c Vitis doesn't work on Arm Linux even with X86 emulation enabled.  Checked support forums last time & they seemed to indicate that no one planned to fix it in Vitis.
+*** Ed will check if Vitis on Arm Linux is still not working & share details about the issue to Tanmay.  
+** Tanmay can build images if anyone else wants to try on KV260
+** Arnaud: For tests that are not possible, just tag it as such
+* Other 2025.10 release topics?
+** https://github.com/OpenAMP/libmetal/pull/346 
+*** Libmetal pull request to revert something that breaks on ST platform
+*** Tanmay prefers not to have anything vendor-specific there
+*** Arnaud not aware of others defining using template platform.  We don't define our own b/c the template matches.
+*** Maybe good to put a warning instead of deprecation, that it's an entry point to help develop your own machine
+*** Tanmay: If we deprecate, could maybe move to system reference?
+*** Arnaud: Would still need to implement some libmetal function
+*** Tanmay: Could link during compile time.  Libmetal can be complied as a library & doesn't need implementation.  When building demo, then link the extension w/ the demo, so the demo will compile.
+*** Arnaud: How to specify the machine in libmetal cmake?  So, today you can't build libmetal w/o machine & have to add machine for your own platform, even if it's the dummy platform
+*** Tanmay: Machine is Arm64 & not vendor specific?
+*** Arnaud: It's a generic/baremetal, so need vendor specific
+*** Arnaud & Tanmay to discuss in more detail in a new GitHub issue - Arnaud will file it
+** https://github.com/OpenAMP/libmetal/pull/335
+*** Changes not in ahead of the freeze, so have tagged it for 2026.04 & will apply just after the release
+*** Even if for next release, Arnaud would still like to complete reviews & merge this soon b/c the author is currently engaged
+*** Tanmay will review libmetal PR 335 today
+* https://github.com/OpenAMP/openamp-system-reference/pull/82
+** Waiting for Iulia to confirm
+** Arnaud will add comments if have any
+* https://github.com/OpenAMP/openamp-system-reference/pull/83
+** Arnaud is waiting for feedback from Tanmay
+* https://github.com/OpenAMP/openamp-system-reference/pull/87
+** Arnaud will look at it after the 2025.10 release
+* https://github.com/OpenAMP/openamp-docs/pull/70
+** Arnaud provided suggestion for Sipke to address
+* https://github.com/OpenAMP/openamp-docs/pull/71
+** Arnaud suggested enhancements for Sipke to incorporate/improve upon
+* https://github.com/OpenAMP/openamp-docs/pull/72
+** Sounds like Sipke could use some clarity on what is desired for the update.  He took a stab at it.
+* https://github.com/OpenAMP/open-amp/pull/632
+** CV-Bowen to come back with another PR in libmetal & then update open-amp PR 632, so we should leave open-amp PR 632 open
+* https://github.com/OpenAMP/libmetal/pull/343
+** Dchordia actions pending - needs to set up build environment
+** Will discuss registering for QNX license after release (is there a cost?)
+** e.g. for NuttX we don't do any tests.  If not possible, could accept the porting layer for QNX without CI, but prefer to have CI
+* Any Zephyr topics? None
+* Any OpenAMP docs improvement project topics? None
+* Individual updates: none
+
+
 = 2025-10-08 =
 
 == Attended ==
