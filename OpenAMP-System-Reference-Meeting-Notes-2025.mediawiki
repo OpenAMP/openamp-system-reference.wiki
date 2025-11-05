@@ -1,3 +1,69 @@
+= 2025-11-05 =
+
+== Attended ==
+* Iulia, Tanmay, Andrew, Arnaud, Nathalie
+
+== Agenda ==
+* Iulia Q1CY26 coverage
+* 2025.10 release topics
+
+== Decisions/conclusions ==
+* IPM deprecation in Zephyr: will not add new IPM drivers, just mailbox.  But not everyone is converted over yet - Andrew trying to motivate ppl to convert by having only IPM to mailbox wrapper & not the other direction.
+
+== Action items ==
+* All: Please prioritize openamp-system-reference & openamp-docs repo reviews so that we can release this month
+* Tanmay: Specify in upcoming PRs if it is intended for this release or next.
+* Iulia: Will have to check if IPM maintainer is responsive & if not, will talk to Carles or Anas to find out IPM deprecation schedule
+
+== Notes ==
+* Iulia colleague coverage for first few months of 2026
+** He's more involved in remoteproc / Linux, so might just attend Bill's call & not join System Reference
+** Will try to stay involved with Zephyr reviews in first few months
+* 2025.10 release topics
+** Please prioritize openamp-system-reference & openamp-docs repo reviews so that we can release this month. Have some open PRs in these repos still
+** Which ones in system-reference for this release?
+*** Tanmay will push 1-2 more for demo release that will fix more things in FreeRTOS. Specify in PR if it is intended for this release or next.
+* Recent PRs
+** PR83: Don't need to release the Xilinx-specific cmake stuff in 2025.10.  PR88  covered the bug fixes
+** PR89 is not needed for this release & still discussing the architecture & if it should go in.
+*** Arnaud: Andrew made IPM to mailbox wrapper in Zephyr so you can have IPM redirected to mailbox driver
+*** Tanmay: When we say IPM is deprecated, does it mean Zephyr will remove it at some point?
+*** Arnaud: If you want to add new, need to use mailbox, you can no longer create an IPM driver
+*** Iulia: Agree.  Discussed w/ Carlo Caione.  He said same: Will not add new IPM drivers, just mbox.  
+*** Tanmay: If IPM is deprecated, then should we still use IPM API in user space?  If don’t want IPM at all in Zephyr binary, could introduce mailbox in user space.  So eventually don't need the IPM infrastructure in binary.
+*** Andrew: Not everyone is converted over yet.  There are still some IPM-only platforms.  Once everyone is converted over, we can then remove the framework.
+*** Tanmay: Providing optional API to use mailbox from user space.  If not now, may need this later.
+*** Andrew: Maybe need shim from mailbox to IPM.  Think not that many IPM platforms left.  Maybe you should just get the Zynq platform converted over.
+*** Arnaud: ST has IPM b/c upstreamed before mailbox & don't plan to convert unless decision to remove IPM.
+*** Tanmay: Might get rid of ZynqMP from user space demo & just focus on Versal.  This change provides option to use mailbox-only API from user space.
+*** Arnaud: System reference sample could try to support both w/ config, even if not the case in Zephyr.
+*** Tanmay: Will have to sync w/ Zephyr team.  This change wouldn't hurt if it goes in eventually.
+*** Andrew: You've got a bunch of switch cases to support both, you could either just support IPM or wait and switch over to mailbox.  I would wait.
+*** Arnaud: Maybe mailbox-IPM wrapper?
+*** Andrew: Since deprecated, maybe we just use mailbox in applications, that might force ppl to convert.
+*** Arnaud: Depends if want to be platform-agnostic or not.
+*** Tanmay: May make a few ppl unhappy
+*** Arnaud: May also force customer to rebase to new version
+*** Tanmay: Which vendors are still using IPM?  Since Carlo is no longer maintainer, whot to do?
+*** Iulia: There are lots of other samples using IPM in Zephyr.  So, would be a lot of effort to update all the samples.  We can start w/ OpenAMP resource table samples with just a few boards to change to mbox, as proof of concept.
+*** Arnaud: But then would no longer work for STM32
+*** Tanmay: We'll enable the conversion driver, but at some point we'll have to move to mailbox API.  Or, keeping both options will give vendors time to move from 1 framework to another
+*** Andrew: Didn't want to make mailbox-IPM b/c want to have a migration path, but only in 1 direction
+*** Arnaud: Should discuss in Zephyr Architecture meeting & decision addressed in Zephyr first
+*** Iulia: Right now Zephyr is in release mode, so everyone is focused in bugfix
+*** Andrew: Maybe can ask the IPM subsystem maintainer what their deprecation schedule is
+*** Iulia: Will have to check if IPM maintainer is responsive & if not, will talk to Carles or Anas to find out IPM deprecation schedule
+*** Arnaud: If STM32 is only one remaining that's blocked then will have to move it to mailbox, but if more then will be more complex
+* Zephyr
+** Arnaud updated with latest OpenAMP libraries release
+** Iulia tested on NXP boards & works
+** Should be in next Zephyr release in a couple weeks
+** Arnaud will merge the libmetal & open-amp module & update the Zephyr PR so that it's ready for merge
+* Individual updates
+** Tanmay working on latest system-reference & will create PR soon with fixes that is tested w/ latest library.  FreeRTOS is working there on AMD-Xilinx platforms.  
+** Tanmay working on making metal-log framework standard in demos.  Today, Xilinx-specific API is being used, so standardizing to metal-log API & will create PR for this as well.  Not required, but nice to have in 2025.10
+
+
 = 2025-10-22 =
 
 == Attended ==
