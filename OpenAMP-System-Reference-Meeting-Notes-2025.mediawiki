@@ -1,3 +1,57 @@
+= 2025-11-19 =
+
+== Attended ==
+* Tanmay, Andrew, Ed, Iulia, Nathalie, Bill, Arnaud
+
+== Agenda ==
+* 2025.10 release topics
+* Dec 3 meeting
+* Recent PRs
+* Zephyr topics
+* Docs topics
+* Individual status
+
+== Decisions/conclusions ==
+* Leave Dec 3 in calendar.  Arnaud can lead & Tanmay can be Zoom host.  If no topics, then Arnaud can notify folks by email/discord closer to the date.
+* With upstream Zephyr upstream support for STM32 MP25, OK to make PR for System Reference (even while Linux upstream is outstanding)
+
+== Action items ==
+* Arnaud will propose closer to the date if keep or cancel Dec 3 meeting based on # topics for discussion
+* Arnaud will tag 2025.10 System Reference & docs release when it's time
+* Arnaud will submit PR for STM32 MP25 to openamp-system-reference
+* All interested: Participate in IPM -> MBOX discussion on Zephyr GitHub https://github.com/zephyrproject-rtos/zephyr/discussions/99529
+* All: Think of your OpenAMP documentation priorities & bring to Dec 17 meeting
+* Nathalie: Put documentation initiatives prioritization on agenda for Dec 17 meeting
+
+== Notes ==
+* Dec 3rd: Keep or cancel? Let's keep it.  Arnaud can run it.  Tanmay will be available as secondary host.
+** Will discuss on Discord if want to cancel, closer to the date
+* https://github.com/OpenAMP/openamp-docs/milestone/1
+** All PRs in for 2025.10
+** 1 doc PR remains for 2026.04 release
+* https://github.com/OpenAMP/openamp-system-reference/milestone/1
+** Tanmay added 1 more PR & has to push an additional change
+* 2025.10 System Reference & docs release
+** Arnaud can tag 
+* Iulia started Mailbox & IPM discussion on Zephyr project.  Folks can go there to participate in the discussion
+** https://github.com/zephyrproject-rtos/zephyr/discussions/99529
+* https://github.com/OpenAMP/open-amp/pull/630
+** Arnaud closed it & notified the requestor to reopen if needed
+* Zephyr topics
+** Arnaud pushed PR for support for STM32 MP25 board w/ Cortex-A35.  Should push PR for openamp-system-reference w/ upstream Zephyr, before having upstream Linux that supports, or wait to also have Linux upstream support?
+*** Bill: Preference is full upstream support, but this moves us towards 64-bit preference.  If Linux will be upstream next release, then it's fine.
+*** Arnaud: Want to finish remoteproc TEE 
+*** Bill: AMD has some code that only works on their FreeRTOS or baremetal, so can get started with PR.  It's open enough to start.
+*** Arnaud will submit PR with metal layer
+* OpenAMP docs
+** Will notify Sipke for 2026
+** Will put on agenda for Dec 17 about priorities for docs improvement
+** Need to improve how to integrate OpenAMP & libmetal for new platforms -> a guide for that
+** If other folks have needs they've identified, would be good if they can bring their ideas
+* Individual updates
+** Tanmay: Working on system reference demos
+			
+
 = 2025-11-05 =
 
 == Attended ==
