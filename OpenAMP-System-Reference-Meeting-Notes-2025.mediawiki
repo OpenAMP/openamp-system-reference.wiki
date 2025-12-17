@@ -1,3 +1,110 @@
+= 2025-12-17 =
+
+== Attended ==
+* Tanmay, Arnaud, Bill, Nathalie
+
+== Agenda ==
+* Congratulations on 2025.10 System Reference release!
+* Recent PRs
+* Any Zephyr topics?
+* Compile OpenAMP docs improvement project wishlist
+* 2025 task tracker / individual updates
+* Happy holidays! Next meeting: January 14th, 2026
+
+== Decisions/conclusions ==
+* New rootfs with latest libraries for KV260?  Target February so that it's updated in April release
+* We don't use checkpatch review on CI PRs
+
+== Action items ==
+* Tanmay will provide baremetal binaries when Bill is ready to update rootfs with latest libraries for KV260
+* Tanmay to create GitHub issue as reminder to add some documentation to tell how to include the Xilinx libraries, build libmetal & extension (libmetal PR350)
+* Ben to convert System Reference PR83 & PR87 to Draft PRs so that we will know when it is ready for others to look at
+* Bill will add approval to open-amp PR672 so Arnaud can merge
+* Nathalie to file a GitHub issue as a reminder for Arnaud to look at the GitHub Actions to account for not using checkpatch review on CI PRs
+* Nathalie to file GitHub issue: Find way to get more free space on GitHub runners for the Zephyr build -> assign to Bill to look at after he's done w/ 2025 virtio stuff
+* Nathalie: Put on agenda for February:
+** Safety certification of libraries
+** System reference: Updating rootfs to include latest libraries for KV260
+
+== Notes ==
+* Congratulations on 2025.10 System Reference release!
+** Docs, system-reference up-to-date now
+** New rootfs with latest libraries for KV260?  Target February so that it's updated in April release
+*** Tanmay will provide baremetal binaries when Bill is ready to update rootfs with latest libraries for KV260
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/83
+**** To revisit this PR after demo works in 2026.1 release (March) b/c then will have tested all the latest libraries with this change
+**** Ben to convert System Reference PR83 to Draft PR so that we will know when it is ready for others to look at
+*** https://github.com/OpenAMP/openamp-system-reference/pull/87
+**** Builds on top of #82
+**** Approved by Ed
+**** Ben needs to do additional testing w/ latest upstream - unclear if the changes he made mean he tested & fixed stuff…
+**** Ben to convert this to Draft PR if it is not yet ready for review
+*** https://github.com/OpenAMP/openamp-system-reference/pull/89
+**** Arnaud approved
+**** Andrew responded to Ben’s question regarding CONFIG items, without which Ben gets errors & Ben to address
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/79
+**** Sipke to address changes requested by Andrew
+*** https://github.com/OpenAMP/openamp-docs/pull/80
+**** Arnaud approved
+**** Needs at least 1 more review
+**** Apply same to other OpenAMP repos?
+*** https://github.com/OpenAMP/openamp-docs/pull/81
+**** Discussion in progress between Arnaud & Sipke
+** https://github.com/OpenAMP/open-amp/pulls 
+*** https://github.com/OpenAMP/open-amp/pull/672
+**** Iulia approved, need 1 more
+**** GitHub actions seems to be hung in checkpatch - we don't use checkpatch review on CI PRs
+**** Bill will add approval to open-amp PR672 so Arnaud can merge
+**** Nathalie to file a GitHub issue as a reminder for Arnaud to look at the GitHub Actions to account for not using checkpatch review on CI PRs
+** https://github.com/OpenAMP/libmetal/pulls 
+*** https://github.com/OpenAMP/libmetal/pull/343
+**** Arnaud requested some actions from Dchordia
+*** https://github.com/OpenAMP/libmetal/pull/350
+**** In discussion between Arnaud & Tanmay. 
+**** Failing libmetal health check
+**** Arnaud needs to set up environment (cmake) to match Tanmay's, so that he can test
+**** Tanmay to create GitHub issue as reminder to add some documentation to tell how to include the Xilinx libraries, build libmetal & extension (libmetal PR350)
+***** Sipke would be good person to test it
+**** Do we have a way to build open-amp test to check communication between 2 processes? 
+***** Just Linux userspace implementation w/ process on filesystem for RPMsg communication
+***** TBD if QEMU could give solution
+**** Need a way to build remoteproc firmware with vendor-specific APIs
+*** https://github.com/OpenAMP/libmetal/pull/351
+**** Iulia approved.
+**** After Bill approves the equivalent open-amp one, Arnaud will merge both
+* Any Zephyr topics?
+** CI: Do we have space in the docker image b/c SDK takes space?
+*** https://github.com/OpenAMP/open-amp/blob/main/.github/workflows/continuous-integration.yml#L57
+*** Separated Zephyr out to its own job?  Not yet, to get around the space issue this time, Arnaud cleaned up the image just before running the build
+*** Base VM layer has all the tools & then we run a container in it, but the container only gets what free space the VM had
+*** We're using the generic GitHub runner image & the free tier, but running out of space.  One option: Could use a custom Ubuntu image to expand free disk space for Zephyr - would cost a small amt of $ per month (probably <$5)
+*** Nathalie to file GitHub issue: Find way to get more free space on GitHub runners for the Zephyr build -> assign to Bill to look at after he's done w/ 2025 virtio stuff
+* OpenAMP docs improvement project topics?
+** Arnaud created a wish list document.  Let's list everything we want, regardless of who would be the most appropriate author & then we can discuss priorities and availability
+** Documenting AMD System DT flow?
+*** With SDT, AMD can use all open source tools to generate BSP
+*** Rootfs should include the firmware that is built using SDT flow
+*** Baremetal firmware binaries build from Yocto: Can do that in a Xilinx full-stack way with EDF if Tanmay provides to Bill the target names to get the firmware images
+*** This would be an improvement to what we have now
+** Intro to virtio-msg work?
+*** Let's get to an aligned method using Zephyr before we put into docs
+*** STM32 board sample is generic but not aligned w/ current specification & kernel
+**** Could be interesting for split between libraries
+*** Might have another vendor interested in Zephyr as driver side w/ console, net & block
+*** Dan already pushed some code for driver side for virtio-mmio & would need updating before we fold it into the documentation
+*** Xilinx QEMU & Sapphire 5050A platforms work, but nothing on ZynqMP yet
+*** When we get Zephyr into the mix, would like to see it work on ZynqMP & Sapphire 5050A & STM32MP2
+*** ST: Linux part not upstream yet -> Target 1H2026.  
+* Next meeting: January 14th, 2026
+
+= 2025-12-03 =
+No notes?
+
 = 2025-11-19 =
 
 == Attended ==
