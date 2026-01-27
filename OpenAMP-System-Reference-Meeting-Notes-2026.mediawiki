@@ -1,3 +1,60 @@
 = 2026-01-14 =
 
+
 == Attended ==
+* Arnaud, Ed, Andrew, Ben, Nathalie, Bill, Dan
+
+== Agenda ==
+* Recent PRs
+* Any Zephyr topics? None.
+* OpenAMP docs improvement project topics
+* 2026 task tracker / individual updates
+
+== Action items ==
+* Nathalie to give Sipke heads up about entity change
+* Nathalie to dig up the old budget tally & send to Bill F
+* Dan will rephrase some of the tasks to reflect 2026 plan
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/83
+**** Has 2 approvals & can be merged
+*** https://github.com/OpenAMP/openamp-system-reference/pull/92
+**** Needs reviewers
+*** https://github.com/OpenAMP/openamp-system-reference/pull/93
+**** Needs reviewers
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/79
+**** Sipke to address small change requested by Ed & then need 1 more approver
+**** Andrew will add his approval to the PR
+*** https://github.com/OpenAMP/openamp-docs/pull/80
+**** Arnaud approved
+**** Needs at least 1 more review
+**** Apply same to other OpenAMP repos?
+*** https://github.com/OpenAMP/openamp-docs/pull/81
+**** Arnaud approved
+**** Needs at least 1 more review
+** https://github.com/OpenAMP/open-amp/pulls 
+*** https://github.com/OpenAMP/open-amp/pull/675
+**** Arnaud submitted for CI improvement
+**** Needs reviewer
+** https://github.com/OpenAMP/libmetal/pulls 
+*** https://github.com/OpenAMP/libmetal/pull/350
+**** Branch conflicts need to be resolved
+*** https://github.com/OpenAMP/libmetal/pull/354
+**** This is the 2025.10 version of PR350
+**** Arnaud will perform non regression tests before merging and add the v2025.10.1 tag
+**** Target: beginning of next week
+*** https://github.com/OpenAMP/libmetal/pull/355
+**** Needs reviewer
+* OpenAMP docs improvement project topics? 
+** Nathalie to give Sipke heads up about entity change
+** Nathalie to dig up the old budget tally & send to Bill F
+* 2026 task tracker / individual updates
+** Review 2025 Won’t Do & Deferred items to see if we should delete them
+** Dan's Won't Do items don't make sense any more w/ virtio-msg
+** Dan will rephrase some of the tasks to reflect 2026 plan
+
