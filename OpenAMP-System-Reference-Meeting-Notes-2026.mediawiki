@@ -1,5 +1,52 @@
-= 2026-01-14 =
+= 2026-01-28 =
 
+== Attended ==
+* Bill, Arnaud, Nathalie
+
+== Agenda ==
+* Recent PRs
+* Libmetal release 2025.10.1
+* OpenAMP docs improvement: contractor renewal is stuck in Linaro accounting.  Bill M & Bill F are following up.
+
+== Decisions/conclusions ==
+* Agreed w/ Arnaud's plan to only tag libmetal with 2025.10.1 and don't need to tag the other repos
+
+== Action items ==
+* Arnaud will check openamp-system-reference PR83 to see if OK to proceed with Ed's earlier approval or if want Ed to review the changes that came in after
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/83
+**** Arnaud will re-check it.  Ed approved, but it was before a bunch of updates.
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/80
+**** Arnaud approved
+**** @Ed Mooring, your review requested – thanks in advance!
+**** Discuss: Apply same to other OpenAMP repos?
+*** https://github.com/OpenAMP/openamp-docs/pull/81
+**** Arnaud approved
+**** Branch has conflicts that must be resolved
+**** Needs at least 1 more review
+*** PR82 is still in draft state
+** https://github.com/OpenAMP/open-amp/pulls 
+*** Only stale PRs remain
+** https://github.com/OpenAMP/libmetal/pulls 
+*** https://github.com/OpenAMP/libmetal/pull/350
+**** Xiaoxiang & Arnaud approved the changes
+**** Branch conflicts to be resolved by @Shah, Tanmay
+**** Backports 2025.10.1 change to main branch
+* Libmetal release 2025.10.1
+** Only tagged libmetal & not the other OpenAMP repos -> updated release notes to indicate 2025.10 other repos
+** Requested by Tanmay for compatibility w/ AMD
+* Any Zephyr topics? None
+* OpenAMP docs improvement project topics? Bill M & Bill F following up with Linaro accounting on processing contractor renewal.
+* 2026 task tracker / individual updates
+
+
+= 2026-01-14 =
 
 == Attended ==
 * Arnaud, Ed, Andrew, Ben, Nathalie, Bill, Dan
@@ -11,7 +58,7 @@
 * 2026 task tracker / individual updates
 
 == Action items ==
-* Nathalie to give Sipke heads up about entity change
+* [DONE] Nathalie to give Sipke heads up about entity change
 * Nathalie to dig up the old budget tally & send to Bill F
 * Dan will rephrase some of the tasks to reflect 2026 plan
 
