@@ -1,3 +1,70 @@
+= 2026-02-11 =
+
+== Attended ==
+* Arnaud, Ed, Tanmay, Nathalie, Ben
+
+== Agenda ==
+* RPMsg IOCTL access without root permissions from Linux userspace - Openamp-system-reference - lists…
+* Recent PRs
+* OpenAMP docs improvement project topics
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* Continue RPMsg IOCTL access discussion with more folks
+* Let's use shell block in documentation for other OpenAMP repos to make reproducing easier for reader
+
+== Action items ==
+* Tanmay to look into the Linux kernel patch for -1 -> Linux allocate next endpoint & see if makes sense to try to upstream it
+* Nathalie: Put RPMsg IOCTL access topic on agenda for next meeting, since we have folks OOO, unless resolved on mailing list
+* Tanmay to ping Arnaud when ready for him to review system reference PR94
+* Arnaud can create ticket for Sipke to work on making shell block change in other OpenAMP repos
+* Ed & Tanmay to review the outstanding docs PRs
+
+== Notes ==
+* Tanmay: [https://lists.openampproject.org/archives/list/openamp-system-reference@lists.openampproject.org/thread/FGTTIHP5K3FX4BY5RTT6LNENAAARJFIU/ RPMsg IOCTL access without root permissions from Linux userspace - Openamp-system-reference - lists]
+** Is there way for RPMsg apps in user mode.  Today, using sysfs -> needs root privileges, which is not secure
+** Should we have rules for how RPMsg apps should access RPMsg devices?
+** Arnaud: ST solved by adding subgroup w/ privilege associated w/ the group.  Agree, should document rules somewhere
+** Tanmay: Still requires a user intervention.  Maybe could automate w/ udev & just pass in device node.  Working on a script & need to test it.  Can create udev rule for channel, which will use RPMsg utilities to create RPMsg devices & use device in user mode w/o root privileges.  Each vendor may want to do differently, but should document set of rules for secure way.
+** Arnaud: Will also be true for /dev/rpmsg* devices
+** Tanmay: IOCTL doesn't give us file descriptor today, but don’t know which device was actually created.  Saw patch to Linux kernel that might be relevant to us - if we could execute IOCTL, could solve problem.  Then user doesn't have to worry about which device was created.  W/ many devices, hard to know which to use to talk to a particular endpoint.  Tanmay using static endpoint w/ fixed address. Use name, start & end to find device.
+** Arnaud: Should associate name to your endpoint device address when you create it
+** Tanmay: Not allocating next endpoint, getting -1
+** Arnaud: Believe -1 should trigger name service announcement to remote device or else a bug… don't recall details
+** Tanmay: Shouldn't Linux kernel allocate next endpoint?
+** Arnaud: Limitation in Linux today - remote device should respond w/ address.  Patch not yet upstreamed.
+** Tanmay to look into the Linux kernel patch for -1 -> Linux allocate next endpoint & see if makes sense to try to upstream it
+** Nathalie: Put this on agenda for next meeting, since we have folks OOO, unless resolved on mailing list
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/94
+**** Tanmay gave 2 requirements to have in place before merging the PR to upstream repo
+**** Open question from Ben to Tanmay if something existing might meet requirement
+**** Tanmay believes existing doc is not enough, maybe can update the documentation
+**** Tanmay to ping Arnaud when ready for him to review system reference PR94
+** https://github.com/OpenAMP/openamp-demo/pulls
+*** No open PRs
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** https://github.com/OpenAMP/openamp-docs/pull/80
+**** Arnaud approved, need 1 more
+**** Discuss: Apply same to other OpenAMP repos?
+***** Using shell block makes it easier for someone to reproduce b/c removes the $ and user can just copy/paste
+***** Arnaud can create ticket for Sipke to work on making shell block change in other OpenAMP repos
+*** https://github.com/OpenAMP/openamp-docs/pull/81
+**** Arnaud approved, need 1 more
+**** Branch has conflicts that must be resolved
+*** PR82 is still in draft state
+** https://github.com/OpenAMP/open-amp/pulls 
+*** Only stale PRs remain
+** https://github.com/OpenAMP/libmetal/pulls 
+*** Only stale PRs remain
+* Any Zephyr topics? No
+* OpenAMP docs improvement project topics?
+** Contractor renewal nearly complete
+* 2026 task tracker / individual updates
+** Tanmay: Also worked on libmetal refactor & the PRs are merged
+		
+
 = 2026-01-28 =
 
 == Attended ==
