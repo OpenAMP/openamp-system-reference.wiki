@@ -1,3 +1,26 @@
+= 2026-02-25 =
+
+== Attended ==
+* Ed, Arnaud, Bill, Dan, Nathalie
+
+== Agenda  ==
+* Recent PRs
+* 2026 task tracker / individual updates
+
+== Decisions/conclusions ==
+* OpenAMP has been pretty quiet for PR traffic recently. Let's decide Monday before next call if we should cancel that instance if there's not much activity.
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/openamp-system-reference/pull/94
+*** Tanmay hasn't had a chance yet to update the documentation & will ping Arnaud when ready for him to review
+** https://github.com/OpenAMP/openamp-docs/pulls
+*** PR82 is still in draft state
+*** We have docs contract renewed & Sipke has resumed work on the tasks
+* 2026 task tracker / individual updates
+** If anyone is going to Embedded World, the WindRiver booth will have a robot giving away chocolates :)
+* If not much activity next week, we might be able to skip next call.  Let's decide on the Monday before next call.
+
 = 2026-02-11 =
 
 == Attended ==
