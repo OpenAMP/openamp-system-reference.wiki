@@ -1,3 +1,76 @@
+= 2026-03-11 = 
+
+== Attended ==
+* Ben, Tanmay, Mark, Arnaud, Beleswar, Bill, Devarsh (TI)
+
+== Agenda ==
+* [https://lists.openampproject.org/archives/list/openamp-system-reference@lists.openampproject.org/thread/FGTTIHP5K3FX4BY5RTT6LNENAAARJFIU/ RPMsg IOCTL access without root permissions from Linux userspace]
+* Beleswar's questions about virtio-msg
+
+== Decisions/conclusions ==
+* udev rules sufficient for this scenario, don't need capabilities
+* RPMsg OK for abstracting registers, but use virtio-msg for pixel data
+
+== Action items ==
+* Tanmay to explore udev rules and group permissions further and email updates to list.
+** Prepopulate udev rules to automate device creation and permission settings.
+** Create a dedicated RPMsg group during package installation, with permissions ready for admin or distro to add users.
+* Beleswar and Devarsh
+** Adopt Virtio Message: For tasks involving data buffers and media/GPU interactions, prioritize Virtio Message.
+** RPMsg for Specific Use Cases: Utilize RPMsg for low-footprint IPC and register interface abstraction.
+** Collaborate on Standardization: TI to consider proposing extensions for standardized bus messages to address lifecycle event communication.
+** Explore Dynamic Discovery: Investigate Rob Herring's dynamic device tree approach for future device discovery enhancements.
+
+== Notes ==
+* [https://lists.openampproject.org/archives/list/openamp-system-reference@lists.openampproject.org/thread/FGTTIHP5K3FX4BY5RTT6LNENAAARJFIU/ RPMsg IOCTL access without root permissions from Linux userspace]
+** Tanmay's goal: Enable RPMsg communication without requiring root access for users, focusing on automating device permission changes and improving security.  Bad that root was used to run all the apps before.  All users being able to run apps is bad behavior too.  Let's demonstrate the good behavior where only users belonging to a certain group can.
+** udev Rules:
+*** Bill suggested using udev rules to automate device permission changes, eliminating the need for scripts.
+*** Tanmay reached a solution where udev rules would execute scripts to change device permissions.
+*** Bill emphasized that changing device permissions is a standard udev operation and recommended creating a user group for RPMsg access.
+** Group Permissions:
+*** Arnaud and Bill discussed managing access via user groups, similar to ST's approach.  ST has example in public code in Yocto layers.
+*** Bill and Mark agreed that groups are suitable for this.  
+*** Capabilities might be necessary for more complex scenarios (e.g. containers) but would be overkill for this situation.
+** Attach-Detach Flow:
+*** Tanmay expressed the need to avoid sudo access for attach-detach operations.
+*** Bill suggested kernel enforcement to prevent even root from stopping the remote processor.
+** Symlinks and Topology Information:
+*** Tanmay proposed using symlinks in udev rules to map RPMsg channels to devices, allowing apps to identify which symlink to open.
+**** Symlink to RPMsg char device in udev rule w/ RPMsg channel name & endpoints -> app would know which symlink to open & could achieve RPMsg comm
+*** Bill supported this idea, noting it as a common udev operation.
+* Standardization:
+** Tanmay to think through the approach and post updates to the discussion list.
+** In future, consider standardizing the approach across vendors, potentially integrating into meta-openamp.
+
+* Beleswar's questions:
+** We are having a few media use cases in TI where:
+*** A. The MCU core owns the entire display controller, and Linux provides the data for the video pipelines to MCU.
+*** B. The MCU core owns some of the video pipelines, and Linux owns the rest. In this case, MCU core has to announce which pipelines it controls, so Linux can assert the ownership of the rest dynamically.
+** Our initial thought was to introduce rpmsg-kms, but I am comparing it with virtio-msg here. I am wondering if virtio-msg can solve the following problems:
+# How do we handle communication of lifecycle events (suspend/resume/shutdown) across the processors? What if the MCU shuts down, how to we tear the virtio device in Linux?
+# What would be the way to discover devices dynamically in virtio-msg? In ST's demo for virtio-msg-i2c, the devices & bus were enlisted in the device tree, but we want to make the same Linux work with multiple firmwares which can handle variable display pipelines and/or assert ownership of the controller as well?
+# How do we handle the SoCs in which we have a single MCU which is doing other things also. Does it make sense for the firmware to implement a rpmsg implementation for IPC, and a separate virtio-msg implementation for device sharing where it could be done by just one?
+# Lastly, will OpenAMP have a virtio-msg implementation for firmware as well? (I see Arnaud's response going in this direction)
+* Discussion on Beleswar's questions:
+** Virtio Message vs. RPMsg:
+*** Preference for Virtio Message: Bill Mills emphasized the preference for using Virtio Message over RPMsg for media and GPU-related tasks to avoid reinventing the wheel.
+*** Lifecycle Events: Discussion on handling lifecycle events like suspend, resume, and shutdown. Virtio Message supports ungraceful hot plug and unplug, but graceful shutdown is not yet scoped out.
+*** Device Communication: Beleswar Padhi raised concerns about communicating device shutdowns from MCU to Linux. Bill Mills mentioned provisions exist but examples are not worked out.
+** Use Case A and B:
+*** Use Case A: Generic and vendor-independent, suitable for Virtio Message.
+*** Use Case B: Specific to TI's display controller, involves static partitioning and device management. Bill Mills suggested using RPMsg for abstracting register interfaces but not for media or GPU data transfer.
+** Dynamic Device Discovery:
+*** Device Tree Utilization: Bill Mills discussed using Device Tree for discovering buses and devices, with potential for dynamic discovery in future implementations.
+*** Resource tables were mentioned as a possible method for discovering buses, although examples are not yet available.
+*** Rob Herring's Dynamic Device Tree: Mentioned as an experimental solution for dynamic device discovery.
+*** [https://lpc.events/event/17/contributions/1421/ Rob's presentation from Linux Plumbers 2023]
+** Next Steps:
+*** Adopt Virtio Message: For tasks involving data buffers and media/GPU interactions, prioritize Virtio Message.
+*** RPMsg for Specific Use Cases: Utilize RPMsg for low-footprint IPC and register interface abstraction.
+*** Collaborate on Standardization: TI to consider proposing extensions for standardized bus messages to address lifecycle event communication.
+*** Explore Dynamic Discovery: Investigate Rob Herring's dynamic device tree approach for future device discovery enhancements.
+
 = 2026-02-25 =
 
 == Attended ==
