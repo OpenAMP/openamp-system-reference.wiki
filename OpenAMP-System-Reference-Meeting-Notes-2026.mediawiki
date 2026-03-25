@@ -1,3 +1,88 @@
+= 2026-03-25 = 
+
+== Attended ==
+* Tanmay, Ed, Arnaud, Tomas, Dan, Bill, Nathalie, Beleswar
+
+== Agenda ==
+* Tomas: greater uptake of System Devicetree via openamp-system-reference
+* April Feature Freeze
+* Zephyr topics
+* OpenAMP docs improvement project topics
+* 2026 task tracker / individual updates
+* EU CRA. 
+* Wishing Tomas a happy retirement
+
+== Decisions/conclusions ==
+* Open to exploring how to use System DT for ST, VxWorks, Zephyr
+* AMD welcomes feedback about System DT from other vendors as they try to use it
+* Zephyr rpmsg multiservice demo is broken for ZynqMP platform & might still be in next OpenAMP release
+* Let's push EU CRA topic out to when Stefano can join, since he has experience from Xen.  May 2025 Embedded Recipes talk by Greg KH was very relevant and https://www.bestpractices.dev/en badging checklists can help us assess how secure OpenAMP is
+
+== Action items ==
+* Stefano to ensure ZynqMP gets addressed eventually for SystemDT flow
+* Bill take a look at https://github.com/OpenAMP/openamp-system-reference/pull/101
+* Tanmay: Will adapt makefile to be able to specify udev install folder
+* Arnaud to update Zephyr for next OpenAMP release & notify system reference group to review the PRs
+* Bill to invite Daniel from NXP to OpenAMP Discord to see if he can help with testing on NXP for release
+* Nathalie to send meeting series for Daylight Savings
+
+== Notes ==
+* Tomas: greater uptake of System Devicetree via openamp-system-reference
+** System DT as one true source for configuration across multiple domains
+** AMD has fully integrated System DT into Yocto for next release
+** Very helpful for OpenAMP when you have things shared & can set up in 1 place and then it just flows through Yocto (or other infrastructure), so that each OS/system gets the info it needs
+** Not sure how accessible this could be for other systems, but think System Reference group could be a great way for getting this demonstrated in other architectures + give feedback about System DT to AMD
+** AMD OpenAMP team is now reporting into Stefano, who also owns virtualization
+* Arnaud: AMD can generate DT for Zephyr w/ OpenAMP multi-services project + Linux part?
+** Tomas: Yes, in our upcoming release, building Zephyr within Yocto rather than West + generating #defines for baremetal
+** Tanmay: For the platforms newer than ZynqMP
+** Tomas: Need to remind Stefano to ensure ZynqMP gets addressed eventually for SystemDT flow
+* Arnaud: Do we have example from AMD?  Could we use AI to adapt to other platforms by inputting vendor DT and see if could get out a system DT and infer the Lopper stuff ?
+* Tanmay: Had not introduced System DT example into System Reference until now because didn't have public database of System DT for different boards until now, and spec was still being worked out for different OS & targets.  So, now that this is public, will write up steps for using this whole flow for Baremetal & FreeRTOS to start.  Later hopefully for Zephyr & ZynqMP.  When the SystemDTs not public, would've had to use Xilinx-specific tools to generate.
+** Arnaud: Baremetal & FreeRTOS will be more tricky b/c more vendor-specific, but Zephyr has more common
+** Tomas: VxWorks can use DT (looks a little different), but could be interest to see if could get a VxWorks DT out of this b/c have lots of customers who use VxWorks.  Would be great to see this become a standard
+** Dan: Think we're aligned.  Been trying to find the right demo platform.
+** Tomas: 
+*** Stefano looking at how you define what's available for Xen / hypervisor
+*** Starting to look at how to use Lopper to do this
+*** Want this to be accessible & make other vendors successful to adopt System DT so it can become a true industry standard
+*** Feedback from other vendors would be great to make sure nothing is missing
+** Arnaud:
+*** ST has a tool similar to Lopper for generating the DT for MCU and MPU SoC
+** Tomas:
+*** Think it's important for the DT & System DT to be standard & OK to have different tools (analogy C language & different compilers)
+*** Think Bruce would love to have other companies participate in Lopper to make it more usable for other devices
+*** For our customers, one of the hardest things is getting the configuration right, so having 1 true source will significantly simplify how you use 
+* Nathalie: Next steps for SystemDT?
+** Tanmay + Ben will be working on it for System Reference
+** We can invite Bruce to the meeting if others want to get help with Lopper
+* April release feature freeze
+** Tanmay: Could Bill take a look at https://github.com/OpenAMP/openamp-system-reference/pull/101 
+*** Apps should be able to use without root privileges
+*** Yocto can take care of where to install the scripts & udev rules.  This is just an example
+*** Arnaud: Perhaps could have a make install that would install the binaries & udev?  
+*** Tanmay: Will adapt makefile to be able to specify udev install folder
+*** License: Use the SPDX identifier instead of copy/pasting the license text
+*** Not sure if will make it into April release, but will try (system reference has a bit longer than libmetal & open-amp) - system ref targets ~May
+* Bill: What is plan for Zephyr update for release?
+** Arnaud made the update last release b/c had to do it for non-regression tests.  Can do Zephyr update for upcoming release.  But am maintainer of openamp libmetal module, so will need help from reviewers.
+** Bill: Would be good to have cross-testing on NXP.  Should reach out to Daniel.
+** Arnaud will post to Discord when ready for review
+** Bill to invite Daniel to OpenAMP discord
+* Tanmay: Latest Zephyr: rpmsg multiservice demo is broken for ZynqMP platform since 4.2
+** Internal Zephyr team working on Cortex-R trying to add various drivers
+** Think it will be broken for next OpenAMP release
+** Build should work, but execution not working
+** Arnaud: Haven't tried on ST for a while, so don't know if working for ST
+* Let's push EU CRA topic out to when Stefano can join, since he has experience from Xen
+** Arnaud: 
+*** Greg KH recording was very interesting -> May have to manage Open Source Steward role 
+*** His presentation also mentions https://www.bestpractices.dev/en OpenSSF badging, which can be a good entry point, but takes work to make things better.  Would be good to evaluate before exposing the score to everyone, so we can gauge scope
+* Wishing Tomas a happy retirement
+** Thanks for championing the reboot as a Linaro Community Project in 2019
+** Tomas trying to set up OpenAMP to be more successful after his retirement b/c this area is super important but its value is underestimated by many
+
+
 = 2026-03-11 = 
 
 == Attended ==
