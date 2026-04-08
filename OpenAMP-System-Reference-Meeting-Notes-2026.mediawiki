@@ -1,3 +1,133 @@
+= 2026-04-08 =
+
+
+== Recording link  ==
+https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBruevGrJZUCYpS4g.k4Y-Dfz6fastv2f8 (Passcode: $y=%f6i&)
+
+== Attended ==
+*  Arnaud, Ben, Ed, Tanmay, Nathalie, Stefano, Bill
+
+== Agenda ==
+*  Tanmay: RPMsg Udev rules demo
+*  https://github.com/OpenAMP/openamp-system-reference/pull/94
+*  https://github.com/OpenAMP/openamp-system-reference/pull/102
+*  EU CRA
+*  https://github.com/OpenAMP/libmetal/pull/357
+
+== Decisions/conclusions ==
+*  Tanmay's udev rules demo is in the right direction & is going into examples area, so it can evolve over time
+*  OpenAMP needs to decide what we want our security policy to be & publish it so that people know how to report & what to expect when a vulnerability is reported.  It can be much simpler than what Xen has.
+
+== Action items ==
+*  Tanmay will think through how to solve the duplicate names in udev rules implementation
+*  Nathalie to review what Tomas presented last week on System DT & sync w/ Stefano
+*  (DONE) Ed to review https://github.com/OpenAMP/libmetal/pull/357
+
+== Notes ==
+*  Tanmay: RPMsg Udev rules demo
+** ''AI summary: ''
+*** ''RPMsg communication without root via UDEV automation ''
+**** ''Addresses the need for user‑space apps to communicate with remote processors without root''
+**** ''Uses UDEV rules to create RPMsg devices with user‑space permissions''
+**** ''Automatically runs scripts when RPMsg devices appear''
+**** ''Creates channel‑name–based symlinks so apps don’t need device details or sudo''
+*** ''Symlink design and configuration considerations Two symlinks are used to preserve device‑to‑channel mapping information''
+**** ''Bill suggested using the DT node name tied to virtio as a stable unique identifier''
+**** ''Avoids reliance on device creation order''
+**** ''Translation/configuration should live in a user‑tweakable location (e.g., /etc, not binaries)''
+*** ''Handling duplicate names and unnamed static endpoints ''
+**** ''Duplicate channel names and unnamed endpoints were identified as open issues''
+**** ''Options discussed: device‑name–based naming or a placeholder like “None”''
+**** ''Tanmay agreed to further explore solutions''
+**** ''Vendor‑specific rules may vary, but common scripts should be shared''
+**** ''Providing examples lets downstream users customize as needed''
+** Udev rules set up to execute scripts for various cases
+** Symlinks set up for endpoints
+** Autoboot feature: All the devices will be set up automatically under /dev & apps set up w/ channels for user who is part of rpmsg group & can do rw directly without needing sudo/root privileges
+** Need to know which channel is mapped to which device for removing devices
+** Arnaud: Why do you have to symlink?
+*** Tanmay:
+**** If destroy current RPMsg EP device rpmsg0, have to unlink the symlink as well
+**** How to know this symlink is mapped to a given RPMsg device?  Udev event will be generated after all the info is gone -> have another symlink that keeps the device info available
+*** Bill: Could use readlink to access the text of the symlink, might be cleaner
+** Bill: Where does rpmsg-openamp-demo-channel name come from?
+*** Tanmay: Through a name service announcement of the remote processor
+** Bill: What if 2 announce same name?
+*** Tanmay: Wanted to discuss.  User must enforce unique channel names.  Also, "." used to separate channel name vs. endpoint, but name string can't use "."
+*** Bill: if they're always there, you can take the last 2 dots & middle dots in the name don't matter. Can parse.
+** Bill: This is great work & has been on to-do list for years
+** Bill: Since we're creating symlinks anyway - would prefer if called rpmsg-openamp-demo-channel-1 or similar.  Or, could map/give translation table.
+** Tanmay: How does app know which one to communicate to?
+*** Bill: Usually, if you have 2 R5s you are assigning different tasks to each R5.  This adds more info.  You could also do *.unique-channel-name, but having actual device name would be better
+** Tanmay: If RPMsg0 device is already available, kernel will keep incrementing # for next devices.  What if we pre-pend channel number
+*** Bill: But, won't give you physical topology.
+** Bill: You can cat the remoteproc0/name to get the DT info
+*** Ben: Reads part of the reg & could have duplicate?
+*** Bill: DT spec requires unique stuff after the @
+*** Arnaud: Create name that is DT-dependent, so app must know address
+*** Bill: could have a translator script under udev rules that could accommodate different DTs that map to R50
+** Bill: Don't want non-binaries in /usr/bin -> either in etc or /usr/share
+*** User-tweakable custom configuration file -> better to put in etc
+** Arnaud: for /dev/rpmsg0, 1 can create static endpoint w/ source & destination, but not necessary to provide a channel name (you'd have to check) - suggest to try experiment
+*** Bill: What placeholder name to use when creating symlink?
+*** Tanmay: Suggest to use device name
+*** Arnaud: Or not create symlink b/c no service name
+*** Bill: Or use "none"
+** Tanmay: Scripts can stay common, but rules may be vendor specific?
+*** Bill: Prefer to keep as much as possible common
+*** Arnaud: Can provide reference & see if ppl customize it
+*** Bill: Distros often just take the example & run with it
+** Tanmay will think through how to solve the duplicate names
+** This is a good way to go & is going into examples area, so it can evolve over time
+*  PR 94
+** Ben has updated the README
+** Tanmay will check & provide input & notify Arnaud when ready for review
+*  PR 102
+** Ben will work through GitHub discussion with Arnaud
+*  System DT
+** Nathalie to review what Tomas presented last week & sync w/ Stefano
+*  Stefano: EU CRA
+** ''AI summary''
+*** ''Limited EU CRA impact, but a security contact is needed''
+**** ''Open source projects like OpenAMP are largely exempt''
+**** ''Actionable item: establish a security contact (e.g., GitHub issues)''
+*** ''OpenAMP should publish a simple, transparent security policy''
+**** ''Define how vulnerabilities are reported and handled''
+**** ''Pre‑disclosure lists were rejected as overly complex''
+*** ''Further discussion required''
+**** ''Direction agreed, details to be finalized''
+**** ''Topic deferred to the next meeting''
+** Security updates need to be provided & applied in a timely matter
+** OSS projects typically have wide exceptions b/c we don't ship a product -> typically EU CRA applies to the deliverable that gets deployed
+** Does OpenAMP ship binaries?  System Reference only provides example reference binaries, so not much EU CRA would apply
+** Would need to have a security contact where ppl can report security vulnerabilities to
+*** In Board meeting, we had discussed having it in GitHub issues b/c no pre-disclosure requirement 
+** OSS project should have a security policy: Document in public: What steps will OpenAMP take (or not take) when security issue is reported?
+*** Do we keep it a secret?
+*** Do we pre-disclose it to anyone?
+*** When we have a fix, how does it get delivered?
+*** On which version, should we apply the fix?
+*** What is security-supported & what is not?  Not everything needs to be security supported
+*** Bandwidth is a challenge, so difficult to uphold commitments to turnaround time
+*** OpenAMP is a small code base, so expect not many vulnerabilities will be reported
+** Arnaud: Does Stefano have an example of security policy description?
+*** Stefano: https://xenproject.org/about/security-policy/ Xen is pretty sophisticated b/c has pre-disclosure list for large deployers to protect themselves against attackers. Pre-disclosure list takes extra work b/c also need to vet the pre-disclosure list members. Don’t think OpenAMP needs pre-disclosure list.
+*** Embargo means how long it's kept secret by the project before telling anyone
+**** Vulnerability researcher wants to resolve & publish as fast as possible
+**** Researcher can publish it on their own ahead of the embargo date & force Xen's timeline
+**** Would mean we need a security team reporting list
+**** Bill: Even if you don't have a disclosure list, you can work up your fix to the problem before it's made public
+**** Would have to be careful about public-viewable CI results for testing the fix
+** Arnaud: There is no pre-disclosure list common to all projects?
+*** Stefano: Closest is Linux distro security list
+** Ed: We don't even know who our customers are b/c OpenAMP is shipped with other things, so we are multiple levels of indirection away
+** Arnaud: Disclosure list could be the members?
+*** Stefano: Also need to decide in security policy if it is OK to disclose to rest of your company
+** Stefano: Transparency of the policy is more important than the actual decisions
+* April Feature Freeze
+** https://github.com/OpenAMP/libmetal/pull/357
+*** Ed will take a look this afternoon
+
 = 2026-03-25 = 
 
 == Attended ==
