@@ -1,5 +1,119 @@
-= 2026-04-08 =
+= 2026-04-15 =
 
+== Attended  ==
+*  Tanmay, Ben, Dan, Bill, Arnaud, Andrew, Ed, Nathalie
+
+== Agenda ==
+*  PRs
+*  OpenAMP April feature freeze & release
+
+== Decisions/conclusions ==
+*  System Reference PR 101: Make the /dev names for the links more usable with prefix instead of having 2 symlinks. Tanmay to start with this & later can pursue creating links w/ the remote proc name
+*  Udev rules are so you can provide defaults & end user can provide higher priority rule file that overrides the defaults
+*  OpenAMP issue 679: Let's see what Sunil comes back with
+*  OpenAMP granular cache management flags had been removed to simplify the code since we thought no one was using it.  TI had missed raising AM62 use case (big Arm + MCU).
+*  Let's default to Zephyr 4.4 in OpenAMP 2026 April release unless we hit issues in testing
+
+== Action items ==
+*  Tanmay will notify Mathieu in the cover letter of the patch relating to System Reference PR100 (vdev) that Linux setting status to 0 is violation of virtio spec
+*  https://github.com/OpenAMP/openamp-docs/pull/82
+** Tanmay will take a look
+*  https://github.com/OpenAMP/openamp-system-reference/pull/100
+** Andrew will take a look at this PR & comment from TI perspective
+*  https://github.com/OpenAMP/open-amp/pull/680
+** Tanmay will take a look
+*  Will send patch to add back the functionality that had been removed for cache management flag granularity in open-amp
+*  Tanmay to confirm which of Zephyr 4.3 or 4.2 has GIC safe config for R5 in split mode
+*  Arnaud will set Zephyr version to 4.4 for the stable testing
+*  Tanmay to file GitHub issue in System Reference & point to the patches that are needed for ZynqMP workaround for Zephyr demo
+* All: Ahead of next call, review OpenAMP security policy draft & add your comments for discussion https://docs.google.com/document/d/1GqSHksfcLO2WaTDUUWz8RuPM7al2Gid7SWFkbrGkTQI/edit?usp=sharing
+
+== Notes ==
+*  https://github.com/OpenAMP/openamp-system-reference/pull/102
+** Ben has to do a little more development before rebase
+*  https://github.com/OpenAMP/openamp-system-reference/pull/101
+** Tanmay has converted to draft for now
+** Think still need 2 symlinks b/c need to map device name w/ channel symlink
+** If used readlink, would have to go through all files in /dev to find which device the symlink is mapped to, unless there is a way to know the reverse direction
+** Arnaud: Not aware of way to do in opposite dir. Think have to parse to find link.
+** Bill: Was it in the first symlink?
+** Tanmay: In 1st but app is only supposed to use 2nd symlink, which only has channel name & not device name. When want to unlink, need to know which to unlink when device gets destroyed.  Would otherwise have to search
+** Bill: Doing readlink of rpmsg.* should not be too bad.  It should either start with rpmsg prefix or be in an rpmsg directory e.g. can't start it with /dev/tty or hd0
+** Arnaud: When you have a device removed, you can go through all the dev link & check if they are dead links & remove.
+** Bill: Think should only remove the ones that you created, not the ones that user created - may want to show as bad symlink until it comes back up again.
+** Bill: If it was rpmsg0 that is being removed, you remove all the ones pointing to rpmsg0
+** Tanmay: Becomes a standard?
+** Bill: De facto, good to have a good example & rules may get tweaked over time
+** Make the /dev names for the links more usable with prefix instead of having 2 symlinks
+** Arnaud: No generic way to do this
+*** Tanmay: Agree
+** Bill: Udev rules are so you can provide defaults & end user can provide higher priority rule file that overrides the defaults
+** Tanmay: Thought about having duplicate RPMsg link name w/ incremental number if link already available & let upper level protocol decide if link is correct for them or not. Apps can iterate over the links & decide if it is correct endpoint for them.  Don't care which core created the channel name.
+** Bill: Having a number if it's not unique is fine, wouldn't be giving unprivileged user enough info to differentiate which one they want b/c need more info from sysfs which you don't have access to.
+** Tanmay to start with this & later can pursue creating links w/ the remote proc name
+*  https://github.com/OpenAMP/openamp-system-reference/pull/100
+** Think hit another bug in Linux
+** Trying to do with remote is when see vdev status 0 from remote, we stop polling & recreate all the RPMsg channels
+** Use case: Repeat attach, detach. Attach to remote processor & supposed to work.
+** Linux supposed to set something in resource table & poll on vdev status until remote sets status to 0
+** Tanmay: Do we need to maintain backward compatibility with current behavior of Linux?
+*** Arnaud: It's a bug if Linux doesn't respect virtio spec, so don't need to maintain compatibility with bug
+** Arnaud: When you attach linux, you make a copy of the resource table, you start virtio & RPMsg, then after you detach, Linux will overwrite the resource table with the copy & contains status with 0 automatically. Virtio spec says driver should inform through the transport layer the device it wants to reset (detach mechanism) then device/coprocessor should put status to 0 and then ACK the detach.  Then Linux should cross check the status is 0 and overwrite resource table w/ copy
+** Bill: So upstream has no functional way to detach & reattach so nothing to preserve?
+** Arnaud: Linux is violating virtio spec b/c should not set status to 0
+** Tanmay: How are other vendors doing attach-detach-reattach? May break existing firmware?
+*** If new mechanism available, follow new mechanism
+*** If not available, then do what used to do (breaking the spec)
+** Arnaud: OpenAMP should not support the legacy behavior (bug) of Linux. Should discuss with Linux remoteproc maintainer & only consider it if they require us to implement that.
+** Tanmay will notify Mathieu in the cover letter of the patch relating to System Reference PR100 (vdev) that Linux setting status to 0 is violation of virtio spec
+** Tanmay: If we implement new mechanism, then existing firmware may break
+** Arnaud: ST uses attach & detach, but don't reattach when reboot Linux.  Cortex M boots first and shuts down last.
+** Tanmay: When we boot in sync is fine, but some systems can be configured to boot independently
+** Tanmay: When implement, do we need to load, reload clean resource table on detach?
+*** It's remote's responsibility when it sees the detach instruction from Linux it should reload clean resource table & set status to 0 
+** What happens to vring addresses across detach?  There could be 2 cases & believe the 2nd one is what happens:
+*** Resource table provides vring addresses
+*** Resource table has placeholder 0xFFF… and Linux populates the addresses
+** Andrew will take a look at this PR & comment from TI perspective
+*  https://github.com/OpenAMP/openamp-docs/pull/82
+** Tanmay will take a look
+*  https://github.com/OpenAMP/open-amp/pull/680
+** Tanmay will take a look
+*  https://github.com/OpenAMP/open-amp/issues/679
+** TI board -> Could Andrew help test it?
+** Did anyone test the driver side with cache?
+** Andrew: think should happen on any board but most don't enable cache
+*** Tanmay: Our baremetal & FreeRTOS demos use cache & we implemented the libmetal interfaces & that works so not sure if anything missing on OpenAMP software stack
+** Ben: Could MPU affect payload sending?
+*** Arnaud: Have not seen on Cortex-A side w/ MMU. Think is cache issue, not sure if in Zephyr or in OpenAMP itself
+** Tanmay: 
+*** Arnaud: There is one with MCU-MCU and no remoteproc virtio used & no cache managemetn for host part (rpmsg driver) so it's not tested yet
+** Andrew: Have been intending to add back the more granular cache management flags (were previously removed for some reason & were useful)
+*** Arnaud: Had removed to simplify b/c no one had said they needed it
+*** OpenAMP granular cache management flags had been removed to simplify the code since we thought no one was using it.  TI had missed raising AM62 use case (big Arm + MCU).  
+** Arnaud: Hypothesis: Coming from buffer (not vrings) but need someone to check
+** Andrew: We are trying to do Zephyr on big Arm core + libmetal + OpenAMP + caching, which is kind of unique.  Not sure if specific to us, or it's because this is the first time someone is trying this
+** Let's wait to see what Sunil replies
+*  Feature freeze at end of this week
+** Arnaud will do non-regression test in last week of April
+** Would like folks to test on their platforms
+*  What version of Zephyr for this release?
+** Arnaud will test with master
+** System Reference & OpenAMP docs will target to release May
+** Zephyr 4.4 got released today
+*** Today, the CI builds with master, so it is building with 4.4
+** Tanmay to confirm which of Zephyr 4.3 or 4.2 has GIC safe config for R5 in split mode
+** Zephyr has moved to April & Oct release cycle -> we probably will merge OpenAMP release just after Zephyr release so OpenAMP 2026.04 will be in Zephyr October release. Might be interesting to try latest Zephyr release unless we hit issues in testing.
+** Arnaud will set Zephyr version to 4.4 for the stable testing
+*  Tanmay: For ZynqMP we have a workaround for Zephyr demo & wondering if can have patch in OpenAMP staging. Tanmay will work with Ben to figure out if it's upstream.  
+** Tanmay to file GitHub issue in System Reference & point to the patches that are needed for ZynqMP workaround for Zephyr demo
+*  Next meeting: Discuss Arnaud's proposal for 1st draft of OpenAMP security policy 
+** OK to share draft document link on the mailing list b/c just allows for comment & not edit
+** https://docs.google.com/document/d/1GqSHksfcLO2WaTDUUWz8RuPM7al2Gid7SWFkbrGkTQI/edit?usp=sharing
+
+
+
+= 2026-04-08 =
 
 == Recording link  ==
 https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBruevGrJZUCYpS4g.k4Y-Dfz6fastv2f8 (Passcode: $y=%f6i&)
