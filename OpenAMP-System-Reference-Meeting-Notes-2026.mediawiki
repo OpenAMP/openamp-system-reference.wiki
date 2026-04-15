@@ -22,7 +22,7 @@
 ** Andrew will take a look at this PR & comment from TI perspective
 *  https://github.com/OpenAMP/open-amp/pull/680
 ** Tanmay will take a look
-*  Will send patch to add back the functionality that had been removed for cache management flag granularity in open-amp
+* Andrew: Will send patch to add back the functionality that had been removed for cache management flag granularity in open-amp
 *  Tanmay to confirm which of Zephyr 4.3 or 4.2 has GIC safe config for R5 in split mode
 *  Arnaud will set Zephyr version to 4.4 for the stable testing
 *  Tanmay to file GitHub issue in System Reference & point to the patches that are needed for ZynqMP workaround for Zephyr demo
@@ -132,9 +132,9 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 *  Tanmay's udev rules demo is in the right direction & is going into examples area, so it can evolve over time
 *  OpenAMP needs to decide what we want our security policy to be & publish it so that people know how to report & what to expect when a vulnerability is reported.  It can be much simpler than what Xen has.
 
-== Action items ==
-*  Tanmay will think through how to solve the duplicate names in udev rules implementation
-*  Nathalie to review what Tomas presented last week on System DT & sync w/ Stefano
+== Actions ==
+*  (DONE) Tanmay will think through how to solve the duplicate names in udev rules implementation
+*  (DONE) Nathalie to review what Tomas presented last week on System DT & sync w/ Stefano
 *  (DONE) Ed to review https://github.com/OpenAMP/libmetal/pull/357
 
 == Notes ==
@@ -267,8 +267,9 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 * Bill take a look at https://github.com/OpenAMP/openamp-system-reference/pull/101
 * Tanmay: Will adapt makefile to be able to specify udev install folder
 * Arnaud to update Zephyr for next OpenAMP release & notify system reference group to review the PRs
-* Bill to invite Daniel from NXP to OpenAMP Discord to see if he can help with testing on NXP for release
-* Nathalie to send meeting series for Daylight Savings
+* (OBSOLETE) Bill to invite Daniel from NXP to OpenAMP Discord to see if he can help with testing on NXP for release
+** Iulia will help with the testing for release for NXP
+* (DONE) Nathalie to send meeting series for Daylight Savings
 
 == Notes ==
 * Tomas: greater uptake of System Devicetree via openamp-system-reference
@@ -341,7 +342,7 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 * RPMsg OK for abstracting registers, but use virtio-msg for pixel data
 
 == Action items ==
-* Tanmay to explore udev rules and group permissions further and email updates to list.
+* (DONE) Tanmay to explore udev rules and group permissions further and email updates to list.
 ** Prepopulate udev rules to automate device creation and permission settings.
 ** Create a dedicated RPMsg group during package installation, with permissions ready for admin or distro to add users.
 * Beleswar and Devarsh
@@ -440,10 +441,10 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 
 == Action items ==
 * Tanmay to look into the Linux kernel patch for -1 -> Linux allocate next endpoint & see if makes sense to try to upstream it
-* Nathalie: Put RPMsg IOCTL access topic on agenda for next meeting, since we have folks OOO, unless resolved on mailing list
+* (DONE) Nathalie: Put RPMsg IOCTL access topic on agenda for next meeting, since we have folks OOO, unless resolved on mailing list
 * Tanmay to ping Arnaud when ready for him to review system reference PR94
 * Arnaud can create ticket for Sipke to work on making shell block change in other OpenAMP repos
-* Ed & Tanmay to review the outstanding docs PRs
+* (DONE) Ed & Tanmay to review the outstanding docs PRs
 
 == Notes ==
 * Tanmay: [https://lists.openampproject.org/archives/list/openamp-system-reference@lists.openampproject.org/thread/FGTTIHP5K3FX4BY5RTT6LNENAAARJFIU/ RPMsg IOCTL access without root permissions from Linux userspace - Openamp-system-reference - lists]
@@ -504,7 +505,7 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 * Agreed w/ Arnaud's plan to only tag libmetal with 2025.10.1 and don't need to tag the other repos
 
 == Action items ==
-* Arnaud will check openamp-system-reference PR83 to see if OK to proceed with Ed's earlier approval or if want Ed to review the changes that came in after
+* (DONE) Arnaud will check openamp-system-reference PR83 to see if OK to proceed with Ed's earlier approval or if want Ed to review the changes that came in after
 
 == Notes ==
 * Recent PRs
@@ -550,8 +551,8 @@ https://amd.zoom.us/rec/share/PRPutbHhmT9fahVwGjtKSg942F7pREAXkkmrXyvi_JnDSdxBru
 * 2026 task tracker / individual updates
 
 == Action items ==
-* [DONE] Nathalie to give Sipke heads up about entity change
-* Nathalie to dig up the old budget tally & send to Bill F
+* (DONE) Nathalie to give Sipke heads up about entity change
+* (DONE) Nathalie to dig up the old budget tally & send to Bill F
 * Dan will rephrase some of the tasks to reflect 2026 plan
 
 == Notes ==
