@@ -1,3 +1,88 @@
+= 2026-05-06 =
+
+
+== Attended ==
+*  Tanmay, Beleswar, Ed, Andrew, Ben, Nathalie, Bill, Arnaud, Dan
+
+== Agenda ==
+*  Open PRs
+*  Proposal for draft security policy
+
+== Decisions/conclusions ==
+*  [https://github.com/OpenAMP/openamp-system-reference/pull/101 System-reference PR 101] will not be in v2026.04 release
+*  [https://github.com/OpenAMP/openamp-system-reference/pull/102 System-reference PR 102] Should not add script if allowing use of UIO devices directly could happen through libmetal
+*  [https://github.com/OpenAMP/open-amp/pull/681 Open-amp PR 681] has agreement that should have this move to libmetal, which will provide stub if HW has no cache
+*  OpenAMP isn't currently resourced to be a Steward, but should publish a security policy that sets expectations.  Given how OpenAMP is consumed, secrecy & embargo period aren't necessary.
+
+== Action items ==
+*  Tanmay to update release notes regarding Zephyr demos on ZynqMP which may face issues due to code not yet upstream
+*  All: look for examples of other projects using GitHub "Security and quality" tab so we can understand how others are using it (https://github.com/OpenAMP/open-amp/security)
+*  Nathalie to draft a revision of security policy proposal based on our discussion & post it to a new tab in Arnaud's google doc
+*  Arnaud to grant Nathalie editor access to security policy draft google doc
+
+== Notes ==
+*  Arnaud has to test some of Andrew's patches before merging
+*  System Ref 94
+** Ben & Tanmay working on it
+*  Zephyr demos on ZynqMP may face some issues
+** Lot of stuff needs to get upstreamed still -> no urgency to merge
+** Can Tanmay use OpenAMP staging branch?  It hasn't been updated in a long time.  Will just update release notes.
+*  System reference 104 & 105 are urgent for reviews
+** Readthedocs build failed on apt-get update - Arnaud will try to restart it through a force update
+*  System reference 101 in draft
+** Arnaud will remove from v2026.04 release
+*  102
+** Ben has made the fixes in a local but wanted OK from Arnaud to remove the config from the Linux side
+** Ben will add to the PR & Arnaud can take a look
+** OpenAMP & System DT based on Lopper flow.  Linux side is different -> can query DT & use it to configure your app.  Would have a script that parses DT & uses that to generate a config, which simplifies Linux side app.
+*** Ben will add a commit to the PR
+*** Tanmay: Could allow use of UIO devices directly?  
+*** Ben: That's a 1st update for libmetal library
+*** Tanmay: Better to not add the script if it will go away
+*  Open-amp PR 681
+** Andrew: Has build time flag that ifdef's out all the cache maintenance operations.  Even if on coherent platform - lower level will NOP it out.  
+*** Think metal cache should have ifdefs & let libmetal decide -> move device specifics to libmetal
+** Tanmay: cache is optional HW & is the only one that is left out via compile time option -> enforces API on every developer or user who doesn't have cache HW.  UART is different than caceh maintenance. Libmetal lets youconfigure in app where the log will be diverted, so should still provide cache option.  OK to stub out & keep cache option.  If we remove the cache config from open-amp
+** Andrew: Cache operations are part of the API & if you don't have them, you stub them out & then compiler just removes them.
+** Bill: When we compile open-amp library, are we including a libmetal header that is platform specific anyway? IF so, then, there is not runtime penalty to stub out.
+** Arnaud: We have cache macros & dep on cmake config then may be empty or call libmetal cache API.  So you decide for open-amp library if you want to use cache or not.  
+*** Think Andrew's point is valid, it's HW configuration, so should be managed in libmetal b/c is HW adaptation layer.  Code removed by compiler if not at libmetal
+** Bill: Buy Andrew's argument, but not understanding why cmake becomes more complex w/ the patch?
+** Andrew: Ignore the patch - had some mind changing & now we debate if should remove them all.
+** Arnaud: Enable/disable cache in open-amp or move to libmetal?
+** Andrew: It's already in libmetal & if HW doesn't have it the stubs are already empty
+** Tanmay: We tried to introduce mailbox for similar reason in libmetal but it was rejected b/c probably belongs to the platform driver.  So why can't we move cache ops to platform driver?
+** Arnaud: You need cache coherence in middle of virtio management, so need some open-amp code.  Can't fully delegate to platform, need an API.
+** Tanmay: Only needs this if cache HW is there
+** Bill: You need to mark the place in the code where the cache operation should be.  If you don't have a cache, that becomes nothing at compile time.
+** Arnaud: Today, we have macro.  Could make it call libmetal API
+** Tanmay: If platform doesn't have cache, why do they need to provide stubs & current option doesn't work?
+** Bill: It's simpler if you define an API that does nothing on platforms that don't need it.  It's a platform concern, so should be defined by libmetal.
+** Arnaud: Same functionality in fact.  But downside is that some impact in Zephyr build chain.
+** Andrew: We'd have to go through deprecation process
+** Arnaud: Today works in open-amp but would be cleaner to have it in libmetal
+** Bill: All these PRs are 2026.10?
+*** Arnaud: Yes. Will be in 2027.04 Zephyr release & may impact NuttX too
+** Arnaud: Include done by open-amp in cache.h
+*** Tanmay: OK, then agree.  Libmetal is by default providing the stub. But still have to configure libmetal w/ dcache option. We are not completely removing the option & just moving it.  Wanted to give developers choice to turn on/off cache & by default provide stub
+*  Open-amp PR682 seems to be stuck
+** Arnaud has to test it
+* EU CRA
+**  Is it a reasonable assumption that OpenAMP be steward?
+*** Bill: Project is too small to take on Legal risk.  We should tell ppl that we have a process to address issues best-effort, otherwise the member fees have to go up.  OpenAMP TSC should com eup with stance on it.
+**  Arnaud: Is it possible for project to not be steward?
+*** Bill: Think possible
+**  Tanmay: Does safety certified = security supported?
+*** Bill & Ed: No
+**  Secrecy
+*** Nathalie: Bill had proposed during Board meeting that security issues filed in GitHub as issues. In the doc, posted a comment w/ link to another project that does that (i.e. not secret reporting)
+*** Ed: Long timelines for consumption, so no embargo period would make sense
+*** Arnaud: Likely consumer of OpenAMP would fix directly in their product & then might submit vulnerability report to OpenAMP
+**  GitHub has a way to publish security advisories -> need to look into that more
+*** All: look for examples of other projects using GitHub "Security and quality" tab so we can understand how others are using it (https://github.com/OpenAMP/open-amp/security)
+**  Nathalie to draft a revision of security policy proposal based on our discussion & post it to a new tab in Arnaud's google doc
+**  Arnaud to grant Nathalie editor access to security policy draft google doc
+
 = 2026-04-15 =
 
 == Attended  ==
