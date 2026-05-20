@@ -1,5 +1,90 @@
-= 2026-05-06 =
+= 2026-05-20 =
 
+== Attended ==
+* Ed, Nathalie, Ben, Arnaud, Tanmay, Bill
+
+== Agenda ==
+* 2026.04 release topics
+* Libmetal PR365
+* OpenAMP GitHub organization
+* Zephyr
+* Topics for next meeting
+
+== Decisions/conclusions ==
+* Arnaud will wait until end of week to tag system reference & openamp-docs for 2026.04 release
+* OK to do the release with or without https://github.com/OpenAMP/openamp-docs/pull/89 (let's see if Sipke weighs in on the PR)
+* Using GitHub release milestones is helpful to prioritize reviewer bandwidth
+
+== Action items ==
+* System reference PRs: Ed will look at 107 & 98 this afternoon.  Arnaud will review 98
+* Ben: Investigate feasibility of using symlinks for device lookup and document findings
+* Ben: Update the pull request with thoughts on incorporating the “UIO” bus type and fallback mechanism. Notify stakeholders (e.g., Tanmay, Bill, Arnaud) via Discord when ready
+* AMD: Consider potential reintroduction of VFIO support in libmetal
+* Arnaud: will clean up by closing out old release milestones
+* Folks who don't have a profile photo should upload some image to replace the default Github pixelated icon
+* All: Review v0.2 draft of OpenAMP security policy
+* Nathalie: Put on agenda for next call
+** Cmake build system in openamp & Libmetal library.  How can we get rid of it since demos no longer in those libraries.  Can we use cmake from system reference instead.
+** (smaller audience) Updating OpenAMP contributor & external collaborator lists
+** v0.2 draft of OpenAMP security policy
+
+== Notes ==
+* OpenAMP docs
+** Once Bill gets go-ahead, the project needs to be updated
+** Bill tested over the weekend
+** Ubuntu & Python update doesn’t seem to conflict w/ Sipke's changes
+** 22.04 will go out of maintenance next year, so jump to 26.04
+** Arnaud: Impact on open-amp & libmetal?
+** Bill: When release the documents, will build from the tags, which won't have this or the deletions -> should be OK.  OK to make this part of the 2026.04 release & can remove the unnecessary files in system reference & libmetal for next release, should not cause problems.  Will give 1 day to see if Sipke
+** Arnaud will wait until end of week to tag system reference & openamp-docs for 2026.04 release
+** PRs for maintenance branches of libraries are not yet handled correctly, the main procedure should work
+** OK to do the release with or without https://github.com/OpenAMP/openamp-docs/pull/89
+* System reference release
+** Tanmay would like to wait to tag until end of week b/c have some PRs would like to put in (107 and 98)
+*** Ed will look at 107 & 98 this afternoon.  Arnaud will review 98
+*** 98 fixes some compiler warnings. Tanmay addressed the requested changes.
+*** Arnaud tagged both for the release
+* Libmetal PR365
+** Key points: 
+*** Current workflow issues: 
+**** Libmetal currently uses platform devices, which are not scalable and lack control over naming
+**** UIO devices (created by Linux) provide a more standard, platform-agnostic approach
+**** Existing workflow traverses platform devices and binds to UIO, which is fragile and assumes UIO is enabled
+*** Proposed improvements: 
+**** Transition to using UIO device names defined via Linux device tree (DT) properties for improved scalability and consistency
+**** Introduce a “UIO” bus type in libmetal to distinguish device types by bus name (e.g., UIO, VFIO, platform)
+**** Maintain backward compatibility by keeping the platform device workflow as a fallback
+*** Symlink exploration: 
+**** Symlinks may help map UIO devices to user-friendly names, but require further investigation
+**** Could reduce complexity in libmetal, though some library changes may still be needed
+*** Future considerations: 
+**** VFIO (previously removed from libmetal) may be more relevant for PCIe device support
+**** Kernel maintainers prefer VFIO over UIO due to extensibility and security considerations
+** Key takeaways: 
+*** Using UIO device names via DT properties simplifies device management and aligns with Linux standards
+*** Introducing a “UIO” bus type enables extensibility, including potential future VFIO support
+*** Backward compatibility with platform devices is important to avoid disrupting existing workflows
+** Action items: 
+*** Investigate feasibility of using symlinks for device lookup and document findings
+*** Update the pull request to incorporate the “UIO” bus type and fallback mechanism
+*** Notify stakeholders (e.g., Tanmay, Bill, Arnaud) via Discord to review the updated pull request
+*** Explore potential reintroduction of VFIO support in libmetal
+* Any other release topics?
+** Using GitHub release milestones is helpful to prioritize reviewer bandwidth
+** Arnaud will clean up by closing out old release milestones
+* GitHub project maintenance: 
+** Will remove Tammy from contributor list since Siemens has changed focus & her role changed.
+** Will see if can add Sipke as external collaborator.
+** Can review at end of next call w/ smaller audience
+* Zephyr
+** Arnaud got help w/ review of his PR via Discord ping.  Maintainer approved PR & Iulia merged it.  Release is merged in Zephyr.
+* Next meeting: 
+** Cmake build system in openamp & Libmetal library.  How can we get rid of it since demos no longer in those libraries.  Can we use cmake from system reference instead.
+** Nathalie put OpenAMP contributor bandwidth constraints into LLM for guidance + combined some content from v0.1 draft to come up with v0.2 draft of security policy
+
+
+
+= 2026-05-06 =
 
 == Attended ==
 *  Tanmay, Beleswar, Ed, Andrew, Ben, Nathalie, Bill, Arnaud, Dan
