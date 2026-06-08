@@ -1,3 +1,77 @@
+= 2026-06-03 =
+
+== Attended ==
+* Bill, Ben, Tanmay, Dan, Ed, Arnaud, Nathalie
+
+== Agenda ==
+* CMake Build System Structure and Platform-Specific Files
+* Meta-openamp PR
+* What is OpenAMP’s policy for AI generated code?
+
+== Decisions/conclusions ==
+* First step would be to remove vendor-specific cmake files from libmetal/openamp & move to system reference.  Then we can think about second step of making a generic example to build the libraries for CI test & maybe third step could be how to execute on-target.
+
+== Action items ==
+* Tanmay: Begin migration of AMD-specific CMake platform files from Libmetal to the OpenAMP System Reference.
+* Arnaud, Andrew, Beleswar: contribute ST & TI platform files (respectively) to system reference.
+* Bill, Mark: Review https://github.com/OpenAMP/meta-openamp/pull/52
+* All: Review Bill's upcoming PRs for compatibility with latest LTS and 2026.04 recipes
+* Tanmay, Nathalie: Continue discussion and policy development for AI-generated code on the OpenAMP TSC list
+* All: Review and provide feedback on porting guide documentation.
+
+== Notes  ==
+* CMake Build System Structure and Platform-Specific Files
+** Current Situation:
+*** Demos have been moved out of library repositories.
+*** There is a need to clarify how to handle CMake build system files, especially platform-specific configurations.
+*** Discussion on whether to remove CMake folders from library repositories and centralize them elsewhere.
+** Key Questions Raised:
+*** Should CMake build system files be referenced from the system or kept within each library?
+*** How to issue native CMake commands to build libraries and demos efficiently?
+*** Should platform-specific CMake option files be migrated to a central system reference repository?
+** Consensus and Recommendations - Templates and Reusability: 
+*** Generic Examples: 
+**** Generic CMake platform files (e.g., for Linux user space, generic GCC cross-compilation) should remain in the library repositories.
+**** These serve as templates and CI (Continuous Integration) test targets.
+*** Platform/Vendor-Specific Files: 
+**** Platform-specific files (e.g., for Microblaze, ZynqMP, STM32) should be moved to the OpenAMP System Reference repository.
+**** This approach avoids cluttering the library with numerous vendor-specific files and provides a clear structure for users.
+**** Each vendor can contribute their own CMake files to the system reference.
+*** Build System Integration: 
+**** The build system should be able to search both the system reference and the library for configuration files, using the system reference first, then falling back to the library.
+**** This structure supports both upstream (open-source) and downstream (vendor-customized) builds.
+*** First step would be to remove vendor-specific cmake files from libmetal/openamp & move to system reference.  Then we can think about second step of making a generic example to build the libraries for CI test & maybe third step could be how to execute on-target.
+* Handling of Build System Dependencies and Yocto Integration
+** https://github.com/OpenAMP/meta-openamp/pull/52
+*** Ben pushed some internal commits so we can get parity. Believe Xilinx uses scarthgap Yocto branch
+*** Bill: PR is probably OK. We have more work to do
+**** Another LTS has published since.
+**** We should also be testing with OpenAMP 2026.04 (if using 2025.04 then your config needs to pin that)
+*** Ben: Internal nightly builds are not pulling from upstream meta-openamp, but we'd like to & this PR is delta for our latest setup.  We have some bbappend and some other layers and dynamic layer pickup to provide preferred version.
+*** Ben: In a few months, will send a PR to strip out the system DT workflow vendor-specific stuff in meta-openamp, which will clean up the vendor stuff for AMD Xilinx.  This is the first step for that.
+*** Bill: Will review meta-openamp PR52.  Will submit some PRs for compatibility with latest LTS and 2026.04 recipes & will need reviews from system reference participants
+** Dependency Management:
+*** Concerns about dependency loops when using OpenAMP System Reference as a central repository for build files.
+*** Solution: Use multiple checkouts or submodules in build recipes (e.g., Yocto), allowing libraries and demos to reference the necessary files without circular dependencies.
+** Yocto/Meta OpenAMP:
+*** Discussion on updating and maintaining Yocto recipes for OpenAMP and related libraries.
+*** Ensuring that internal builds track upstream changes and remain compatible with the latest LTS (Long-Term Support) releases.
+*** Plans to clean up vendor-specific content in Meta OpenAMP, especially for Xilinx/AMD, to streamline maintenance.
+* Policy and Concerns Regarding AI-Generated Code
+** Issue Raised:
+*** Should AI-generated code be accepted in OpenAMP and related projects?
+*** Legal concerns about the provenance of AI-generated code and compatibility with open-source licenses.
+** Current Practices and Suggestions:
+*** Some projects (e.g., Zephyr, Linux) require contributors to declare if code was AI-assisted and specify the model/version used.
+*** The DCO (Developer Certificate of Origin) must be signed by a human, even if AI was used.
+*** Policy suggestion: The contributor submitting the pull request is responsible for the code, regardless of AI assistance.
+*** Recommendation to discuss and formalize this policy at the TSC (Technical Steering Committee) level, leveraging practices from other open-source projects.
+* Documentation and Porting Guides
+** Ongoing Work: 
+*** Efforts to improve and review porting guides and documentation for OpenAMP.
+*** Request for community review and feedback on new documentation pull requests.
+*** Aim to clarify and streamline the process for porting OpenAMP to new platforms.
+
 = 2026-05-20 =
 
 == Attended ==
