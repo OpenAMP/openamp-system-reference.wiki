@@ -1,3 +1,92 @@
+= 2026-06-17 =
+
+== Attended ==
+* Nathalie, Iulia, Tanmay, Arnaud, Bill, Ed
+
+== Agenda ==
+* Iulia's role change
+* Security policy document review
+* CVE-2026-37540
+* Recent PRs
+
+== Decisions/conclusions ==
+* Security policy draft:
+** Security support limited to the next release; no backports to older releases
+** No embargo period maintained by OpenAMP; reporter's embargo can be
+respected within reason
+** Decision on public vs. private vulnerability reporting deferred pending further research
+** Addressed/discarded CVEs to be tracked in GitHub issues and documented in OpenAMP docs
+* CVE-2026-37540: elf loader code is dead code, never used on production hardware; severity score out of line with actual risk. Fix main branch, create GitHub issue documenting the response, no backport releases.
+* AI-generated code policy: follow Zephyr's approach — contributor discloses AI assistance & tools used; human submitting PR is responsible. Add as chapter in existing contribution guide.
+
+== Action items ==
+* Nathalie: Revised security policy document for review at next meeting
+* Nathalie: Bring security maintenance funding question to fall board meeting (alongside docs contractor discussion)
+* Nathalie: Research GitHub's security reporting mechanism (private advisory / submission)
+* Nathalie: Research reviewer assignment by group in GitHub
+* Nathalie: Draft AI-generated code policy text for contribution guide
+* Nathalie: Copy Divin Raj on system reference call notes re open-amp PR #684
+* Tanmay: Ask Ben to associate CVE-2026-37540 with open-amp PR #687
+* Arnaud: Create GitHub issue in OpenAMP referencing CVE-2026-37540, noting no impact on production hardware
+* Iulia: Review open-amp PR #684 and openamp-system-reference PR #106
+
+== Notes ==
+* Iulia's announcement
+** New role: NXP representative to Zephyr TSC and relevant working groups; more focused on Zephyr going forward
+** Will have a recurring conflict with this call; will continue to maintain NXP platforms in openamp-system-reference & review PRs of NXP interest when pinged
+** Tanmay: please review open-amp PR #684 (RPMsg buffer size config via VirtIO config space) — affects all vendors
+** Iulia: also has Zephyr remoteproc PR for OpenAMP on her to-do list: https://github.com/zephyrproject-rtos/zephyr/pull/105778
+
+* Security policy draft review
+** Document written assuming limited resources; goal is minimum viable compliance
+** SBOM: Arnaud noted SBOM generation belongs in downstream projects, not in OpenAMP itself. Remove that paragraph.
+** Security support scope: no resources to backport fixes; limit to next release
+** Vulnerability reporting:
+*** Iulia: Zephyr uses a security committee for private reports; CVE numbers & fix status published in GitHub issues for backport tracking, but not full exploit details
+*** Arnaud: private reporting requires designated people to manage the list
+*** Nathalie: couldn't find examples of projects doing fully public reporting
+*** Decision deferred; Nathalie to research GitHub private advisory mechanism & look for public reporting examples
+*** Question of funding a security function to go to fall board meeting
+** Embargo: OpenAMP does not maintain a predisclosure list, but can respect
+reporter's embargo, within reason
+** Disagreeing with CVE assessments: publish response in GitHub issues & docs
+
+* CVE-2026-37540 — OpenAMP Buffer Overflow Vulnerability
+** Flagged by external party; fix submitted as open-amp PR #687 (Ben)
+** Vulnerability is in the elf loader code in the OpenAMP library
+** Ed: code has been dead since at least 2019; only ever used for a demo on a Zynq (not ZynqMP); no production hardware has ever exercised it
+** Bill: severity score out of line; reproduction steps describe the elf loader in the kernel, not in the OpenAMP library; likely AI-detected, never reproduced on real hardware
+** Bill: also assumes attacker already has write access to lib firmware directory — at that point they can do almost anything anyway
+** Zephyr issue for reference: https://github.com/zephyrproject-rtos/zephyr/issues/109942
+** Action: fix main, Arnaud to open GitHub issue referencing CVE-2026-37540 with no-impact rationale, document in docs; no maintenance release
+
+* AI-generated code policy
+** Arnaud: consistent with what other open-source communities are doing; follow Zephyr's approach
+** Contributor discloses AI assistance & tools/model used; human submitting PR is responsible
+** Add as new chapter in existing contribution guide
+
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pulls
+*** https://github.com/OpenAMP/open-amp/pull/684
+**** RPMsg buffer size configuration via VirtIO config space (Tanmay)
+**** Tanmay: someone from ARM (Divin Raj) also expressed interest; Nathalie to copy on notes
+**** Iulia added as reviewer; Bill tried to add Andrew Davis but couldn't — may be a repo permissions issue
+**** Nathalie to research reviewer assignment by group
+*** https://github.com/OpenAMP/open-amp/pull/687
+**** elf loader fix for CVE-2026-37540 (Ben); under review
+**** Tanmay to ask Ben to associate CVE-2026-37540 with this PR
+** https://github.com/OpenAMP/openamp-system-reference/pulls
+*** https://github.com/OpenAMP/openamp-system-reference/pull/106
+**** Resource table modification for Xilinx platforms; companion to open-amp PR #684 (Tanmay)
+**** Iulia added as reviewer
+
+* Any Zephyr topics?
+** See https://github.com/zephyrproject-rtos/zephyr/pull/105778 (Zephyr remoteproc PR for OpenAMP, noted by Iulia)
+
+* OpenAMP docs improvement project topics?
+** Fall board meeting to include discussion of ongoing funding needs including docs
+
+
 = 2026-06-03 =
 
 == Attended ==
