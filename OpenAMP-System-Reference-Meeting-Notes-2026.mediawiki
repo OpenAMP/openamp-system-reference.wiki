@@ -12,8 +12,7 @@
 == Decisions/conclusions ==
 * Security policy draft:
 ** Security support limited to the next release; no backports to older releases
-** No embargo period maintained by OpenAMP; reporter's embargo can be
-respected within reason
+** No embargo period maintained by OpenAMP; reporter's embargo can be respected within reason
 ** Decision on public vs. private vulnerability reporting deferred pending further research
 ** Addressed/discarded CVEs to be tracked in GitHub issues and documented in OpenAMP docs
 * CVE-2026-37540: elf loader code is dead code, never used on production hardware; severity score out of line with actual risk. Fix main branch, create GitHub issue documenting the response, no backport releases.
@@ -31,7 +30,7 @@ respected within reason
 * Iulia: Review open-amp PR #684 and openamp-system-reference PR #106
 
 == Notes ==
-* Iulia's announcement
+* Iulia's role change
 ** New role: NXP representative to Zephyr TSC and relevant working groups; more focused on Zephyr going forward
 ** Will have a recurring conflict with this call; will continue to maintain NXP platforms in openamp-system-reference & review PRs of NXP interest when pinged
 ** Tanmay: please review open-amp PR #684 (RPMsg buffer size config via VirtIO config space) — affects all vendors
@@ -47,8 +46,7 @@ respected within reason
 *** Nathalie: couldn't find examples of projects doing fully public reporting
 *** Decision deferred; Nathalie to research GitHub private advisory mechanism & look for public reporting examples
 *** Question of funding a security function to go to fall board meeting
-** Embargo: OpenAMP does not maintain a predisclosure list, but can respect
-reporter's embargo, within reason
+** Embargo: OpenAMP does not maintain a predisclosure list, but can respect reporter's embargo, within reason
 ** Disagreeing with CVE assessments: publish response in GitHub issues & docs
 
 * CVE-2026-37540 — OpenAMP Buffer Overflow Vulnerability
