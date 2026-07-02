@@ -1,3 +1,80 @@
+= 2026-07-01 =
+
+== Attended ==
+* Andrew, Arnaud, Beleswar, Ben, Bill, Nathalie, Tanmay, Ed
+
+== Agenda ==
+* AI-generated code policy
+* open-amp PR #687
+* open-amp PR #684 — RPMsg buffer size config via VirtIO config space
+* system-reference PR #100
+* Security policy update
+
+== Decisions/conclusions ==
+* open-amp PR #687: Still should fix this code issue
+* open-amp PR #684: config space should be read-only on the device side (static, like the resource table); write config not appropriate for device role. Tanmay to rework; Linux-side patch to be decided first before finalizing OpenAMP side.
+* AI-generated code policy: Arnaud to send email to TSC steering committee; if no objection after review period (Nathalie to confirm duration per governance), policy is considered accepted. Will be added to contribution guide.
+* Security vulnerability reporting: use GitHub security advisory mechanism for intake (private), triage, and publishing responses. May disclose after 90 days if reporter goes silent. Arnaud to trial the mechanism on open-amp repo using CVE-2026-37540.
+
+== Action items ==
+* Tanmay: open-amp PR #684: confirm would work to have read instead of write for current use case & update accordingly.
+* Tanmay: system-reference PR #100: Implement both proposed Linux-side reset solutions and post patches to kernel mailing list (lore links to be shared for review)
+* Andrew, Beleswar: Review Linux-side patch associated with system-reference PR #100 
+* Arnaud: Send email to TSC steering committee proposing AI-generated code policy (assisted-by tags required)
+* Nathalie: Confirm review period per governance and let Arnaud know on Discord
+* Nathalie: Draft AI-generated code policy text for contribution guide
+* Nathalie: Look into how GitHub security advisory handles cases where a code bug is acknowledged but real-world security impact is disputed
+* Nathalie: Add language to security policy requiring reporters to disclose if AI tool was used to discover the issue
+* Arnaud: Trial GitHub security advisory mechanism on open-amp repo using CVE-2026-37540 as test case  (link to the GitHub documentation on how to do that is in the v0.3 draft in one of the comments)
+
+== Notes ==
+* AI-generated code policy
+** Arnaud already asked a recent contributor to add "assisted-by" tag; no response yet
+** Andrew: Zephyr has auto-stale/close for PRs with no response; may be worth considering
+** Arnaud: if contributor doesn't update, maintainer can apply the fix and add their own sign-off
+** Andrew: figure this falls under maintainer discretion; doesn't necessarily need formal TSC vote
+** Arnaud: will send email to TSC steering committee — if no objection in review period, will consider policy as accepted
+** Nathalie: will confirm review period per governance docs and notify Arnaud via Discord
+
+* https://github.com/OpenAMP/open-amp/pull/687
+** Ben: If not a valid security issue is this PR now moot?
+** Bill: No one is using the ELF loader, so not security issue severe like what the CVE claims.  But it is in the code, so should fix it.
+
+* https://github.com/OpenAMP/open-amp/pull/684
+** Arnaud: on the device side, config space should be static (read-only), not written at runtime — same model as resource table. Linux reads it before starting the co-processor; writing it after start is not appropriate.
+** API for write config is useful on the driver (main processor) side, not the device side
+** Tanmay: whether OpenAMP is device or driver is a compile-time choice; agrees write config should be gated or removed for device role
+** Arnaud: no need for extra compile-time check if it's internal API; just implement read in the ops and return error on write
+** Bill: in VirtIO Message, config space is not memory-mapped; read/write done through messages — orthogonal to this discussion
+** Consensus: don't use write config for this use case; Tanmay to rework PR
+** This PR only covers device side.  If were to implement driver side, that would be a new PR.
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/100
+** Problem: if Linux reboots uncontrolled (without detaching), remote doesn't know; VirtIO status not reset; on next Linux boot, no new RPMsg channels created because status field is non-zero
+** Current VirtIO reset just sets status to zero, but no notification sent to remote — remote never learns of the reset
+** Two proposed Linux-side solutions discussed:
+*** 1. Linux sets status to a unique non-zero value & notifies remote; remote completes reset cycle and sets status to zero — Linux polls for zero to confirm reset complete
+*** 2. Introduce a new transport-specific field (not status bit) to signal reset needed
+** Arnaud: a platform notification mechanism is needed regardless of topology; could have generic solution with per-platform customization via ops
+** Andrew, Beleswar: use case relevant for TI (low-power modes where graceful detach may not happen)
+** Consensus: finalize Linux-side approach first; OpenAMP side follows. Tanmay to post both solutions as kernel patches for review.
+
+* Cosmetic docs PR changes probably from someone using an AI bot
+** Potential that these can become non-valuable time sink
+** Let's see if the submitter acts on the feedback.  We have automation that will mark as stale
+
+* Security policy update
+** Nathalie: researched OpenSSF guide and GitHub security advisory guides; reviewed Greg Kroah-Hartman talk on maintainer responsibilities for CRA (links are at bottom of draft)
+** Finding: no projects do only public security reports - recommendation is to start reports as private; but for issues already public, OpenSSF recommends open community review to lower risk that fix has unintended consequences
+** GitHub security advisory mechanism covers: private intake, triage, publishing response (including "fix not planned" or "not a valid security issue"), and GitHub can issue a CVE number if one doesn't exist
+** Proposal: use GitHub security advisory as the intake mechanism; avoids manual management in GitHub issues & makes them easier to find
+** Bill: need ability to acknowledge a code bug while disputing the security severity assessment — Nathalie to check how advisory handles this
+** 90-day disclosure: Google uses 90 days according to the OpenSSF guide; Nathalie proposes OpenAMP may disclose after 90 days if reporter goes silent (not a commitment to act, just an option)
+** Arnaud: reasonable
+** Staging repos that are forks of upstream: security policy should direct reporters to the upstream project (e.g., Zephyr), not OpenAMP
+** Vulnerability report requirements section of policy write-up: reporter should indicate whether an AI tool was used to discover the issue, so reports can be taken with appropriate weight
+** Next step: Arnaud to trial GitHub security advisory on open-amp repo using CVE-2026-37540; if it works as expected, send revised policy to TSC for comment (link to the GitHub documentation on how to do that is in the v0.3 draft in one of the comments)
+
 = 2026-06-17 =
 
 == Attended ==
