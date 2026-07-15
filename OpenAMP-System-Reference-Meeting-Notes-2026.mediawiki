@@ -1,3 +1,132 @@
+= 2026-07-15 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Bill, Dan, Ed, Nathalie, Tanmay
+
+== Agenda ==
+* EU CRA: OpenAMP Security Policy — Arnaud's experiments with GitHub vulnerability report mechanism
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* 2026 task tracker / individual updates
+* (smaller audience) Updating OpenAMP contributor & external collaborator lists
+
+== Decisions/conclusions ==
+* open-amp PR #687 (ELF loader fix): ELF loader should not be deprecated — some contributors have submitted fixes for it, so it is likely still used. Fix should proceed; not urgent, target 2026.10 release. CVE severity believed to be overstated.
+* openamp-system-reference PR #100 (VirtIO reset): Tanmay to close this PR and open a new one when Linux kernel approach is finalized.
+* openamp-system-reference PR #111 (revert legacy resources): Tanmay recommends merging even if mc-cat-tty doesn't respond, as it only affects one platform (AMD-Xilinx ZynqMP R5).
+* meta-openamp PR #52: superseded by PR #53 (Bill's PR that includes Ben's commits plus additional changes)
+* GitHub security advisory mechanism: confirmed workable for OpenAMP. Nathalie & Arnaud to finalize policy document and Arnaud to enable the reporting mechanism once we have it. Bill to ask Zephyr's Dave to join next call to share how Zephyr manages security advisories.
+
+== Action items ==
+* Ben: Review meta-openamp PR #53; do test builds
+* Bill: Open meta-openamp PR for released library recipes from 2026.04
+* Bill: Ask Dave (Zephyr security lead) to join the next System Reference call to share how Zephyr manages security advisories
+* Tanmay: Close openamp-system-reference PR #100; open new one once Linux kernel reset mechanism is finalized
+* Tanmay: Review libmetal PR #365 in about a week
+* Tanmay: Address Iulia's comments on open-amp PR #684 / openamp-system-reference PR #106 once Linux kernel side is finalized
+* Tanmay: open-amp PR #684 — can review after next release
+* Arnaud: Add comment to openamp-system-reference PR #111 
+* Arnaud: Review current version of security policy document this week or early next week
+* Arnaud: Finalize and enable GitHub security advisory / vulnerability reporting on open-amp repo; publish security policy
+* Ben: Come back to open-amp PR #687 in a few weeks
+* Ben: Post update to openamp-system-reference PR #94 on status of system DT release to public
+* Nathalie: Review security policy document for any remaining open comments before publishing
+* Nathalie: Add guidance in security policy on how to file a vulnerability report properly
+* Nathalie: Schedule separate call for same slot next Wednesday July 22 for updating OpenAMP contributor & external collaborator lists (Arnaud, Bill)
+
+== Notes ==
+* https://github.com/OpenAMP/open-amp/pull/687
+** ELF loader fix for CVE-2026-37540 (Ben)
+** Ben: thought this was moot / being dropped
+** Bill: still a code issue — if someone were to use the ELF loader, it should be fixed; also, deleting it would require a deprecation process
+** Arnaud, Tanmay: some contributors have submitted fixes for the ELF loader before, so people are likely using it; should not deprecate
+** Ed: not urgent; original Zynq hardware that supported it is long obsolete; unlikely any active users, but fixing if we can is good
+** Arnaud: also a good practice run for GitHub security reports feature
+** Ben will come back to it in a few weeks; target: 2026.10 release
+
+* https://github.com/OpenAMP/open-amp/pull/684
+** RPMsg buffer size config via VirtIO config space (Tanmay)
+** Iulia reviewed it this morning; Tanmay will reply and address her comments
+** Tanmay: will push updates to this PR once Linux kernel side is finalized, to avoid going back and forth
+** Tanmay has sent latest revision to Linux kernel mailing list
+
+* https://github.com/OpenAMP/libmetal/pull/365
+** libmetal: improve Linux UIO-backed device open and test coverage (Ben)
+** Waiting for second review (Ed or Tanmay)
+** Tanmay: will take a look in about a week
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/111
+** Revert "legacy_apps: zynqmp_r5: restore initial resources" (Tanmay)
+** Needs reviewers assigned; mc-cat-tty to confirm it resolves issue #109
+** Tanmay: valid change regardless — will have to reintroduce these changes once VirtIO reset mechanism is decided anyway
+** Arnaud: concern about freeing resource table; will add comment after looking more closely
+** Tanmay: only affects ZynqMP R5 platform; recommends merging even if mc-cat-tty doesn't respond
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/110
+** Fix: avoid reuse of resource table between remote app activations (mc-cat-tty)
+** Waiting on author to address Tanmay's request for more detail in commit message
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/106
+** RPMsg buf size config via vdev config space (Tanmay)
+** Iulia reviewed; Tanmay will address comments once Linux kernel side is finalized
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/102
+** examples: libmetal: amd_rpu: Fix dynamic config setup (Ben)
+** Approved by Arnaud; waiting for second review (Ed or Tanmay)
+** Tanmay: will take a look
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/100
+** legacy_apps: xlnx: add API to poll apps on vdev status (Tanmay)
+** Discussion on backward compatibility:
+*** Current Linux kernel reset mechanism (write status to zero) exists upstream in kernel
+*** Bill: Linux kernel needs to handle both old and new firmware; kernel keeps the old mechanism
+*** Arnaud: since OpenAMP doesn't support it yet, better to skip the interim mechanism and implement only the final solution — avoids creating unnecessary legacy
+*** Bill: firmware built from Xilinx fork can continue working; kernel will handle both
+*** Consensus: Tanmay to close this PR; open new one once final mechanism is in Linux kernel
+
+* https://github.com/OpenAMP/openamp-system-reference/pull/94
+** examples: legacy_apps: xlnx: Remove xlnx_hw_to_bsp_irq() (Ben)
+** Still waiting on system DT release
+** Ben to check on status and post update to PR; system DT needs to be publicly accessible for anyone to follow the steps
+
+* https://github.com/OpenAMP/openamp-docs/pull/91
+** docs: use shell blocks for Docker commands (Wenjunyun123)
+** Waiting on contributor to add AI assistance tag to commit message
+
+* https://github.com/OpenAMP/openamp-docs/pull/90
+** Fix GitHub capitalization in README (Wenjunyun123)
+** Approved by Tanmay; Arnaud requested commit message improvements
+
+* https://github.com/OpenAMP/openamp-docs/pull/86
+** Improve the porting guide page (Sipke)
+** Changes requested by Arnaud; needs additional reviewers (Ed, Bill, Tanmay)
+** Arnaud: has proposed a direction but open to other opinions — others should feel free to propose alternatives in the PR
+
+* https://github.com/OpenAMP/meta-openamp/pull/52
+** AMD 26.1 updates (Ben)
+** Bill opened meta-openamp PR #53 which includes everything from Ben's PR #52 plus 2 additional branches to maintain scarthgap compatibility
+** Ben to do test builds on PR #53
+** Bill: also needs to open a separate PR for released library recipes from 2026.04
+
+* EU CRA: GitHub security advisory mechanism
+** Arnaud shared screen to walk through experiments with GitHub Security tab on open-amp repo
+** GitHub security advisory allows: adding security policy, enabling Dependabot alerts, creating draft advisories, managing a list of notified people, linking to fix PRs
+** GitHub did not automatically import the existing CVE-2026-37540 from external databases; Arnaud created a draft advisory manually, filling in information from the original CVE report
+** CVE severity fields (CVSS vector) can be modified; Bill noted the original assessment has errors (e.g., "privileges required: none" is incorrect — root is needed to write to /lib/firmware)
+** Arnaud: advisory can carry comments explaining why severity is considered lower than reported
+** Security advisory is per-repo, not per-org; Arnaud: policy will apply to open-amp and libmetal at minimum; openamp-system-reference is more demos/samples so may not need it
+** Bill: enabling these features for public repos appears to be free
+** Zephyr reference: Arnaud shared link to Zephyr's security vulnerability reporting documentation: https://github.com/zephyrproject-rtos/zephyr/blob/main/SECURITY.md (posted in chat)
+** Bill: will ask Dave (Zephyr security lead) to join next call to explain how Zephyr manages the process end-to-end
+** Next steps: Arnaud to review policy doc & finalize; Nathalie to add guidance on how to file a report; then publish policy and enable reporting
+
+* (smaller audience) Updating OpenAMP contributor & external collaborator lists
+** Kept running out of time on the System Reference call
+** Agreed to schedule a separate call: same time slot, Wednesday July 22
+** Nathalie to send invitation
+
+
 = 2026-07-01 =
 
 == Attended ==
