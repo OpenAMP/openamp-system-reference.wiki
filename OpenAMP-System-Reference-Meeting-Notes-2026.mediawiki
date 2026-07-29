@@ -1,3 +1,101 @@
+= 2026-07-29 =
+
+== Attended ==
+* Andrew, Arnaud, Bill, Ed, Nathalie, Tanmay
+
+== Agenda ==
+* EU CRA: OpenAMP Security Policy document
+* Recent PRs
+* [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing 2026 task tracker / individual updates]  
+* Meeting schedule during August
+
+== Decisions/conclusions ==
+* Security policy v0.4: ready to send to TSC for vote; Nathalie to include note asking board members who disagree with the minimal approach to volunteer engineering support for a more active approach
+* meta-openamp PR #53: Nathalie to try pinging Mark again; if no response by next call, Bill OK to merge based on Ben's test results
+* openamp-system-reference PR #86: Arnaud looking for non-ST perspective on porting guide, so we added Andrew, Tanmay & Iulia as reviewers
+* August meeting schedule: keep Aug 12 and Aug 26
+
+== Action items ==
+* Nathalie: Send security policy v0.4 to TSC for vote, with note about board members volunteering engineering support if they want a more active approach
+* Nathalie: Ping Mark Hatle on Slack re meta-openamp PR #53; if no response by next call, Bill will merge
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/102 openamp-system-reference PR #102] by next call (committed)
+* Tanmay: Review [https://github.com/OpenAMP/libmetal/pull/365 libmetal PR #365] (still pending)
+* Tanmay: [https://github.com/OpenAMP/openamp-system-reference/pull/94 openamp-system-reference PR #94] — review Ben's latest updates using public release artifacts
+* Andrew: Check on TI [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing task tracker] items (DDR support for R5 possibly done; confirm and update task tracker)
+* Bill: Open meta-openamp PR for released library recipes from 2026.04 (before Aug 20)
+* Ben: Fix CI build issue on [https://github.com/OpenAMP/open-amp/pull/687 open-amp PR #687]
+
+== Notes ==
+* EU CRA: OpenAMP Security Policy v0.4
+** Nathalie presented v0.4 incorporating feedback from previous meetings
+** Scope clarified: policy applies to specific repos (starting with open-amp and libmetal); other repos (demos, docs, system reference) would either point to upstream or state they are not security-supported
+*** Arnaud: looking for example of a "not security supported" policy from another repo to copy for system reference, documentation, etc.
+** Added: guidance linking to GitHub docs on how to privately report a vulnerability
+** Added: note that vulnerability reporting is subject to the Code of Conduct (based on Zephyr's documentation)
+** Nathalie: will include a note when sending to TSC that board members who disagree with the minimal approach should volunteer engineering support for a more active security posture
+** Target for publishing/enabling: late August / early September
+
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/687
+*** ELF loader fix for CVE-2026-37540 (Ben)
+*** Ben addressed Ed's and Arnaud's review requests; 2 failing CI checks remain (no merge base & build error with elf_loader.c)
+*** Ben needs to fix CI build issue before this can be merged
+** https://github.com/OpenAMP/open-amp/pull/684
+*** RPMsg buffer size config via VirtIO config space (Tanmay)
+*** Still waiting on Linux kernel side to be finalized; no change since last call
+** https://github.com/OpenAMP/libmetal/pull/365
+*** libmetal: improve Linux UIO-backed device open and test coverage (Ben)
+*** Tanmay still needs to review; committed to do so
+** https://github.com/OpenAMP/openamp-system-reference/pull/106
+*** RPMsg buf size config via vdev config space (Tanmay)
+*** Still waiting on Linux kernel side; Arnaud: we are close to something on the Linux side
+** https://github.com/OpenAMP/openamp-system-reference/pull/102
+*** examples: libmetal: amd_rpu: Fix dynamic config setup (Ben)
+*** Tanmay: will review by next call
+** https://github.com/OpenAMP/openamp-system-reference/pull/100
+*** Confirmed closed by Tanmay; decided not to upstream the current reset mechanism
+** https://github.com/OpenAMP/openamp-system-reference/pull/94
+*** examples: legacy_apps: xlnx: Remove xlnx_hw_to_bsp_irq() (Ben)
+*** Ben posted update using public release artifacts; Tanmay reviewed it and asked for documentation similar to https://openamp.readthedocs.io/en/v2025.04.0/lopper/demos/openamp/README.html — wants users to be able to generate artifacts on both sides and use them on a real board
+** https://github.com/OpenAMP/openamp-docs/pull/91
+*** docs: use shell blocks for Docker commands (Wenjunyun123)
+*** Still waiting on contributor to add AI assistance tag
+** https://github.com/OpenAMP/openamp-docs/pull/90
+*** Fix GitHub capitalization in README (Wenjunyun123)
+*** Still waiting on contributor to update commit message per Arnaud's request
+** https://github.com/OpenAMP/openamp-docs/pull/86
+*** Improve the porting guide page (Sipke)
+*** Sipke addressed Arnaud's change requests; needs review
+*** Arnaud: wants non-ST perspective — concerned the guidance may be too ST-oriented; would like TI, AMD, NXP reviewers
+*** Nathalie added reps from other HW vendors as reviewers during the call
+** https://github.com/OpenAMP/meta-openamp/pull/53
+*** Updates for wrynose w/ scarthgap compatibility (Bill)
+*** Approved by Ben (test builds done); waiting on Mark Hatle
+*** Bill: OK to merge based on Ben's results if Mark doesn't respond by next call
+*** Nathalie to ping Mark on Slack
+** Assisted-by tag PRs (merged today):
+*** https://github.com/OpenAMP/open-amp/pull/691 — README: clarify Assisted-by tag guidance for AI-assisted contributions (Arnaud); merged 2026-07-29
+*** https://github.com/OpenAMP/libmetal/pull/368 — README: clarify Assisted-by tag guidance for AI-assisted contributions (Arnaud); merged 2026-07-29
+*** Tanmay reviewed open-amp PR #691 during the call
+
+* 2026 task tracker / individual updates
+** Andrew (TI):
+*** DDR support for R5 upstream: upstreamed approximately 1-2 weeks ago; likely done. Pure upstream may now just work on TI platforms (AM64 and possibly others). Andrew to confirm and update task tracker.
+*** Bill: specifically AI64 was the reference platform; if it works there it should work for all TI platforms
+** Arnaud: no updates
+** Bill:
+*** meta-openamp recipes for 2026.04 released library versions: still to do; needs to be done before Aug 20 (for April release).
+** Tanmay:
+*** Linux kernel reset mechanism (item 4): on latest version 5; close to finalizing
+*** RPMsg support on U-Boot (item related): posted one version to U-Boot mailing list; AMD no longer needs it, so on hold
+*** Upstream patch for shared interrupt controller in split mode (item 11): solved by someone else in upstream Zephyr 4.3 or 4.4 with a special config option; no longer needs work from Tanmay
+*** openamp-system-reference PR #94 / lopper demo (item 15): updating README first, then documentation
+*** Attach on recovery (item 2): two implementation options were discussed with Mathieu; Tanmay to decide on one and send patch
+
+* Meeting schedule during August
+** Aug 12: keep
+** Aug 26: keep
+
 = 2026-07-15 =
 
 == Attended ==
