@@ -1,3 +1,79 @@
+= 2026-08-12 =
+
+== Attended ==
+* Ben, Bill, Nathalie, Tanmay
+
+== Agenda ==
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing 2026 task tracker / individual updates]
+* Congratulations to Bill!
+
+== Decisions/conclusions ==
+* Would be good to get new video on the OpenAMP channel & OpenAMP blog post updates
+
+== Action items ==
+* Bill: Merge [https://github.com/OpenAMP/meta-openamp/pull/53 meta-openamp PR #53]
+* Ben: Rebase [https://github.com/OpenAMP/open-amp/pull/687 open-amp PR #687] to fix last CI failure
+* Ben: Post Zephyr MPU PR link to OpenAMP Discord when submitted upstream
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/94 openamp-system-reference PR #94] latest updates from Ben
+* Tanmay: Review [https://github.com/OpenAMP/openamp-docs/pull/86 openamp-docs PR #86] (porting guide)
+* Tanmay: Reply to openamp-system-reference issue #112 commenter (wrong device tree suspected)
+* Tanmay: Prepare presentation outline on recent Remote Proc / AMD-Xilinx features; schedule for a future System Reference call
+
+== Notes ==
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/687
+*** ELF loader fix for CVE-2026-37540 (Ben)
+*** Ben submitted fixes to CI build issue; one failing check remains: "no merge base" — just needs a rebase
+*** Bill: that failure means other PRs have been merged and this one needs to be rebased; nothing deeper
+*** Ben confirmed rebase applies cleanly; will push
+** https://github.com/OpenAMP/libmetal/pull/365
+*** libmetal: improve Linux UIO-backed device open and test coverage (Ben)
+*** Arnaud and Tanmay both approved latest changes; Ben waiting for it to be merged, then will send a companion openamp-system-reference PR (was gated on this libmetal UIO update)
+** https://github.com/OpenAMP/openamp-system-reference/pull/114
+*** legacy_apps: zynqmp_r5: remove redundant helper file (Tanmay)
+*** Approved by Arnaud and Ben; ready to merge — waiting for Arnaud to return
+** https://github.com/OpenAMP/openamp-system-reference/pull/113
+*** legacy_apps: xlnx: remove duplicate defines (Tanmay)
+*** Approved by Arnaud and Ben; ready to merge — waiting for Arnaud to return
+*** Simple removal of duplicate defines; Tanmay: no complications expected
+** https://github.com/OpenAMP/openamp-system-reference/pull/94
+*** examples: legacy_apps: xlnx: Remove xlnx_hw_to_bsp_irq() (Ben)
+*** Ben posted latest changes based on Tanmay's feedback; Tanmay still needs to confirm
+** https://github.com/OpenAMP/openamp-docs/pull/86
+*** Improve the porting guide page (Sipke)
+*** Arnaud and Andrew submitted feedback; Tanmay to also review with AMD perspective
+** https://github.com/OpenAMP/meta-openamp/pull/53
+*** Updates for wrynose w/ scarthgap compatibility (Bill)
+*** Mark Hatle approved; Bill to merge
+* Any Zephyr topics?
+** Ben: working on Remote Proc load integration for AMD-Xilinx platforms
+*** For R5 demos to work, had to enable DCache and patch MPU to handle carve-outs with correct memory attributes
+*** Issue: Zephyr model assumes no region overlap; R5 V7 allows overlap, V8 (R52) does not — gets complex
+*** System DT work has been directly improving usability: power-of-2 accommodation, overlap accounting, V7/V8 considerations
+*** Ben posted MPU PR upstream; V2 to be submitted upstream soon (V2 currently posted downstream due to release constraints)
+*** Bill: R5 MPU handling is a known weak spot for any R5 platform on Zephyr; TI (Andrew, Beleswar) may have useful perspective since they also use R5 (V7)
+*** Nathalie: once posted upstream, Ben should drop a note on Discord — OpenAMP folks may be able to help review
+*** ATCM optimized for instruction, BTCM for data — standard assumption; Ben using TCM + OCM for vector table
+* 2026 task tracker / individual updates
+** Tanmay:
+*** Attach on recovery (task 22): patch already merged in Linux kernel — task is done
+*** Linux kernel reset mechanism (task 4): working on it; will send v6 soon
+** Bill:
+*** CI tweak (open-amp PR #694): waiting for Arnaud to return
+*** meta-openamp PR #53: to be merged (Mark approved)
+* Tanmay: presentation idea
+** Tanmay proposed preparing a presentation on recent Remote Proc features enabled for AMD-Xilinx platforms (recovery, attach-on-recovery, etc.) — features are working in upstream on other platforms but were not working on AMD Xilinx platforms until recently
+** Suggestion from Stefano: present at System Reference call first; if well-received, record a video for the OpenAMP YouTube channel
+** Nathalie: recommend preparing an outline for review first to avoid rework after recording
+** Bill: video channel and blog haven't been updated in a while; new content would be welcome
+** Tanmay: will let Nathalie know when ready to schedule a dry run of the presentation at the OpenAMP System Reference call; timeline uncertain due to current release workload
+* Congratulations to Bill on his upcoming retirement!
+** Bill: will remain active in OpenAMP and might attend some open source conferences as a hobbyist
+
+
 = 2026-07-29 =
 
 == Attended ==
