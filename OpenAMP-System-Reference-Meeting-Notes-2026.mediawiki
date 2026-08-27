@@ -1,3 +1,103 @@
+= 2026-08-26 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Nathalie, Tanmay
+
+== Agenda ==
+* Rescheduling next call
+* Recent PRs
+* Zephyr topics
+* [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing 2026 task tracker / individual updates]
+
+== Decisions/conclusions ==
+* openamp-system-reference PR #101 (udev rules): split into two — create a new PR for just the udev access rules (consensus reached); keep PR #101 for the symlink discussion
+* libmetal on AI64/R5 is now working upstream
+* DCache deprecation (libmetal build option): introduce option in libmetal first, then remove from OpenAMP; support both in parallel for one release. Tanmay to come up with a plan.
+* Meeting time: Nathalie will send updated invitation to shift next call to Tuesday
+
+== Action items ==
+* Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/115 openamp-system-reference PR #115]
+* Arnaud: Confirm whether [https://github.com/OpenAMP/openamp-system-reference/pull/117 openamp-system-reference PR #117] has impact on docs & open-amp CI
+* Tanmay: Create new PR for udev access rules only (splitting from [https://github.com/OpenAMP/openamp-system-reference/pull/101 openamp-system-reference PR #101])
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/94 openamp-system-reference PR #94] latest updates from Ben
+* Tanmay: Come up with plan for DCache build option deprecation (introduce in libmetal, remove from OpenAMP, support both in parallel for one release)
+* Tanmay: Send v8 of Linux kernel reset mechanism patch (task 4) based on Mathieu's review of v7
+* Andrew or Tanmay: Open PR to remove D-cache option from OpenAMP once libmetal option is in place
+* Nathalie: Check status of security policy and report back next call
+* Nathalie: (IN PROGRESS) Ping Mark Hatle on Slack re meta-openamp PR #51 (Bill proposed closing)
+* Nathalie: (DONE) Send updated meeting invitation to shift next call to Tuesday
+
+== Notes ==
+* Recent PRs
+** Merged today:
+*** https://github.com/OpenAMP/open-amp/pull/694 — CI: print disk freespace at start and end of each job (Bill)
+*** https://github.com/OpenAMP/libmetal/pull/365 — libmetal: improve Linux UIO-backed device open and test coverage (Ben)
+*** https://github.com/OpenAMP/openamp-system-reference/pull/114 — legacy_apps: zynqmp_r5: remove redundant helper file (Tanmay)
+*** https://github.com/OpenAMP/openamp-system-reference/pull/113 — legacy_apps: xlnx: remove duplicate defines (Tanmay)
+** https://github.com/OpenAMP/open-amp/pull/695
+*** Reviewers are now assigned
+** https://github.com/OpenAMP/open-amp/pull/687
+*** ELF loader fix for CVE-2026-37540 (Ben)
+*** Ben resolved the CI error
+** https://github.com/OpenAMP/open-amp/pull/684
+*** RPMsg buffer size config via VirtIO config space (Tanmay)
+*** Tanmay updated based on V7 on Linux side. A few small items to address in Mathieu's most recent feedback. open-amp reviewers can wait until Linux side is complete before reviewing.
+** https://github.com/OpenAMP/libmetal/pull/343
+*** Add QNX cross-compilation support (dchordia)
+*** Revived from stale; Elahav noted multiple correctness issues (virtual vs physical addresses, DMA buffer allocation); changes were previously requested by Arnaud; no HW available to test so it will need to pass build.
+** https://github.com/OpenAMP/openamp-system-reference/pull/117
+*** examples: linux: add 'rpmsg_' prefix to userspace app names (Tanmay)
+*** Arnaud noted there may be impact on docs and open-amp CI — yet to confirm; OK to push to next release if needed
+** https://github.com/OpenAMP/openamp-system-reference/pull/116
+*** legacy_apps: xlnx: move cmake required version only if built with vitis (Tanmay)
+*** Approved by Ben, waiting on Ed or Arnaud
+** https://github.com/OpenAMP/openamp-system-reference/pull/115
+*** RPMsg multi services upstream cleanup (Ben)
+*** Arnaud to review latest changes
+** https://github.com/OpenAMP/openamp-system-reference/pull/106
+*** RPMsg buf size config via vdev config space (Tanmay)
+*** Tanmay pushed additional changes; team to wait until Linux side is finalized before reviewing
+** https://github.com/OpenAMP/openamp-system-reference/pull/101
+*** examples: linux: add rpmsg udev rules and scripts (Tanmay)
+*** Tanmay gave context to Andrew: goal is to allow RPMsg access without root, using udev rules + symlinks
+*** Andrew: system integrator decides the rules; sounds reasonable; will provide feedback
+*** Arnaud: two separate concerns in this PR — (1) access rules (consensus reached) and (2) symlinks (still under discussion)
+*** Decision: Tanmay to create a new PR for just the udev access rules; keep PR #101 for the symlink discussion and its history
+** https://github.com/OpenAMP/openamp-system-reference/pull/94
+*** examples: legacy_apps: xlnx: Remove xlnx_hw_to_bsp_irq() (Ben)
+*** Tanmay to verify Ben's latest changes
+** https://github.com/OpenAMP/openamp-docs/pull/94
+*** Correct link to tightly coupled memory reference (Sipke)
+*** Reviewers assigned
+** https://github.com/OpenAMP/openamp-docs/pull/86
+*** Improve the porting guide page (Sipke)
+*** Iulia submitted feedback today, so have different HW vendors feedback; Pending Sipke's response.
+** https://github.com/OpenAMP/meta-openamp/pull/51
+*** add usrmerge insane skip rule to R5 firmware example (munsel)
+*** File no longer exists after AMD wrynose restructuring; Bill proposed closing
+*** Nathalie to ping Mark Hatle on Slack to confirm
+
+* Any Zephyr topics?
+** Tanmay: does the RPMsg multi-service example demo support attach (remote already running before Linux comes up)?
+** Arnaud: yes — demo waits for main processor to initialize VirtIO before continuing; should work
+** Arnaud posted link in chat to the specific line in the code where the demo waits for the main processor to initialize VirtIO: https://github.com/OpenAMP/openamp-system-reference/blob/main/examples/zephyr/rpmsg_multi_services/src/main_remote.c#L291
+** Tanmay: can pass custom linker script with resource table info via a Zephyr-specific option; understood
+
+* OpenAMP docs improvement project topics?
+** Security policy: Arnaud asked if it can be published now
+** Nathalie: needs to check current status; will report back
+
+* 2026 task tracker / individual updates
+** Andrew (TI):
+*** Libmetal on AI64/R5: working upstream with pure upstream Zephyr; mark task as done
+*** DCache option: discussed deprecation path with Tanmay and Arnaud (see Decisions/conclusions)
+** Arnaud: no updates
+** Tanmay:
+*** Linux kernel reset mechanism (task 4): sent v6 and v7; Mathieu reviewed v7 and provided comments; Arnaud will also review next revision; v8 to be sent
+*** All other items: no update
+
+
+
 = 2026-08-12 =
 
 == Attended ==
