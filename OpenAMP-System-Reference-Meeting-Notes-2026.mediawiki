@@ -1,3 +1,128 @@
+= 2026-09-08 =
+
+== Attended ==
+* Andrew, Arnaud, Ben, Bill, Ed, Nathalie, Tanmay
+
+== Agenda ==
+* EU CRA: OpenAMP Security Policy
+* Recent PRs
+* Any Zephyr topics?
+* OpenAMP docs improvement project topics?
+* [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing 2026 task tracker / individual updates]
+
+== Decisions/conclusions ==
+* open-amp PR #684 and openamp-system-reference PR #106: Linux side merged by Mathieu; both now ready for OpenAMP team review
+* open-amp PR #696: closed and split into 4 smaller PRs (#700, #701, #702, #703) per offline discussion with Arnaud
+* meta-openamp PR #51: Mark agreed to close; Bill will close it
+* OpenAMP website: Nathalie updated charter (new membership categories per board approval); Arnaud to review
+* Sipke contractor (Q4): ask Sipke to prepare a brief (~2 hour) proposal for Q4 work scope
+* OpenAMP RP call meeting link: Bill's Linaro Zoom account deactivated; two options being explored — get Tanmay an AMD Zoom license, or ask Mathieu to host. Bill to reach out to Mathieu.
+* Arnaud feedback for future large PRs: split into 3–5 commits to make review more manageable
+
+== Action items ==
+* Arnaud: Review [https://github.com/OpenAMP/open-amp/pull/684 open-amp PR #684] — ready after Tanmay rebases
+* Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119]
+* Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/106 openamp-system-reference PR #106] — Linux side now merged
+* Arnaud: Review [https://github.com/OpenAMP/website/pull/204 OpenAMP website PR #204] (new charter / membership categories)
+* Ed: Review [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119]
+* Tanmay: Rebase [https://github.com/OpenAMP/open-amp/pull/684 open-amp PR #684] then it will be ready for review
+* Tanmay: Review [https://github.com/OpenAMP/open-amp/pull/687 open-amp PR #687]
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119]
+* Tanmay: Review [https://github.com/OpenAMP/openamp-system-reference/pull/94 openamp-system-reference PR #94]
+* Tanmay: Split [https://github.com/OpenAMP/openamp-system-reference/pull/101 openamp-system-reference PR #101] — create new PR for udev access rules; keep PR #101 for symlink discussion
+* Bill: Close [https://github.com/OpenAMP/meta-openamp/pull/51 meta-openamp PR #51]
+* Bill: Reach out to Mathieu about hosting OpenAMP RP calls
+* (IN PROGRESS) Nathalie: Ask Sipke to prepare brief Q4 proposal (~2 hours of effort)
+* (DONE) Nathalie: Follow up with Tanmay re AMD Zoom license for RP call hosting
+* (DONE) Arnaud: Review [https://github.com/OpenAMP/open-amp/pull/697 open-amp PR #697] — confirm Sipke's changes address feedback
+* (DONE) Ben: Review [https://github.com/OpenAMP/libmetal/pull/370 libmetal PR #370]
+* (DONE) Nathalie: Follow up with Stefano re TSC vote on security policy
+
+== Notes ==
+* EU CRA: OpenAMP Security Policy — TSC vote
+** Security policy document sent to TSC voting members; waiting for votes
+** Arnaud: will handle ST vote (himself or Loic); offered to follow up
+** Bill: Linaro voting status unclear now that he's retired; will look into who will vote for Linaro
+** Nathalie: will follow up with Stefano after the call
+* Recent PRs
+** https://github.com/OpenAMP/open-amp/pull/698
+*** rpmsg: Fix macro parameter mismatch and dead bool return type (cshilwant)
+*** Approved by Arnaud and Andrew; Arnaud to merge (merged 2026-09-09)
+** https://github.com/OpenAMP/open-amp/pull/697
+*** Use shell blocks for readme (Sipke)
+*** Approved by cshilwant; Arnaud to confirm his feedback is addressed; Arnaud will review tomorrow (merged 2026-09-09)
+** https://github.com/OpenAMP/open-amp/pull/696
+*** Harden untrusted input handling (Ben)
+*** Arnaud: for future large PRs, please split into 3–5 commits — easier to review and avoids losing focus on later commits
+*** Closed per offline discussion with Arnaud; split into 4 new PRs: #700, #701, #702, #703
+** https://github.com/OpenAMP/open-amp/pull/695
+*** docs: clarify release_cb initialization requirement (atulakella)
+*** Approved by Arnaud; Ed's earlier approval is on old version — Ed to review final patch
+** https://github.com/OpenAMP/open-amp/pull/687
+*** ELF loader fix for CVE-2026-37540 (Ben)
+*** Approved by Arnaud (CamelCase checkpatch warning OK to ignore per Arnaud)
+*** Tanmay signed up as second reviewer
+** https://github.com/OpenAMP/open-amp/pull/684
+*** RPMsg buffer size config via VirtIO config space (Tanmay)
+*** Mathieu merged the Linux side; Tanmay to rebase, then ready for OpenAMP review
+*** Arnaud adding to review to-do list
+** https://github.com/OpenAMP/libmetal/pull/370
+*** linux: remove sudo escalation from probe_driver and fix CI test setup (cshilwant)
+*** Andrew approved; context: removes sudo/privilege escalation from library — kernel modules should be pre-loaded rather than probed by library; Ben to test against libmetal demo and review
+*** Arnaud adding Ben as reviewer during call
+** https://github.com/OpenAMP/libmetal/pull/369
+*** Use shell blocks for readme (Sipke)
+*** Arnaud assigned himself during call; similar to libmetal PR #370 equivalent in readme
+** https://github.com/OpenAMP/openamp-system-reference/pull/119
+*** UIO update (Ben)
+*** Arnaud: no time to review yet
+** https://github.com/OpenAMP/openamp-system-reference/pull/118
+*** Use shell blocks for readme (Sipke)
+*** Approved by Arnaud; simple formatting fix for copy-paste commands (same pattern as libmetal PR); needs second reviewer (Ed did it)
+** https://github.com/OpenAMP/openamp-system-reference/pull/106
+*** RPMsg buf size config via vdev config space (Tanmay)
+*** Mathieu merged the Linux side; ready for OpenAMP team to review
+** https://github.com/OpenAMP/openamp-system-reference/pull/101
+*** examples: linux: add rpmsg udev rules and scripts (Tanmay)
+*** Still WIP; Tanmay working on splitting — new PR for udev access rules, keep PR #101 for symlink discussion
+** https://github.com/OpenAMP/openamp-system-reference/pull/94
+*** examples: legacy_apps: xlnx: Remove xlnx_hw_to_bsp_irq() (Ben)
+*** Tanmay still needs to review the changes by Ben
+** https://github.com/OpenAMP/openamp-docs/pull/96
+*** Add sphinx_copybutton to provide copy button for code blocks on readthedocs (Sipke)
+*** Approved by Arnaud; simple; needs second reviewer (Ed or Tanmay)
+** https://github.com/OpenAMP/openamp-docs/pull/86
+*** Improve the porting guide page (Sipke)
+*** Have feedback from multiple HW vendors (Tanmay, Andrew, Iulia); waiting on Sipke's response
+*** Update: Since then, Arnaud requested a few more changes, Iulia approved & Sipke hit a build issue with the breathe extension that he will investigate
+** https://github.com/OpenAMP/meta-openamp/pull/51
+*** add usrmerge insane skip rule to R5 firmware example (munsel)
+*** Resolved by a recent merged PR; Mark agreed to close; Bill to close
+* OpenAMP website update
+** Nathalie updated website with new charter approved by board
+** New membership categories: "invited individual" and an associate tier (e.g. for Zephyr project to become an OpenAMP member)
+** Arnaud to review and approve the website PR
+* Any Zephyr topics?
+** Ben: getting reviews on Zephyr PRs (R52 MPU/TCM corner cases) can take a long time — is there a triage process?
+** Tanmay: there is a Discord channel for requesting reviews; will share link with Ben
+** Nathalie: if PRs are closely related to OpenAMP, post in the OpenAMP Dev Discord; for more general Zephyr PRs, use the channel Tanmay shared
+* OpenAMP docs improvement project topics?
+** End of Q3 approaching; decision needed on whether to renew Sipke's contract for Q4
+** Arnaud: check what documentation issues remain
+** Bill: ask Sipke to prepare a brief proposal (a couple of hours effort) for Q4 work scope
+** Nathalie: will ask Sipke to put together the proposal
+* 2026 task tracker / individual updates
+** Arnaud: no updates
+** Bill: no plans for OpenAMP work until late October
+** Tanmay:
+*** Linux kernel reset mechanism (task 4): Linux side patch merged; now working on OpenAMP side — task is "in progress" (covers both sides), not done
+* OpenAMP RP call — meeting link issue
+** Bill's Linaro Zoom account was deactivated on retirement; RP call meeting links are gone
+** Two options being explored:
+*** Tanmay hosts: would need AMD Zoom license (IT support ticket); Nathalie to look into how to set this up & relay to Tanmay
+*** Mathieu hosts: Bill to reach out to Mathieu to ask if he'd do it
+** RP calls have been running monthly (calendar invite has biweekly cadence with one cancellation per month)
+
 = 2026-08-26 =
 
 == Attended ==
