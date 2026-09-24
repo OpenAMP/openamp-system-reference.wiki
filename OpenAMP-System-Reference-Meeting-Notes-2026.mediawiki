@@ -1,3 +1,78 @@
+= 2026-09-23 =
+
+== Attended ==
+* Arnaud, Ben, Ed, Iulia, Nathalie, Tanmay
+
+== Agenda ==
+* OpenAMP meetings & topic distribution: how to handle Linux topics going forward without Mathieu at OpenAMP RP call
+* Ben: System device tree workflow demo
+* Zephyr topics
+* 2026.10 feature freeze — PRs to prioritize
+* OpenAMP docs improvement project
+
+== Decisions/conclusions ==
+* OpenAMP RP call: Mathieu prefers RFC patches on the mailing list over meetings. RP call to be cancelled; Linux topics to be handled in this call instead.
+* This call to be renamed from "OpenAMP System Reference" to something like "OpenAMP Technical Call" to reflect the broader scope
+* System device tree / Lopper workflow: demo shown for AMD-Xilinx RPU demos; Tanmay/Ben/Nathalie to sync with Stefano about Tomas' proposal to bring System DT to OpenAMP System Reference
+* Zephyr modules (libmetal, OpenAMP): stay on 2026.04 for Zephyr code freeze next week; 2026.10 release will not be available in time
+
+== Action items ==
+* Tanmay or Ben: Send RFC to OpenAMP mailing list about system device tree / Lopper workflow to gauge community interest
+* Tanmay or Ben: Post link to merged openamp-system-reference PR with Lopper demo (README already at https://github.com/OpenAMP/openamp-system-reference/blob/main/examples/legacy_apps/machine/xlnx/README.md)
+* Tanmay: Send updates on [https://github.com/OpenAMP/open-amp/pull/684 open-amp PR #684] and [https://github.com/OpenAMP/openamp-system-reference/pull/106 openamp-system-reference PR #106] before 2026.10 feature freeze
+* Nathalie: Compare system reference, RP call, and TSC mailing list memberships; propose consolidated invitation for OpenAMP technical call & set it up
+* (IN PROGRESS) Nathalie: Schedule sync up with Stefano, Tanmay and Ben re system device tree
+* (IN PROGRESS) Nathalie: Schedule call with Arnaud to discuss Sipke's Q4 docs proposal
+
+== Notes ==
+* OpenAMP meetings & topic distribution
+** Mathieu advocated against having further OpenAMP RP calls; reason: discussions not converting into lines of code; prefers RFC emails over meetings
+** Tanmay: makes some sense, but discussing ahead of time also helps catch bad ideas early; okay to cancel the RP call since Mathieu was the main reason for having it.
+** Arnaud: should we have a dedicated meeting or mix Linux topics into this call?
+** Tanmay: mix is fine — kernel updates will be infrequent; anyone can raise topics here as needed
+** Nathalie: since this call is broadening in scope (virtio-msg work moved to Collective Virtualization Virtio Group, etc.), proposes renaming to something like "OpenAMP Technical Call"
+** Arnaud: agrees — we need a forum to discuss OpenAMP and Linux topics regardless of which side they're on
+** Nathalie: will compare system reference list, RP call list, and TSC list memberships and propose consolidated invite; Arnaud suggests keeping both lists and adding them both to the invitation
+** Iulia: has a recurring conflict with this call; will join when the agenda is relevant; ping her on Discord if needed
+* Ben: System device tree workflow demo
+** Ben and Tanmay presented the system device tree + domains.yaml + Lopper workflow for AMD-Xilinx RPU firmware OpenAMP demos
+** Background (Tanmay):
+*** Previously Xilinx used XSA format (Vivado hardware design output) to describe hardware and generate BSPs; XSA was Xilinx-specific
+*** System Device Tree replaces XSA: device tree syntax, more generic, publicly available; describes all non-discoverable hardware for all domains (CPUs, memories, interrupts, etc.) in a heterogeneous system
+*** Released publicly per platform with each Xilinx release (tar format, downloadable)
+** System Device Tree + domains.yaml:
+*** domains.yaml = one source of truth for domain-specific configuration (memory regions, interrupt routing, OS type, etc.)
+*** Goal: change one file, have tools propagate changes to all artifacts (Linux device tree, Zephyr overlay, bare metal headers, linker scripts) rather than manually maintaining many files across many repos
+*** Particularly valuable for heterogeneous systems with many cores and projects
+** Lopper:
+*** Open-source tool available via pip/pip3; hosted on devicetree.org's GitHub https://github.com/devicetree-org/lopper
+*** Applies "lop" operations (prune, append, modify, custom) to system device tree to generate domain-specific artifacts
+*** Ben demo'd: given domains.yaml + system device tree, ran two Lopper operations — generated RPU DTS and an OpenAMP header with interrupt routing and resource table info for R5_0
+*** Live demo: modified memory footprint for RPU0 in domains.yaml from 0x60000 to 0x40000 and regenerated header; change reflected correctly
+** Integration into system reference:
+*** Tanmay: wants to host system device tree and domains.yaml in openamp-system-reference repo to reduce external dependencies (currently in meta-xilinx Yocto layer)
+*** Tanmay: exploring CMake integration so Lopper runs as a pre-configuration step even without Yocto; West could also invoke CMake commands (Iulia notes West maintainers would need to agree)
+*** Ben: AMD Xilinx Zephyr forks already have West tie-ins for Lopper
+*** Arnaud: for ST use case, would not invest in Lopper plugins since ST have their own toolchain; but interested in the Linux device tree generation aspect — a remoteproc plugin using standard Linux DT bindings (memory regions, vring0/vring1) could be adapted across platforms with minimal work
+*** Tanmay: system device tree is not Xilinx-specific (Nathalie confirms: OpenAMP had a dedicated working group for it, with Rob Herring and Stefano; that's how Lopper got onto devicetree.org); Nordic (Marty) showed interest ~2023
+*** Arnaud: recalls someone attempted to use Lopper to generate device trees for VMs
+*** Iulia not aware of any such Zephyr work
+** Next steps:
+*** Nathalie: before Tomas retired, he was trying to get system device tree discussed at system reference; Stefano was to follow up; Nathalie to sync with Tanmay, Ben, and Stefano
+*** Ben: suggests sending an RFC to the mailing list to assess broader community interest; Tanmay agrees
+*** Tanmay: the Lopper demo PR just merged; README: https://github.com/OpenAMP/openamp-system-reference/blob/main/examples/legacy_apps/machine/xlnx/README.md
+
+* Zephyr topics
+** Iulia: Zephyr modules (libmetal and OpenAMP) currently on 2026.04 release; 2026.10 release will not be available before code freeze next week; will leave as-is
+** Arnaud confirms: there is always ~6-month delay between an OpenAMP release and its integration in Zephyr
+
+* 2026.10 feature freeze
+** Tanmay: RPMsg buffer size configuration (open-amp PR #684 / openamp-system-reference PR #106) — wants to get this in before feature freeze; will send updates on both PRs soon
+
+* OpenAMP docs improvement project
+** Nathalie to schedule a call later this week with Arnaud to review Sipke's Q4 proposal; Bill unavailable until mid-October
+
+
 = 2026-09-08 =
 
 == Attended ==
