@@ -1,3 +1,137 @@
+= 2026-10-07 =
+
+== Attended ==
+* Arnaud, Ben, Dan, Nathalie, Tanmay
+
+== Agenda ==
+* 2026.10 feature freeze — PRs to prioritize for review
+* Remaining recent PRs
+* Any Zephyr / kernel topics?
+* OpenAMP docs improvement project topics?
+* [https://docs.google.com/spreadsheets/d/1NyVPqvcSmPVu4SjRsFHboyLPdByWo38MIADD6H6eQRs/edit?usp=sharing 2026 task tracker / individual updates]
+
+== Decisions/conclusions ==
+* openamp-docs PRs #90 and #91 (AI bot, ignoring feedback, their other forked projects have nothing to do with AMP -> not prospective long-term contributor): close without merging — better for the automation to see its PRs closed without merging, to discourage further trivial changes that waste reviewer bandwidth
+* open-amp PR #700: deprecate virtio_mmio_register_device before removing; add the missing check to preserve existing functionality
+* libmetal PR #343 (QNX): not for 2026.10 release; push to after release (setting up QNX environment requires significant effort)
+* openamp-system-reference PR #101: not for this release; pick this back up in December
+* System DT / Lopper: Lopper is intended to be a generic tool; System Device Tree is an open standard; AMD will have more internal discussion before bringing System DT vision to system-reference group
+* 2026 approved budget has docs contractor support through December; Board yet to meet to discuss 2027
+
+== Action items ==
+* (IN PROGRESS) Arnaud: Create & share non-regression test spreadsheet for team to update for testing 2026.10 release
+* Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/106 openamp-system-reference PR #106] (needs open-amp PR #684 merged first)
+* Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119] — confirm Ben's changes address feedback
+* Ben: Rebase [https://github.com/OpenAMP/open-amp/pull/704 open-amp PR #704] to resolve conflict
+* (IN PROGRESS) Ben: Update [https://github.com/OpenAMP/open-amp/pull/700 open-amp PR #700] — add missing check + mark virtio_mmio_register_device as deprecated
+* Ben: Add host-side device tree README to [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119] (per Tanmay's request)
+* Tanmay: Add GitHub issue to openamp-docs for RPMsg buf config space documentation
+* Tanmay: Add new task tracker item for OpenAMP library side of task 4 (virtio reset / reset mechanism)
+* Tanmay: When returning from leave, email Bill re: virtio-msg status and whether to build on his work
+* Tanmay: Go to hub.corecollective.dev and sign up for Virtualization working group with AMD email address to get on mailing list
+* Nathalie: Reply to Stefano/Bruce email thread re System DT; share pictures from OSS EU presentation
+* Nathalie: Check with Iulia & Beleswar at OSS EU re NXP non-regression testing for 2026.10 release
+* Nathalie: Close [https://github.com/OpenAMP/openamp-docs/pull/91 openamp-docs PR #91] and [https://github.com/OpenAMP/openamp-docs/pull/90 openamp-docs PR #90] without merging
+* (DONE) Tanmay: Approve [https://github.com/OpenAMP/libmetal/pull/369 libmetal PR #369] (merged 2026-10-08)
+
+== Notes ==
+* 2026.10 release planning
+** 2026.10 feature freeze is Oct 17
+** Tanmay: can validate firmwares up to feature freeze; has been validating regularly so expects things to work. Ben not likely to get cycles to cover.
+** Arnaud: Could postpone release one or two weeks if needed to give everyone time for non-regression tests
+** Arnaud to create non-regression test spreadsheet (as in previous releases) so Tanmay's pre-release validation is recorded
+** Nathalie: will check with Beleswar & Iulia (at OSS EU) about TI & NXP non-regression testing
+** Arnaud: Prioritize PRs for review first that are tagged for the 2026.10 milestone 
+*** https://github.com/OpenAMP/libmetal/pulls?q=is%3Apr+state%3Aopen+milestone%3A%22Release+V2026.10%22
+*** https://github.com/OpenAMP/open-amp/pulls?q=is%3Apr+state%3Aopen+milestone%3A%22Release+V2026.10%22
+*** https://github.com/OpenAMP/openamp-system-reference/pulls?q=is%3Apr+state%3Aopen+milestone%3A%22Release+V2026.10%22
+*** https://github.com/OpenAMP/openamp-docs/pulls?q=is%3Apr+state%3Aopen+milestone%3A%22Release+V2026.10%22
+
+* System DT / Lopper update
+** Nathalie: will reply to email thread with Tanmay, Stefano and Bruce; will share slide photos from OSS EU AMP talk where SystemDT was mentioned
+** Tanmay: checked with Bruce — Lopper is designed to be generic; System Device Tree is an open standard that any vendor can use; design should be done accordingly
+** Tanmay: Stefano bandwidth unavailable until December; more internal discussion needed; will sync and report back
+
+* Recent PRs — 2026.10 milestone priority
+** Note: transcript has a gap (18:14–18:28) during the milestone PR review. Notes for that section are based on agenda and GitHub comments.
+** https://github.com/OpenAMP/libmetal/pull/369
+*** Use shell blocks for readme (Sipke)
+*** Tanmay approved during the call; merged 2026-10-08
+** https://github.com/OpenAMP/open-amp/pull/704
+*** Harden untrusted input remoteproc pt2 (Ben)
+*** Approved by Arnaud; Tanmay volunteered as second reviewer
+** https://github.com/OpenAMP/open-amp/pull/702
+*** Harden untrusted input rpmsg virtio (Ben)
+*** Approved by Arnaud; awaiting second reviewer (Ed or Tanmay)
+** https://github.com/OpenAMP/open-amp/pull/684
+*** RPMsg buffer size config via VirtIO config space (Tanmay)
+*** Arnaud and Iulia reviewed; Tanmay addressed first round; Arnaud provided additional feedback 2026-10-05
+*** openamp-system-reference PR #106 companion needs open-amp #684 merged first
+** https://github.com/OpenAMP/openamp-system-reference/pull/120
+*** linux: add rpmsg udev rules and scripts (Tanmay)
+*** New PR without symlink, derived from PR #101; Arnaud recently provided review feedback
+** https://github.com/OpenAMP/openamp-system-reference/pull/119
+*** examples: libmetal: amd_linux_userspace: UIO updates (Ben)
+*** Ben pushed changes based on Arnaud's feedback; Arnaud to confirm they address the feedback
+*** Tanmay's earlier approval may need quick re-check; also asked Ben to add host-side device tree README
+** https://github.com/OpenAMP/openamp-system-reference/pull/106
+*** RPMsg buf size config via vdev config space (Tanmay)
+*** Tanmay addressed Iulia's feedback; Arnaud to review (needs open-amp #684 merged first)
+** https://github.com/OpenAMP/openamp-docs/pull/96
+*** Add sphinx_copybutton for code block copy button on readthedocs (Sipke)
+*** Approved by Arnaud; needs second reviewer (Ed or Tanmay)
+** https://github.com/OpenAMP/openamp-docs/pull/86
+*** Improve the porting guide page (Sipke)
+*** Approved by Iulia and Arnaud; Sipke added more changes after approval
+*** Nathalie asked Andrew (glneo) to check if latest changes are acceptable and approve
+
+* Remaining recent PRs
+** https://github.com/OpenAMP/open-amp/pull/700
+*** virtio: mmio: Bound registered virtqueue setup (Ben)
+*** Dan: Ben needs to add one more check to preserve existing functionality; also proposes dropping the registered device routine entirely (no callers found — leftover from old VCMI VirtIO implementation)
+*** Arnaud: agree the routine can go, but should deprecate it first before removing
+*** Decision: mark virtio_mmio_register_device as deprecated; add missing check; Ben to update
+** https://github.com/OpenAMP/libmetal/pull/343
+*** Add QNX cross-compilation support (dchordia)
+*** Submitter pushed new changes; Arnaud has not had a chance to try installing QNX environment to test; not for this release — push to after release
+** https://github.com/OpenAMP/openamp-system-reference/pull/101
+*** examples: linux: add rpmsg udev rules and scripts (Tanmay)
+*** PR #120 (without symlink) goes first; PR #101 keeps symlink discussion history
+*** Resume work on this when Tanmay and Bill are both available 
+** https://github.com/OpenAMP/meta-openamp/pull/54
+*** fix override order on append operators (twoerner)
+*** Approved by Ben; Ben posted questions for Bill; Revisit when Bill is back
+
+* AI bot PRs (openamp-docs #90 and #91)
+** Both submitted by the same contributor (Wenjunyun123); appears to be an AI bot making trivial changes across unrelated projects; contributor has not responded to reviewer feedback
+** openamp-docs #91 (Docker command fix): Arnaud asked for AI assistance tag in proper format per OpenAMP AI assistance policy; no response
+** openamp-docs #90 (GitHub capitalization): Arnaud asked for commit message improvements; no response
+** Discussion: Arnaud suggested a maintainer could push the fix themselves with a sign-off, but Nathalie notes the concern that a successful merge would encourage further trivial bot PRs, which takes up limited reviewer bandwidth that would be better spent on impactful PRs
+** Decision: close both without merging; let the bot see closed-without-merge to discourage further submissions
+
+* Any Zephyr / kernel topics?
+** Tanmay: for RPMsg buf config space (open-amp PR #684 / system-reference PR #106) — Tanmay confirmed the driver path (OpenAMP as driver) has not been tested; Arnaud suggests documenting for both paths (principle is the same); agreed to document Linux path at minimum
+** Arnaud: zero copy documentation also needed; existing nocopy demos in legacy system reference are verified on PC using thread-to-thread communication (no timestamp measurement)
+** Tanmay: proposes an echo test mode with and without zero copy + timestamp measurements; or a Zephyr sample that compares both; Arnaud: yes, just need a use case to show it
+** Tanmay: will add a GitHub issue for RPMsg buf config space documentation; also scope out a zero copy demo for later
+** virtio-msg status: now hosted by ARM under Core Collective; Arnaud not a member yet, no news; Nathalie suggests Tanmay join Core Collective virtualization mailing list for awareness
+
+* OpenAMP docs improvement project
+** Contractor approved through end of year; Might be possible to use the allocated December budget in January if he is OOO Dec; board approval needed if we want to continue for 2027
+** Fallback if board doesn't approve docs contractor for 2027: community participants work on docs
+
+* 2026 task tracker / individual updates
+** Arnaud: no updates
+** Dan: no updates; task 18 (virtio-msg) — Dan to become a user of Tanmay's POC once available
+** Tanmay:
+*** Task 15 (Lopper demo / Docker script): done — Ben's README tested and working; Docker image update can be done from the system reference README going forward
+*** Task 4 (virtio reset Linux kernel): Linux side done; now working on OpenAMP library counterpart; Tanmay to add new task tracker item
+*** Task 18 (virtio-msg / attach-on-recovery): Tanmay to send patch implementing chosen approach when back from leave; Dan to become user of Tanmay's POC
+
+* Linaro succession
+** Tanmay asked if anyone is taking over Bill's role in OpenAMP at Linaro
+** Nathalie: Linaro has restructured from a membership organization to a services organization (statement-of-work based); Core Collective is the collaboration community alongside, where the virtio-msg discussion will happen; Probably a Linaro engineer would only be assigned to work on OpenAMP if there is sponsorship for that work
+
 = 2026-09-23 =
 
 == Attended ==
