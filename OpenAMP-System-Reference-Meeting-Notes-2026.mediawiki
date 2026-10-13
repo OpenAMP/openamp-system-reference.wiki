@@ -19,7 +19,7 @@
 * 2026 approved budget has docs contractor support through December; Board yet to meet to discuss 2027
 
 == Action items ==
-* (IN PROGRESS) Arnaud: Create & share non-regression test spreadsheet for team to update for testing 2026.10 release
+* (DONE) Arnaud: Create & share non-regression test spreadsheet for team to update for testing 2026.10 release
 * Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/106 openamp-system-reference PR #106] (needs open-amp PR #684 merged first)
 * Arnaud: Review [https://github.com/OpenAMP/openamp-system-reference/pull/119 openamp-system-reference PR #119] — confirm Ben's changes address feedback
 * Ben: Rebase [https://github.com/OpenAMP/open-amp/pull/704 open-amp PR #704] to resolve conflict
@@ -29,9 +29,9 @@
 * Tanmay: Add new task tracker item for OpenAMP library side of task 4 (virtio reset / reset mechanism)
 * Tanmay: When returning from leave, email Bill re: virtio-msg status and whether to build on his work
 * Tanmay: Go to hub.corecollective.dev and sign up for Virtualization working group with AMD email address to get on mailing list
-* Nathalie: Reply to Stefano/Bruce email thread re System DT; share pictures from OSS EU presentation
-* Nathalie: Check with Iulia & Beleswar at OSS EU re NXP non-regression testing for 2026.10 release
-* Nathalie: Close [https://github.com/OpenAMP/openamp-docs/pull/91 openamp-docs PR #91] and [https://github.com/OpenAMP/openamp-docs/pull/90 openamp-docs PR #90] without merging
+* (DONE) Nathalie: Reply to Stefano/Bruce email thread re System DT; share pictures from OSS EU presentation
+* (DONE) Nathalie: Check with Iulia & Beleswar at OSS EU re NXP non-regression testing for 2026.10 release - Iulia = Yes
+* (DONE) Nathalie: Close [https://github.com/OpenAMP/openamp-docs/pull/91 openamp-docs PR #91] and [https://github.com/OpenAMP/openamp-docs/pull/90 openamp-docs PR #90] without merging
 * (DONE) Tanmay: Approve [https://github.com/OpenAMP/libmetal/pull/369 libmetal PR #369] (merged 2026-10-08)
 
 == Notes ==
