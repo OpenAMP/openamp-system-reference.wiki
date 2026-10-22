@@ -1,3 +1,8 @@
+= 2026-10-22 =
+
+== Unification with RP call ==
+* OpenAMP System Reference call unified with OpenAMP-RP call into [https://github.com/OpenAMP/open-amp/wiki/OpenAMP-Technical-Call-Notes-2026 OpenAMP Technical Call]
+
 = 2026-10-07 =
 
 == Attended ==
